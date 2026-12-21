@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Master strings for features shared by the Nuvio + IPTV forks (nuvio-fork-features).
+  Android strings.xml format: the Android TV and Desktop forks read it as it is;
+  tools/strings.mjs converts it for the Smart TV app. Keys are listed per feature in
+  features/<name>/spec.md. Licence: GPL-3.0 (from the Nuvio apps).
+-->
+<resources>
+
+    <!-- ===== multi-language: language names (from Nuvio upstream lang_*, as the Desktop fork has them) ===== -->
+    <string name="lang_afrikaans">Afrikaans</string>
+    <string name="lang_albanian">Albanian</string>
+    <string name="lang_amharic">Amharic</string>
+    <string name="lang_arabic">Arabic</string>
+    <string name="lang_armenian">Armenian</string>
+    <string name="lang_azerbaijani">Azerbaijani</string>
+    <string name="lang_basque">Basque</string>
+    <string name="lang_belarusian">Belarusian</string>
+    <string name="lang_bengali">Bengali</string>
+    <string name="lang_bosnian">Bosnian</string>
+    <string name="lang_bulgarian">Bulgarian</string>
+    <string name="lang_burmese">Burmese</string>
+    <string name="lang_catalan">Catalan</string>
+    <string name="lang_chinese">Chinese</string>
+    <string name="lang_chinese_simplified">Chinese (Simplified)</string>
+    <string name="lang_chinese_traditional">Chinese (Traditional)</string>
+    <string name="lang_croatian">Croatian</string>
+    <string name="lang_czech">Czech</string>
+    <string name="lang_danish">Danish</string>
+    <string name="lang_dutch">Dutch</string>
+    <string name="lang_english">English</string>
+    <string name="lang_estonian">Estonian</string>
+    <string name="lang_filipino">Filipino</string>
+    <string name="lang_finnish">Finnish</string>
+    <string name="lang_french">French</string>
+    <string name="lang_galician">Galician</string>
+    <string name="lang_georgian">Georgian</string>
+    <string name="lang_german">German</string>
+    <string name="lang_greek">Greek</string>
+    <string name="lang_gujarati">Gujarati</string>
+    <string name="lang_hebrew">Hebrew</string>
+    <string name="lang_hindi">Hindi</string>
+    <string name="lang_hungarian">Hungarian</string>
+    <string name="lang_icelandic">Icelandic</string>
+    <string name="lang_indonesian">Indonesian</string>
+    <string name="lang_irish">Irish</string>
+    <string name="lang_italian">Italian</string>
+    <string name="lang_japanese">Japanese</string>
+    <string name="lang_kannada">Kannada</string>
+    <string name="lang_kazakh">Kazakh</string>
+    <string name="lang_khmer">Khmer</string>
+    <string name="lang_korean">Korean</string>
+    <string name="lang_lao">Lao</string>
+    <string name="lang_latvian">Latvian</string>
+    <string name="lang_lithuanian">Lithuanian</string>
+    <string name="lang_macedonian">Macedonian</string>
+    <string name="lang_malay">Malay</string>
+    <string name="lang_malayalam">Malayalam</string>
+    <string name="lang_maltese">Maltese</string>
+    <string name="lang_marathi">Marathi</string>
+    <string name="lang_mongolian">Mongolian</string>
+    <string name="lang_nepali">Nepali</string>
+    <string name="lang_norwegian">Norwegian</string>
+    <string name="lang_persian">Persian</string>
+    <string name="lang_polish">Polish</string>
+    <string name="lang_portuguese_portugal">Portuguese (Portugal)</string>
+    <string name="lang_portuguese_brazil">Portuguese (Brazil)</string>
+    <string name="lang_punjabi">Punjabi</string>
+    <string name="lang_romanian">Romanian</string>
+    <string name="lang_russian">Russian</string>
+    <string name="lang_serbian">Serbian</string>
+    <string name="lang_sinhala">Sinhala</string>
+    <string name="lang_slovak">Slovak</string>
+    <string name="lang_slovenian">Slovenian</string>
+    <string name="lang_spanish">Spanish</string>
+    <string name="lang_spanish_latin_america">Spanish (Latin America)</string>
+    <string name="lang_swahili">Swahili</string>
+    <string name="lang_swedish">Swedish</string>
+    <string name="lang_tamil">Tamil</string>
+    <string name="lang_telugu">Telugu</string>
+    <string name="lang_thai">Thai</string>
+    <string name="lang_turkish">Turkish</string>
+    <string name="lang_ukrainian">Ukrainian</string>
+    <string name="lang_urdu">Urdu</string>
+    <string name="lang_uzbek">Uzbek</string>
+    <string name="lang_vietnamese">Vietnamese</string>
+    <string name="lang_welsh">Welsh</string>
+    <string name="lang_zulu">Zulu</string>
+
+    <!-- ===== multi-language: TMDB language pickers (Desktop fork PR #50) ===== -->
+    <string name="settings_tmdb_language_picker_default">Default / app language</string>
+    <string name="settings_tmdb_language_picker_all">All languages</string>
+    <string name="settings_tmdb_language_picker_chinese_cantonese">Chinese and Cantonese</string>
+    <string name="settings_tmdb_language_picker_english_australia">English (Australia)</string>
+    <string name="settings_tmdb_language_picker_english_canada">English (Canada)</string>
+    <string name="settings_tmdb_language_picker_english_uk">English (United Kingdom)</string>
+
+    <!-- ===== tivimate-guide: Guide layout setting ===== -->
+    <string name="tivimate_guide_layout">Guide layout</string>
+    <string name="tivimate_guide_layout_nuvio">Nuvio</string>
+    <string name="tivimate_guide_layout_tivimate">TiviMate</string>
+    <string name="tivimate_guide_layout_description">TiviMate: a flat timeline with a number, logo and name column</string>
+
+    <!-- ===== tivimate-guide: Guide display (the gear) ===== -->
+    <string name="tivimate_guide_display">Guide display</string>
+    <string name="tivimate_guide_section_info">Info panel</string>
+    <string name="tivimate_guide_show_info">Show info panel</string>
+    <string name="tivimate_guide_show_info_note">Off hides all of it</string>
+    <string name="tivimate_guide_part_channel">Channel name &amp; logo</string>
+    <string name="tivimate_guide_part_tags">Tags</string>
+    <string name="tivimate_guide_part_tags_note">Live</string>
+    <string name="tivimate_guide_part_title">Show title</string>
+    <string name="tivimate_guide_part_time">Start – end time</string>
+    <string name="tivimate_guide_part_left">Time left</string>
+    <string name="tivimate_guide_part_progress">Progress bar</string>
+    <string name="tivimate_guide_part_description">Description</string>
+    <string name="tivimate_guide_section_layout">Layout</string>
+    <string name="tivimate_guide_small_header">Smaller top</string>
+    <string name="tivimate_guide_small_header_note">More channels fit</string>
+    <string name="tivimate_guide_clock_24">24-hour clock</string>
+    <string name="tivimate_guide_size">Guide size</string>
+    <string name="tivimate_guide_size_compact">Compact</string>
+    <string name="tivimate_guide_size_standard">Standard</string>
+    <string name="tivimate_guide_size_large">Large</string>
+    <string name="tivimate_guide_darkness">Guide darkness</string>
+    <string name="tivimate_guide_darkness_standard">Lightest</string>
+    <string name="tivimate_guide_darkness_darker">Standard</string>
+    <string name="tivimate_guide_darkness_solid">Darkest</string>
+    <string name="tivimate_guide_section_channels">Channels</string>
+    <string name="tivimate_guide_channel_numbers">Channel numbers</string>
+    <string name="tivimate_guide_channel_logos">Channel logos</string>
+    <string name="tivimate_guide_channel_names">Channel names</string>
+    <string name="tivimate_guide_playlists">Playlists</string>
+    <string name="tivimate_guide_playlists_note">Add, choose or reload</string>
+
+    <!-- ===== tivimate-guide: Guide grid and header card ===== -->
+    <string name="tivimate_guide_time_left_minutes">%1$dm left</string>
+    <string name="tivimate_guide_time_left_hours">%1$dh left</string>
+    <string name="tivimate_guide_time_left_hours_minutes">%1$dh %2$dm left</string>
+    <string name="tivimate_guide_today">Today</string>
+    <string name="tivimate_guide_tomorrow">Tomorrow</string>
+    <string name="tivimate_guide_yesterday">Yesterday</string>
+    <string name="tivimate_guide_no_programme">No program information</string>
+    <string name="tivimate_guide_loading">Loading the guide…</string>
+    <string name="tivimate_guide_loading_short">Loading…</string>
+    <string name="tivimate_guide_empty_group">No channels in this group</string>
+    <string name="tivimate_guide_empty_group_hint">Press left to pick another group.</string>
+    <string name="tivimate_guide_search">Search</string>
+    <string name="tivimate_guide_all_channels">All channels</string>
+</resources>
