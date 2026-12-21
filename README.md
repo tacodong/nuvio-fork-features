@@ -50,7 +50,7 @@ I chose this over a Gradle included build because the forks run different Kotlin
 First time, in the fork:
 
 ```bash
-git submodule add git@github.com:tacodong/nuvio-fork-features.git shared/nuvio-fork-features
+git submodule add https://github.com/tacodong/nuvio-fork-features.git shared/nuvio-fork-features
 ```
 
 Then one line in the fork's Gradle file, marked `// Live TV (fork)`:
@@ -80,11 +80,11 @@ git add shared/nuvio-fork-features
 
 then rebuild, run the fork's tests, rerun the strings command if strings changed, and commit the new submodule commit with the fork's own changes. A fork moves to a new version only when it wants to; `FEATURES.md` records which version each fork has.
 
-**While this repository is private:** both Kotlin forks are public. Their GitHub Actions jobs need `submodules: true` and a token or deploy key that can read this repository, and anyone else who clones a fork (Brian included) cannot fetch the submodule. Before wiring a fork, either give its CI read access (a deploy key on this repository and `ssh-key` in `actions/checkout`), or make this repository public (its contents are GPL-3.0 code from public repositories). Nothing is wired yet, so nothing is broken by this today.
+Use the HTTPS URL: this repository is public, so the forks' GitHub Actions (`actions/checkout` with `submodules: true`), Brian, and anyone else who clones a fork can fetch the submodule without a key.
 
 ### Smart TV: a vendored copy
 
-The Smart TV app is JavaScript, so it takes the fixtures, tokens and converted strings, not the Kotlin code. It is public and builds in CI, so it keeps a copy rather than a submodule:
+The Smart TV app is JavaScript, so it takes the fixtures, tokens and converted strings, not the Kotlin code. It keeps a copy rather than a submodule, so its build and tests need nothing outside its own repository:
 
 ```bash
 node tools/vendor.mjs --to ../NuvioPlusIPTV-SmartTV --features tivimate-guide
@@ -118,7 +118,7 @@ docker run --rm -v /Volumes/ServerSSD-DX/dev/cache/gradle-nuvio-docker:/gradle-h
 
 The iOS targets are declared so `commonMain` cannot use JVM-only APIs; they compile on macOS with Xcode and are skipped elsewhere.
 
-There is no CI workflow here yet: this is a private repository, so Actions minutes would be billed.
+There is no CI workflow here yet. The repository is public, so GitHub-hosted Actions would be free to add.
 
 ## Rules
 

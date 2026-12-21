@@ -84,7 +84,7 @@ The Desktop fork already has all of these (the `lang_*` names come from Nuvio up
 
 Desktop is where this came from; wiring it means using the library instead of its own copies, so the three forks cannot drift.
 
-1. **Submodule:** `git submodule add git@github.com:tacodong/nuvio-fork-features.git shared/nuvio-fork-features` (see the README for CI access while this repository is private).
+1. **Submodule:** `git submodule add https://github.com/tacodong/nuvio-fork-features.git shared/nuvio-fork-features`.
 2. **Gradle**, `composeApp/build.gradle.kts`, in `kotlin { sourceSets { … } }` (near line 1570):
    ```kotlin
    commonMain { kotlin.srcDir("../shared/nuvio-fork-features/kotlin/src/commonMain/kotlin") } // Live TV (fork)
