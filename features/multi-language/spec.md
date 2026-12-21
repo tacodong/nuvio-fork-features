@@ -82,6 +82,8 @@ The Desktop fork already has all of these (the `lang_*` names come from Nuvio up
 
 ### Desktop (`NuvioPlusIPTV-Desktop`, branch `desktop`)
 
+Line numbers are as of `desktop` at 8d07f5c42 (2026-12-20).
+
 Desktop is where this came from; wiring it means using the library instead of its own copies, so the three forks cannot drift.
 
 1. **Submodule:** `git submodule add https://github.com/tacodong/nuvio-fork-features.git shared/nuvio-fork-features`.
@@ -111,10 +113,12 @@ Desktop is where this came from; wiring it means using the library instead of it
 
 ### Android TV (`NuvioPlusIPTV`, branch `dev`)
 
+Line numbers are as of `dev` at f67d90a01 (2026-12-20, level with Brian's `dev`).
+
 Android TV has its own TMDB language list and language-code helpers already (from Nuvio upstream TV), so the gain is one list and one set of rules shared with Desktop, and translated names.
 
 1. **Submodule:** same path, `shared/nuvio-fork-features`.
-2. **Gradle**, `app/build.gradle.kts`, in `android { sourceSets { getByName("main") { … } } }` (line 357):
+2. **Gradle**, `app/build.gradle.kts`, in `android { sourceSets { getByName("main") { … } } }` (line 367):
    ```kotlin
    java.srcDir(rootProject.file("shared/nuvio-fork-features/kotlin/src/commonMain/kotlin")) // Live TV (fork)
    ```
@@ -124,9 +128,9 @@ Android TV has its own TMDB language list and language-code helpers already (fro
 
    | File | Now | Switch to |
    |---|---|---|
-   | `data/local/PlayerSettingsDataStore.kt:56` | `AVAILABLE_SUBTITLE_LANGUAGES` with English names in code | build from `LanguageCodes.available`, names from a `labelKey → R.string` map (or `resources.getIdentifier`). The lists are the same 78 languages in the same order; the one difference is that Android TV writes `pt-br` where the library has `pt-BR`, so stored values must be compared case-insensitively (as `TmdbLanguage.choiceFor` does) or migrated. |
-   | same file `:137` | `AVAILABLE_TMDB_LANGUAGES` (the same three English extras) | `TmdbLanguage.metadataChoices` |
-   | same file `:1797` | `normalizeSelectableLanguageCode` | keep: it also maps "forced" and `iw` → `he`, which the library does not. Compare against `LanguageCodes.normalize` with the fixture before replacing. |
+   | `data/local/PlayerSettingsDataStore.kt:57` | `AVAILABLE_SUBTITLE_LANGUAGES` with English names in code | build from `LanguageCodes.available`, names from a `labelKey → R.string` map (or `resources.getIdentifier`). The lists are the same 78 languages in the same order; the one difference is that Android TV writes `pt-br` where the library has `pt-BR`, so stored values must be compared case-insensitively (as `TmdbLanguage.choiceFor` does) or migrated. |
+   | same file `:138` | `AVAILABLE_TMDB_LANGUAGES` (the same three English extras) | `TmdbLanguage.metadataChoices` |
+   | same file `:1798` | `normalizeSelectableLanguageCode` | keep: it also maps "forced" and `iw` → `he`, which the library does not. Compare against `LanguageCodes.normalize` with the fixture before replacing. |
    | `core/tmdb/TmdbMetadataService.kt:1212` | `normalizeTmdbLanguage` (same rules) | `TmdbLanguage.requestCode` |
    | `ui/util/LanguageUtils.kt:28`, `:156`, `:235` | `LANGUAGE_OVERRIDES`, `LANGUAGE_NAME_ALIASES`, `resolveLanguageNameAlias` | `LanguageCodes.normalize` for the code; keep `languageCodeToName` (it uses Java `Locale` names, a different design) |
    | `ui/screens/player/PlayerSubtitleUtils.kt:21` | `normalizeLanguageCode` | `LanguageCodes.normalize`, after running Android TV's subtitle tests |
