@@ -4,14 +4,15 @@ Versions are this repository's feature versions (the spec, tokens and fixtures t
 
 | Feature | Version | Smart TV (Samsung, LG) | Android TV | Desktop | Shared here |
 |---|---|---|---|---|---|
-| [TiviMate-style guide](features/tivimate-guide/spec.md) | 1 | **Origin. Wired at v1.** Shipped on `codex/live-tv-phase1` (8a9123f0, guide display options fe2e2777). Its Live TV tests read the vendored fixtures v1 since PR #2 (2fefb5620). | Not started. Has Brian's guide; pure logic it already shares in its own code: title marks, base64 (lenient, see spec), 2-hour window (epoch floor, see spec). | Not started. | Kotlin `livetv/` (title marks, strict base64, window, rows, column, blocks); fixtures; tokens; 47 `tivimate_guide_*` strings (English). |
-| [Multi-language](features/multi-language/spec.md) | 1 | Not started. Has its own language names. | Partly: same language list and TMDB extras in its own code; no translated names, no original-language option, no date skeletons. Not wired to the library. | **Origin. Wired at v1** since PR #60 (118fa44dc): compiles the library through the `shared/nuvio-fork-features` submodule and runs its fixture tests in `desktopTest`. Shipped on `desktop` in PR #50 (bbc401051) and b4751a005, building on PR #32 and #44. | Kotlin `language/` (language list and codes, TMDB codes, date skeletons); fixtures; `lang_*` names in 30 locales and the TMDB picker strings. |
+| [TiviMate-style guide](features/tivimate-guide/spec.md) | 1 | **Origin. Checked at v1.** Shipped on `codex/live-tv-phase1` (8a9123f0, guide display options fe2e2777). Its Live TV tests read the vendored fixtures v1 since PR #2 (2fefb5620). | Not started. Has Brian's guide. **Title marks checked at v1** since PR #3 (daa28f3bb), with known differences: after "(NEW)" it keeps double and no-break spaces. Its own base64 (lenient) and 2-hour window (epoch floor) differ from the spec and are not tested yet. | Not started. | Kotlin `livetv/` (title marks, strict base64, window, rows, column, blocks); fixtures; tokens; 47 `tivimate_guide_*` strings (English). |
+| [Multi-language](features/multi-language/spec.md) | 1 | Not started. Has its own language names. | Partly. **Checked at v1** since PR #3 (daa28f3bb): the same 78-language list and TMDB extras, in its own code. Known differences: stores `pt-br` (shared `pt-BR`), reads "Castellano" as `es-419` (shared `es`), keeps three-letter codes with a region (`ger-CH` → `ger-ch`, shared `de-ch`). No translated names, no original-language option, no date skeletons. | **Origin. Checked at v1** (PR #60 118fa44dc, then PR #61): its own code in the upstream files passes every fixture case; its fork-owned TMDB picker and date formatting call the library. Shipped on `desktop` in PR #50 (bbc401051) and b4751a005, building on PR #32 and #44. | Kotlin `language/` (language list and codes, TMDB codes, date skeletons); fixtures; `lang_*` names in 30 locales and the TMDB picker strings. |
 
 ## States
 
 - **Origin**: where the feature was built; the spec describes this fork's behaviour.
-- **Wired at vN**: the fork compiles the shared library (Kotlin) or tests against the shared fixtures (Smart TV) at feature version N, and its screen follows that spec.
-- **Partly**: the fork has its own version of some of it, not tied to this repository.
+- **Checked at vN**: the fork's tests run its own code against the fixtures at feature version N (Kotlin forks: `SharedFixtureParityTest`; Smart TV: its Live TV tests on the vendored fixtures). Known differences are listed in the test and here.
+- **Upstream**: homelessbrian merged it; the fork's code is upstream's and the fork's test still checks it.
+- **Partly**: the fork has its own version of some of it.
 - **Not started**.
 
 ## Versions

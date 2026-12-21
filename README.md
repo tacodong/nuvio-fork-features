@@ -22,7 +22,7 @@ The forks cannot share screens: the TV apps are d-pad interfaces, Desktop is mou
    - `assets/`: icons and images, when a feature has its own.
 
    Plus **`strings/`**: the master strings in Android `strings.xml` format (`values/` in English, `values-<qualifier>/` translations). The Kotlin forks use the format as it is; `tools/strings.mjs` converts it for the Smart TV app.
-3. **Each fork keeps its own screens**, built from the spec, behind a setting such as "Guide layout: Nuvio / TiviMate". Edits to files that come from upstream stay small and are marked `// Live TV (fork)`.
+3. **Each fork keeps its own screens and its own code**, built from the spec, behind a setting such as "Guide layout: Nuvio / TiviMate". Files that come from upstream keep upstream's code, so a feature can still go upstream as an ordinary PR; each fork's tests check its own code against the fixtures. Edits to upstream files stay small and are marked `// Live TV (fork)`.
 
 ```
 kotlin/                         Gradle build of the library and its fixture tests
@@ -43,9 +43,9 @@ FEATURES.md                     which fork has which feature, at which version
 
 ### Kotlin forks (Android TV, Desktop): git submodule, compiled as source
 
-The forks add this repository as a **git submodule** at `shared/nuvio-fork-features` and add its `commonMain` folder to their own source set. They compile the library with their own Kotlin compiler, for all their targets (Android, desktop JVM, and iOS in the Desktop fork). There is no published artifact, no second Gradle build and no plugin version to keep in step.
+The forks add this repository as a **git submodule** at `shared/nuvio-fork-features`. Their unit tests compile the library and its fixture tests, plus a `SharedFixtureParityTest` that runs the fork's own code against the same fixtures. Android TV uses it in tests only. Desktop also compiles `commonMain` into the app, for its fork-owned files. There is no published artifact, no second Gradle build and no plugin version to keep in step.
 
-I chose this over a Gradle included build because the forks run different Kotlin and Gradle versions (Android TV: Kotlin 2.3.0, AGP 8.13; Desktop: Kotlin 2.4.10, Gradle 9.4.1, AGP 9.2). An included build would bring its own Kotlin plugin into each fork's build. As plain source, the library just has to compile on the oldest of them; its own build pins Kotlin 2.3.0 for that reason.
+I chose source over a Gradle included build because the forks run different Kotlin and Gradle versions (Android TV: Kotlin 2.3.0, AGP 8.13; Desktop: Kotlin 2.4.10, Gradle 9.4.1, AGP 9.2). An included build would bring its own Kotlin plugin into each fork's build. As plain source, the library just has to compile on the oldest of them; its own build pins Kotlin 2.3.0 for that reason.
 
 First time, in the fork:
 
@@ -53,17 +53,7 @@ First time, in the fork:
 git submodule add https://github.com/tacodong/nuvio-fork-features.git shared/nuvio-fork-features
 ```
 
-Then one line in the fork's Gradle file, marked `// Live TV (fork)`:
-
-```kotlin
-// Desktop: composeApp/build.gradle.kts, kotlin { sourceSets { … } }
-commonMain { kotlin.srcDir("../shared/nuvio-fork-features/kotlin/src/commonMain/kotlin") } // Live TV (fork)
-
-// Android TV: app/build.gradle.kts, android { sourceSets { getByName("main") { … } } }
-java.srcDir(rootProject.file("shared/nuvio-fork-features/kotlin/src/commonMain/kotlin")) // Live TV (fork)
-```
-
-To run the shared fixture tests inside the fork as well, add `kotlin/src/jvmTest/kotlin` to the fork's JVM test source set, `kotlinx-serialization-json` to its test dependencies, and the system property `nuvio.featuresRoot` pointing at `shared/nuvio-fork-features/features`. Each feature's spec has the exact lines.
+Then, in the fork's Gradle file, marked `// Live TV (fork)`, add `kotlin/src/commonMain/kotlin` and `kotlin/src/jvmTest/kotlin` to the JVM unit-test source set and give the test task the system property `nuvio.featuresRoot` pointing at `shared/nuvio-fork-features/features`. `kotlinx-serialization-json` must be on the test classpath. After cloning a fork, `git submodule update --init shared/nuvio-fork-features` (name the path: Android TV inherits a `libmpv-android` entry from upstream with no URL, which stops a bare `--init`). Working examples: Android TV `app/build.gradle.kts` (PR #3) and Desktop `composeApp/build.gradle.kts` (PR #60). Then write the fork's `SharedFixtureParityTest` against its own functions; the feature's spec lists them.
 
 Strings go in as fork-owned files, so no upstream `strings.xml` changes:
 
