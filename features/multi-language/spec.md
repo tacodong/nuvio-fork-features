@@ -1,6 +1,6 @@
 # Multi-language
 
-**Status:** shipped on Desktop; not wired to the library in any fork yet.
+**Status:** shipped on Desktop and wired there to the library (Desktop PR #60, 118fa44dc). Not on Android TV or Smart TV yet.
 **Owner fork:** `tacodong/NuvioPlusIPTV-Desktop` (branch `desktop`).
 **Sources:**
 - PR #50 `codex/desktop-tmdb-language-pickers` "Desktop: TMDB language pickers" (merged 2026-12-16, bbc401051): `TmdbLanguageRow.desktop.kt`, `TmdbSettingsPage.kt`, the `settings_tmdb_language_picker_*` strings, `TmdbLanguagePickerTest.kt`.
@@ -87,12 +87,16 @@ Line numbers are as of `desktop` at 8d07f5c42 (2026-12-20).
 Desktop is where this came from; wiring it means using the library instead of its own copies, so the three forks cannot drift.
 
 1. **Submodule:** `git submodule add https://github.com/tacodong/nuvio-fork-features.git shared/nuvio-fork-features`.
-2. **Gradle**, `composeApp/build.gradle.kts`, in `kotlin { sourceSets { … } }` (near line 1570):
+2. **Gradle**, `composeApp/build.gradle.kts`. As wired, the submodule folder is one value, checked at configuration time so a clone without the submodule stops with "run git submodule update --init":
    ```kotlin
-   commonMain { kotlin.srcDir("../shared/nuvio-fork-features/kotlin/src/commonMain/kotlin") } // Live TV (fork)
-   val desktopTest by getting { kotlin.srcDir("../shared/nuvio-fork-features/kotlin/src/jvmTest/kotlin") } // Live TV (fork)
+   val forkFeaturesDir = rootProject.layout.projectDirectory.dir("shared/nuvio-fork-features")
+   // kotlin { sourceSets { … } }
+   val commonMain by getting { kotlin.srcDir(forkFeaturesDir.dir("kotlin/src/commonMain/kotlin")) } // Live TV (fork)
+   val desktopTest by getting { kotlin.srcDir(forkFeaturesDir.dir("kotlin/src/jvmTest/kotlin")) }   // Live TV (fork)
+   // the desktopTest task
+   systemProperty("nuvio.featuresRoot", forkFeaturesDir.dir("features").asFile.absolutePath)
    ```
-   and in the `desktopTest` task block (near line 1330): `systemProperty("nuvio.featuresRoot", rootDir.resolve("shared/nuvio-fork-features/features").path)` plus `kotlinx-serialization-json` for `desktopTest` (already a dependency of the app).
+   `kotlinx-serialization-json` and `kotlin.test` are already on Desktop's test classpath. Every workflow and job that builds `composeApp` needs the submodule (`actions/checkout` with `submodules: true`; `git submodule update --init` in the DX sync resolver).
 3. **Call sites** (`composeApp/src/…`):
 
    | File | Now | Switch to |
@@ -109,7 +113,7 @@ Desktop is where this came from; wiring it means using the library instead of it
 
    `PlayerLanguagePreferences.kt`, `TmdbMetadataService.kt`, `TmdbSettings*.kt` are upstream files: keep each edit to the lines above and mark it `// Live TV (fork)`. `TmdbLanguageRow.desktop.kt` and `DateSkeletonDisplay.desktop.kt` are Desktop-only and can change freely.
 4. **Strings:** nothing to add; the master strings match what Desktop has. `node tools/strings.mjs android --res <Desktop>/composeApp/src/commonMain/composeResources --skip-existing` adds only keys Desktop lacks (today: the guide's `tivimate_guide_*`) as `strings_fork_features.xml`.
-5. **Tests:** delete `TmdbLanguagePickerTest.kt` and the two normalization tests in `PlayerLanguagePreferencesTest.kt` once the library's fixture tests run in `desktopTest`; keep the `Res` label tests.
+5. **Tests:** the library's fixture tests run in `desktopTest`. Desktop's own `TmdbLanguagePickerTest.kt` and `PlayerLanguagePreferencesTest.kt` stay: they now check the one-line wrappers and the `Res` labels.
 
 ### Android TV (`NuvioPlusIPTV`, branch `dev`)
 
