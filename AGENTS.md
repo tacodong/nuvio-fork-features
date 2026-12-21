@@ -26,16 +26,17 @@ If a fork's own code disagrees with a fixture, the fixture wins unless the spec 
 
 1. **Here:** update the spec, tokens and fixtures. Generate expected values from real code, not by hand. Port the logic to `kotlin/` and run the checks in the README. Raise the version in `FEATURES.md` if behaviour changed. Commit, push, PR, merge to `main`.
 2. **Each fork that should have it**, on its own branch and PR:
-   - Kotlin forks: `git submodule update --remote shared/nuvio-fork-features`, rebuild, and run the fork's tests, which include these fixture tests.
+   - Kotlin forks: `git submodule update --remote shared/nuvio-fork-features`, rebuild, and run the fork's tests. They include the library's fixture tests and the fork's `SharedFixtureParityTest`, which runs the fork's own code against the fixtures. Where it fails, change the fork's own code to match, or, if the fork should stay different for now, add the case to the test's known differences with the reason.
    - Smart TV: `node tools/vendor.mjs --to <Smart TV checkout> --features <name>` from a clean commit here, then run `npm run test:livetv`.
    - If strings changed, rerun the strings command.
-3. **Here again:** update that fork's cell in `FEATURES.md` ("Wired at vN" and the fork's commit).
+3. **Here again:** update that fork's cell in `FEATURES.md` ("Checked at vN", the fork's commit, and its known differences).
 
 A fork moves to a new version only when its own PR does. Never push a fork's submodule pointer to a commit that isn't on `main` here.
 
 ## Rules
 
-- Keep each fork's upstream merges easy. Code that calls the library from files that come from upstream stays small and is marked `// Live TV (fork)`. New code goes in fork-owned files.
+- **Upstream files keep their own code.** A fork never replaces code in a file that comes from upstream with a call to this library. That keeps the fork's upstream merges easy and lets any feature go to homelessbrian as an ordinary PR. The forks keep to the shared behaviour by testing their own code against the fixtures instead. Only fork-owned files may call the library (today Desktop's `TmdbLanguageRow.desktop.kt` and `DateSkeletonDisplay.desktop.kt`). Any edit to an upstream file stays small and is marked `// Live TV (fork)`.
+- **When upstream takes a feature,** upstream's code becomes the fork's code. Keep the fork's parity test: it then checks upstream's version against the spec. Mark the fork's cell in `FEATURES.md` "Upstream" with the upstream commit. If upstream changed the behaviour, decide whether the spec follows upstream (raise the version here) or the difference is pinned.
 - `kotlin/src/commonMain` uses the Kotlin standard library only and must compile with the oldest fork compiler (Kotlin 2.3.0). No JVM-only APIs: the Desktop fork also compiles it for iOS.
 - Never commit secrets, keys, provider logins, real playlists or provider addresses. The Android TV `LIVETV_APP_KEY` never comes here.
 - Licence GPL-3.0, as the forks.

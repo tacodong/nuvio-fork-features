@@ -1,6 +1,6 @@
 # TiviMate-style TV guide
 
-**Status:** shipped on Samsung/LG (Smart TV `codex/live-tv-phase1`), whose Live TV tests read these fixtures (Smart TV PR #2, 2fefb5620). Not yet on Android TV or Desktop.
+**Status:** shipped on Samsung/LG (Smart TV `codex/live-tv-phase1`), whose Live TV tests read these fixtures (Smart TV PR #2, 2fefb5620). Not yet on Android TV or Desktop. Android TV's own `titleMarks` is checked against `title-marks.json` (Android TV PR #3), with one known difference: after removing "(NEW)" it keeps double and no-break spaces.
 **Owner fork:** `tacodong/NuvioPlusIPTV-SmartTV`.
 **Sources:**
 - `js/ui/screens/livetv/liveTvScreen.js` and `css/livetv.css` on `codex/live-tv-phase1` (8a9123f0): Brian's guide screen (side menu, header card, group column, keys, Back order) around TiviMate's grid.
