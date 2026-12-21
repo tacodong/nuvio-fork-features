@@ -1,6 +1,6 @@
 # Multi-language
 
-**Status:** shipped on Desktop, whose own code passes every fixture case. Android TV has the language list in its own code and is checked against the fixtures, with three known differences. Not on Smart TV yet.
+**Status:** shipped on Desktop, whose own code passes every fixture case. Android TV has the language list in its own code and is checked against the fixtures; it agrees with every code case since Android TV PR #5. Not on Smart TV yet.
 **Owner fork:** `tacodong/NuvioPlusIPTV-Desktop` (branch `desktop`).
 **Sources:**
 - PR #50 `codex/desktop-tmdb-language-pickers` "Desktop: TMDB language pickers" (merged 2026-12-16, bbc401051): `TmdbLanguageRow.desktop.kt`, `TmdbSettingsPage.kt`, the `settings_tmdb_language_picker_*` strings, `TmdbLanguagePickerTest.kt`.
@@ -95,15 +95,9 @@ Desktop is where this came from; the fixtures were generated from its code.
 Android TV has its own language list and code helpers (from Nuvio upstream TV). Its app code is unchanged; Android TV PR #3 (daa28f3bb) added the submodule to its unit tests only and `app/src/test/…/forkfeatures/SharedFixtureParityTest.kt`.
 
 1. **Checked:** `AVAILABLE_SUBTITLE_LANGUAGES` and `AVAILABLE_TMDB_LANGUAGES` (`data/local/PlayerSettingsDataStore.kt`) against the catalog, and `PlayerSubtitleUtils.normalizeLanguageCode` (`ui/screens/player/PlayerSubtitleUtils.kt`) against `normalize`.
-2. **Known differences:**
+2. **Known differences:** one. Android TV stores Brazilian Portuguese as `pt-br` in its lists (shared `pt-BR`); compare case-insensitively, as `TmdbLanguage.choiceFor` does. Changing it would touch saved settings, so it stays.
 
-   | Case | Android TV | Shared |
-   |---|---|---|
-   | Brazilian Portuguese in the lists | `pt-br` | `pt-BR` (compare case-insensitively, as `TmdbLanguage.choiceFor` does) |
-   | `"Castellano"` | `es-419` | `es` |
-   | `"ger-CH"`, `"por-BR"` | `ger-ch`, `por-br` | `de-ch`, `pt-br` |
-
-   Each is a small fix that could go upstream on its own; take the case off the test's known list when it lands.
+   Android TV PR #5 (83921eb14) fixed the other three, each in its own commit so it can go upstream on its own: "Castellano" read as `es-419` (the Latin American check matched "la" inside the word; that code is from Nuvio upstream TV, so the fix belongs at NuvioMedia/NuvioTV), and `"ger-CH"` / `"por-BR"` kept as they came (now `de-ch` / `pt-br`).
 3. **Not checked yet:** `normalizeTmdbLanguage` (`core/tmdb/TmdbMetadataService.kt`, private) and `normalizeSelectableLanguageCode` (`data/local/PlayerSettingsDataStore.kt`, which also maps "forced" and `iw` → `he`). `ui/util/LanguageUtils.kt` names languages with Java `Locale`, a different design. `domain/model/Meta.kt` `normalizeLanguageCode` is for TMDB metadata only.
 4. **Translated names:** `node tools/strings.mjs android --res <AndroidTV>/app/src/main/res --prefix lang_,settings_tmdb_language_picker_ --skip-existing` would add the 30-locale names as new fork-owned `values*/strings_fork_features.xml` files, for when Android TV's pickers use them.
 5. **New for Android TV:** the TMDB original-language option (Desktop PR #32/#44) and the date skeletons are not on Android TV; port them as separate features.
