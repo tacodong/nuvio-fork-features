@@ -22,7 +22,7 @@ No setting: this is always on, and nothing on screen changes except the three do
 
 ## Measured
 
-Made-up data, desktop Chrome and Node, after forcing a clean-up. **Not measured on a TV yet.** Real playlists will differ: the saving depends mostly on how big the guide download is.
+Made-up data, desktop Chrome and Node, after forcing a clean-up. Real playlists will differ: the saving depends mostly on how big the guide download is.
 
 Whole app, 16,000 channels and a 156 MB guide (384,000 listings kept), visiting each page in turn:
 
@@ -36,6 +36,18 @@ Whole app, 16,000 channels and a 156 MB guide (384,000 listings kept), visiting 
 1.8.0 was measured twice and the fix twice, one at a time. Measuring two builds at once gave wrong, higher numbers for 1.8.0.
 
 Guide reader alone, 181 MB guide with 104,000 listings kept: 204 MB before, 21 MB after, with no real change in reading time (about 0.55 s).
+
+### On a real TV, with Xtream logins: almost no difference
+
+LG OLED65G2 (Chrome 132), three Xtream logins, 16,663 channels in the open one, after forcing a clean-up. One run each:
+
+| JavaScript memory | 1.8.0 | With the fix |
+|---|---|---|
+| Live TV | 49 MB | 47 MB |
+| Sports | 54 MB | 53 MB |
+| Home again | 55 MB | 53 MB |
+
+Xtream guides arrive as small per-channel replies, not one big file, so there was little to let go. The fix matters for M3U playlists with a separate guide (XMLTV) link. **That case has not been measured on a TV.**
 
 ## Pictures
 
