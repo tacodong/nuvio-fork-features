@@ -1,6 +1,6 @@
 # Live TV memory
 
-Version 1. Origin: Smart TV, branch `claude/calendar-home-live` (abe9df40 and the commit "Live TV: store each guide listing in one piece").
+Version 1. Origin: Smart TV 1.9.0 (PR #9, 3c1b16ff3).
 
 **A playlist or guide download is let go as soon as it has been read. What stays in memory is the channels and listings themselves.**
 
