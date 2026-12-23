@@ -37,6 +37,12 @@ Whole app, 16,000 channels and a 156 MB guide (384,000 listings kept), visiting 
 
 Guide reader alone, 181 MB guide with 104,000 listings kept: 204 MB before, 21 MB after, with no real change in reading time (about 0.55 s).
 
+## Pictures
+
+A picture takes width × height × 4 bytes once shown, whatever its file size, and a browser decodes all of it even for a thumbnail. Ask the picture site for a size close to the one on screen.
+
+`images.metahub.space/background/medium/` is 1920×1080 (8 MB each); `background/small/` is 480×270 (0.5 MB). Using the small one for cards took the Smart TV Calendar's Month view from 104 MB of pictures to 30 MB. This was in new code and never released. Android and Desktop shrink pictures through their image loaders; that was not checked here.
+
 ## Which apps need it
 
 | App | Needs the fix? | Why |
