@@ -33,6 +33,7 @@ kotlin/                         Gradle build of the library and its fixture test
 features/
   tivimate-guide/               spec.md, tokens.json, fixtures/
   multi-language/               spec.md, fixtures/
+  live-tv-memory/               spec.md
 strings/values*/strings.xml     master strings
 tools/strings.mjs               check, convert to JS, copy into a Kotlin fork
 tools/vendor.mjs                copy fixtures (and strings) into the Smart TV app
