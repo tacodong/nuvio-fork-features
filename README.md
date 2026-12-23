@@ -6,7 +6,7 @@ Features shared by my three forks of the Nuvio + IPTV apps:
 |---|---|---|---|
 | [`tacodong/NuvioPlusIPTV`](https://github.com/tacodong/NuvioPlusIPTV) | Android TV | Kotlin, Compose for TV | `dev` |
 | [`tacodong/NuvioPlusIPTV-Desktop`](https://github.com/tacodong/NuvioPlusIPTV-Desktop) | Desktop, mobile | Kotlin Multiplatform, Compose Multiplatform | `desktop` |
-| [`tacodong/NuvioPlusIPTV-SmartTV`](https://github.com/tacodong/NuvioPlusIPTV-SmartTV) | Samsung (Tizen), LG (webOS) | web JavaScript | `main` (Live TV on `codex/live-tv-phase1`) |
+| [`tacodong/NuvioPlusIPTV-SmartTV`](https://github.com/tacodong/NuvioPlusIPTV-SmartTV) | Samsung (Tizen), LG (webOS) | web JavaScript | `main` |
 
 A feature built in one fork is described here once, so the other forks can copy it in and the upstream merges in each fork stay clean. Which fork has what: [FEATURES.md](FEATURES.md).
 
