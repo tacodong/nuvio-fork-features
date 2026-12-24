@@ -79,4 +79,11 @@
     <string name="lang_vietnamese">வியட்நாமியம்</string>
     <string name="lang_welsh">வெல்ஷ்</string>
     <string name="lang_zulu">ஜூலு</string>
+
+    <!-- ===== voice-search-languages (Android TV PR #7, Desktop PR #58) ===== -->
+    <string name="voice_search_language_auto">தானியங்கு</string>
+    <string name="voice_search_language_device">சாதன மொழி</string>
+    <string name="voice_search_languages_title">குரல் தேடல் மொழிகள்</string>
+    <string name="cd_voice_search_language">குரல் தேடல் மொழி: %1$s</string>
+    <string name="voice_search_language_unsupported">இந்தச் சாதனத்தால் %1$s மொழியை அடையாளம் காண முடியாது. வேறு மொழியைத் தேர்ந்தெடுக்கவும், அல்லது சாதனத்தின் குரல் அமைப்புகளில் சேர்க்கவும்.</string>
 </resources>

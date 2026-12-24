@@ -79,4 +79,11 @@
     <string name="lang_vietnamese">Βιετναμικά</string>
     <string name="lang_welsh">Ουαλικά</string>
     <string name="lang_zulu">Ζουλού</string>
+
+    <!-- ===== voice-search-languages (Android TV PR #7, Desktop PR #58) ===== -->
+    <string name="voice_search_language_auto">Αυτόματα</string>
+    <string name="voice_search_language_device">Γλώσσα συσκευής</string>
+    <string name="voice_search_languages_title">Γλώσσες φωνητικής αναζήτησης</string>
+    <string name="cd_voice_search_language">Γλώσσα φωνητικής αναζήτησης: %1$s</string>
+    <string name="voice_search_language_unsupported">Αυτή η συσκευή δεν μπορεί να αναγνωρίσει %1$s. Επιλέξτε άλλη γλώσσα ή προσθέστε τη στις ρυθμίσεις φωνής της συσκευής.</string>
 </resources>

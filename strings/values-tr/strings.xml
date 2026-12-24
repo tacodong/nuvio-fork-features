@@ -79,4 +79,11 @@
     <string name="lang_vietnamese">Vietnamca</string>
     <string name="lang_welsh">Galce</string>
     <string name="lang_zulu">Zuluca</string>
+
+    <!-- ===== voice-search-languages (Android TV PR #7, Desktop PR #58) ===== -->
+    <string name="voice_search_language_auto">Otomatik</string>
+    <string name="voice_search_language_device">Cihaz dili</string>
+    <string name="voice_search_languages_title">Sesli arama dilleri</string>
+    <string name="cd_voice_search_language">Sesli arama dili: %1$s</string>
+    <string name="voice_search_language_unsupported">Bu cihaz %1$s dilini tanıyamıyor. Başka bir dil seçin veya cihazın ses ayarlarından ekleyin.</string>
 </resources>
