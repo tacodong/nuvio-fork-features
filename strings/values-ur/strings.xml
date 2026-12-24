@@ -79,4 +79,11 @@
     <string name="lang_vietnamese">ویتنامی</string>
     <string name="lang_welsh">ویلش</string>
     <string name="lang_zulu">زولو</string>
+
+    <!-- ===== voice-search-languages (Android TV PR #7, Desktop PR #58) ===== -->
+    <string name="voice_search_language_auto">خودکار</string>
+    <string name="voice_search_language_device">آلے کی زبان</string>
+    <string name="voice_search_languages_title">صوتی تلاش کی زبانیں</string>
+    <string name="cd_voice_search_language">صوتی تلاش کی زبان: %1$s</string>
+    <string name="voice_search_language_unsupported">یہ آلہ %1$s کو نہیں پہچان سکتا۔ کوئی دوسری زبان منتخب کریں یا اسے آلے کی صوتی ترتیبات میں شامل کریں۔</string>
 </resources>

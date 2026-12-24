@@ -79,4 +79,11 @@
     <string name="lang_vietnamese">ভিয়েতনামী</string>
     <string name="lang_welsh">ওয়েলশ</string>
     <string name="lang_zulu">জুলু</string>
+
+    <!-- ===== voice-search-languages (Android TV PR #7, Desktop PR #58) ===== -->
+    <string name="voice_search_language_auto">স্বয়ংক্রিয়</string>
+    <string name="voice_search_language_device">ডিভাইসের ভাষা</string>
+    <string name="voice_search_languages_title">ভয়েস সার্চের ভাষা</string>
+    <string name="cd_voice_search_language">ভয়েস সার্চের ভাষা: %1$s</string>
+    <string name="voice_search_language_unsupported">এই ডিভাইস %1$s চিনতে পারে না। অন্য ভাষা বেছে নিন, অথবা ডিভাইসের ভয়েস সেটিংসে এটি যোগ করুন।</string>
 </resources>

@@ -28,12 +28,14 @@ The forks cannot share screens: the TV apps are d-pad interfaces, Desktop is mou
 kotlin/                         Gradle build of the library and its fixture tests
   src/commonMain/kotlin/nuvio/forkfeatures/
     livetv/                     TitleMarks, GuideText, GuideWindow
-    language/                   LanguageCodes, TmdbLanguage, DateSkeleton
+    language/                   LanguageCodes, TmdbLanguage, OriginalLanguage, DateSkeleton
+    search/                     VoiceSearchLanguages
   src/jvmTest/kotlin/…          tests that read ../features/*/fixtures
 features/
   tivimate-guide/               spec.md, tokens.json, fixtures/
   multi-language/               spec.md, fixtures/
   live-tv-memory/               spec.md
+  voice-search-languages/       spec.md, fixtures/
 strings/values*/strings.xml     master strings
 tools/strings.mjs               check, convert to JS, copy into a Kotlin fork
 tools/vendor.mjs                copy fixtures (and strings) into the Smart TV app
