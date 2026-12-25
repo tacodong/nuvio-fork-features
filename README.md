@@ -32,6 +32,7 @@ kotlin/                         Gradle build of the library and its fixture test
     search/                     VoiceSearchLanguages
   src/jvmTest/kotlin/…          tests that read ../features/*/fixtures
 features/
+  modern-interface/             spec.md, live-tv.md, player.md, sports.md, tokens.json
   tivimate-guide/               spec.md, tokens.json, fixtures/
   multi-language/               spec.md, fixtures/
   live-tv-memory/               spec.md
