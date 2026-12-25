@@ -79,4 +79,11 @@
     <string name="lang_vietnamese">Vietnamees</string>
     <string name="lang_welsh">Welsh</string>
     <string name="lang_zulu">Zoeloe</string>
+
+    <!-- ===== voice-search-languages (Android TV PR #7, Desktop PR #58) ===== -->
+    <string name="voice_search_language_auto">Auto</string>
+    <string name="voice_search_language_device">Apparaattaal</string>
+    <string name="voice_search_languages_title">Talen voor spraakzoeken</string>
+    <string name="cd_voice_search_language">Taal voor spraakzoeken: %1$s</string>
+    <string name="voice_search_language_unsupported">Dit apparaat kan %1$s niet herkennen. Kies een andere taal of voeg hem toe in de spraakinstellingen van het apparaat.</string>
 </resources>

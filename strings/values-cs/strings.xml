@@ -79,4 +79,11 @@
     <string name="lang_vietnamese">Vietnamština</string>
     <string name="lang_welsh">Velština</string>
     <string name="lang_zulu">Zuluština</string>
+
+    <!-- ===== voice-search-languages (Android TV PR #7, Desktop PR #58) ===== -->
+    <string name="voice_search_language_auto">Auto</string>
+    <string name="voice_search_language_device">Jazyk zařízení</string>
+    <string name="voice_search_languages_title">Jazyky hlasového vyhledávání</string>
+    <string name="cd_voice_search_language">Jazyk hlasového vyhledávání: %1$s</string>
+    <string name="voice_search_language_unsupported">Toto zařízení neumí rozpoznat %1$s. Vyberte jiný jazyk nebo ho přidejte v hlasových nastaveních zařízení.</string>
 </resources>

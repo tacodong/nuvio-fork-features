@@ -79,4 +79,11 @@
     <string name="lang_vietnamese">越南语</string>
     <string name="lang_welsh">威尔士语</string>
     <string name="lang_zulu">祖鲁语</string>
+
+    <!-- ===== voice-search-languages (Android TV PR #7, Desktop PR #58) ===== -->
+    <string name="voice_search_language_auto">自动</string>
+    <string name="voice_search_language_device">设备语言</string>
+    <string name="voice_search_languages_title">语音搜索语言</string>
+    <string name="cd_voice_search_language">语音搜索语言：%1$s</string>
+    <string name="voice_search_language_unsupported">此设备无法识别%1$s。请选择其他语言，或在设备的语音设置中添加该语言。</string>
 </resources>

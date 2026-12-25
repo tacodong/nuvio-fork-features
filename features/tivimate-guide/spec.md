@@ -1,6 +1,6 @@
 # TiviMate-style TV guide
 
-**Status:** shipped on Samsung/LG (Smart TV `codex/live-tv-phase1`), whose Live TV tests read these fixtures (Smart TV PR #2, 2fefb5620). Not yet on Android TV or Desktop. Android TV's own `titleMarks` is checked against `title-marks.json` (Android TV PR #3) and agrees with every case since Android TV PR #5, which joins runs of spaces after removing "(NEW)".
+**Status:** on hold since 2026-12-23. It shipped on Samsung/LG in 1.7.1 (Smart TV `livetv-tivimate-grid`, f1ddb06c); all three forks now show Android TV's Modern guide. The branches named here are kept for when it comes back. Smart TV's title mark tests still read these fixtures (Smart TV PR #2, 2fefb5620). Android TV's own `titleMarks` is checked against `title-marks.json` (Android TV PR #3) and agrees with every case since Android TV PR #5, which joins runs of spaces after removing "(NEW)".
 **Owner fork:** `tacodong/NuvioPlusIPTV-SmartTV`.
 **Sources:**
 - `js/ui/screens/livetv/liveTvScreen.js` and `css/livetv.css` on `codex/live-tv-phase1` (8a9123f0): Brian's guide screen (side menu, header card, group column, keys, Back order) around TiviMate's grid.
@@ -16,7 +16,7 @@ The guide is an alternative layout behind one setting:
 
 | Setting | Key | Values | Default |
 |---|---|---|---|
-| Guide layout | `guideLayout` | `nuvio`, `tivimate` | `nuvio` on Android TV and Desktop; `tivimate` on Smart TV, which has only this layout today |
+| Guide layout | `guideLayout` | `nuvio`, `tivimate` | `nuvio`. No fork offers the setting today: all three show only Android TV's [Modern guide](../modern-interface/live-tv.md). Smart TV had only `tivimate` up to 1.7.1 |
 
 Strings: `tivimate_guide_layout`, `tivimate_guide_layout_nuvio`, `tivimate_guide_layout_tivimate`, `tivimate_guide_layout_description`.
 

@@ -149,16 +149,54 @@ There is no classic look to switch back to. The stored `modernInterface` setting
 
 With Group icons on, a group whose name already starts with a flag emoji shows two flags. That is how 1.2.0 behaves, not something to match on purpose.
 
-## Desktop: what to compare first
+## Android TV after 1.2.0
 
-From reading `desktop` at 9a2f41604, in `composeApp/src/desktopMain/kotlin/com/nuvio/app/features/livetv/mui/`. Its Modern screens have not been run next to the TV app yet, so treat these as places to look.
+This reference stays on the released 1.2.0. Android TV's `dev` has moved on (45b9e19be, with homelessbrian's `dev` up to 8a4084a5b). From source only, the changes to these screens so far:
 
-1. **Live TV's canvas is 1200, the app's is 1280.** `MuiLiveTv.kt:80` calls `MuiScale` with no width, so on a page up to 1,320 dp wide everything is about 6.7% larger than in the app and less of the guide fits. From 1,408 dp both reach Desktop's own 1.1 growth cap (`MuiKit.kt:218`) and match. The cap suits a desk and can stay.
-2. **Live TV display is one long list.** `MuiGuideDisplay.kt` builds a scrolling list of rows with accent headings in the shared side panel (420 dp, or 610 wide). The app has three tabs (Groups & channels, Guide, Look & filters) with two columns of tiles in a 620 dp panel.
-3. **Then compare in this order:** the guide's top (poster, text with no box, preview rising into the top bar), the group column with playlist headings, now-line and time label, the three Channels panels, the My Sports spotlight with its table, the game page as a right drawer.
+| Where | Change |
+|---|---|
+| Guide | **Visible time slots**: Auto (default), 6, 5, 4 or 3 half hours. **Two-line programme titles**, off by default |
+| Guide | The preview is always the larger size, `(header height + 94 dp) × 16/9`, with or without artwork |
+| Guide | The favourite star and the catch-up icon can each be turned off (both on by default), and the channel name gets the free space |
+| My Sports | "Live and today" shows only today's games; "Upcoming" starts after them |
+| Sports | All Events opens on the leading game, and Back opens the side menu. **Jump Between Cards** (off by default) moves the highlight in one step |
 
-Mouse and window behaviour that Desktop added is its own and isn't covered here.
+These are not part of version 1. Adding them here means checking them on a TV, updating these files and raising the version.
 
-## Samsung and LG: known gaps
+## Desktop: what matches and what differs
 
-The first 1.2.0 port on `claude/android-1.2.0` was written from the source without seeing the app, and differs in most of the above: it assumes 1.6 px per dp everywhere, draws a box around the guide's info text, has no background glow or tinted cards, and uses centred boxes where the app has right-hand drawers. It needs rework against this reference before release.
+Checked against `desktop` at 03c384f70. Its Modern screens are in `composeApp/src/desktopMain/kotlin/com/nuvio/app/features/livetv/mui/`. PR #70 and #71 compared the running macOS app with captures of the TV app.
+
+**Matches:** the 1280 canvas for Live TV, the display panel with its three tabs, the guide's top, group column, ruler and now line, the three Channels panels, My Sports, the game drawer, and the Sports toolbar and All Events sections.
+
+**Different on purpose:**
+
+- Pages grow to at most 1.1 (`MuiKit.kt:218`), which suits a desk.
+- Mouse controls in the guide's top bar for day, now and paging, a groups button, scrollbars, right-click menus, and Desktop's own font.
+- The guide opens without the side menu, and its group list stays open, so fewer hours fit.
+- League Networks opens as a drawer; on TV it is a page.
+
+**Not there yet:**
+
+- The full-screen player. [player.md](player.md) hasn't been ported; Desktop keeps its own controls.
+- Arrow keys inside scrolling lists (sport icons, day pills, games, groups, channels). Fixed in PR #75, which isn't merged.
+
+Not checked: Windows and Linux, a live game in the running app, and the picture inside the preview window.
+
+## Samsung and LG: what matches and what differs
+
+Checked against `main` at 5411f51f. The port shipped in 1.8.0 (PR #7), with fixes in PR #8 and #10. Each ported screen was compared with the 1.2.0 app in a desktop browser, and most were tried on an LG OLED G2.
+
+**Matches:** the scales above (`css/mui.css`), the background glow and tinted cards (`js/ui/mui/muiLook.js`), right-hand drawers, the play bar, the channel list over the video, Backups and More, and Sports.
+
+**Different:**
+
+- One playlist at a time in the guide, and one live picture at a time in Multiview on most TVs.
+- Until the 24-hour clock switch is used, the clock follows the TV's own setting. Android starts on 12-hour.
+- The player has no Record button and no audio delay, because these TVs don't offer either to apps.
+- Two of the five game card designs (Gradient and Split).
+- Search by what's on only knows listings the TV has already loaded.
+
+The fork's `docs/iptv/android-1.2.0.md` has the full list.
+
+Not checked: anything on a Samsung TV, Game Autoplay, two channels at once in Multiview, and the player's Backups list on a TV.

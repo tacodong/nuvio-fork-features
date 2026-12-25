@@ -79,4 +79,11 @@
     <string name="lang_vietnamese">Tiếng Việt</string>
     <string name="lang_welsh">Tiếng Wales</string>
     <string name="lang_zulu">Tiếng Zulu</string>
+
+    <!-- ===== voice-search-languages (Android TV PR #7, Desktop PR #58) ===== -->
+    <string name="voice_search_language_auto">Tự động</string>
+    <string name="voice_search_language_device">Ngôn ngữ thiết bị</string>
+    <string name="voice_search_languages_title">Ngôn ngữ tìm kiếm bằng giọng nói</string>
+    <string name="cd_voice_search_language">Ngôn ngữ tìm kiếm bằng giọng nói: %1$s</string>
+    <string name="voice_search_language_unsupported">Thiết bị này không nhận dạng được %1$s. Hãy chọn ngôn ngữ khác hoặc thêm ngôn ngữ đó trong cài đặt giọng nói của thiết bị.</string>
 </resources>

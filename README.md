@@ -6,7 +6,7 @@ Features shared by my three forks of the Nuvio + IPTV apps:
 |---|---|---|---|
 | [`tacodong/NuvioPlusIPTV`](https://github.com/tacodong/NuvioPlusIPTV) | Android TV | Kotlin, Compose for TV | `dev` |
 | [`tacodong/NuvioPlusIPTV-Desktop`](https://github.com/tacodong/NuvioPlusIPTV-Desktop) | Desktop, mobile | Kotlin Multiplatform, Compose Multiplatform | `desktop` |
-| [`tacodong/NuvioPlusIPTV-SmartTV`](https://github.com/tacodong/NuvioPlusIPTV-SmartTV) | Samsung (Tizen), LG (webOS) | web JavaScript | `main` (Live TV on `codex/live-tv-phase1`) |
+| [`tacodong/NuvioPlusIPTV-SmartTV`](https://github.com/tacodong/NuvioPlusIPTV-SmartTV) | Samsung (Tizen), LG (webOS) | web JavaScript | `main` |
 
 A feature built in one fork is described here once, so the other forks can copy it in and the upstream merges in each fork stay clean. Which fork has what: [FEATURES.md](FEATURES.md).
 
@@ -28,11 +28,15 @@ The forks cannot share screens: the TV apps are d-pad interfaces, Desktop is mou
 kotlin/                         Gradle build of the library and its fixture tests
   src/commonMain/kotlin/nuvio/forkfeatures/
     livetv/                     TitleMarks, GuideText, GuideWindow
-    language/                   LanguageCodes, TmdbLanguage, DateSkeleton
+    language/                   LanguageCodes, TmdbLanguage, OriginalLanguage, DateSkeleton
+    search/                     VoiceSearchLanguages
   src/jvmTest/kotlin/…          tests that read ../features/*/fixtures
 features/
+  modern-interface/             spec.md, live-tv.md, player.md, sports.md, tokens.json
   tivimate-guide/               spec.md, tokens.json, fixtures/
   multi-language/               spec.md, fixtures/
+  live-tv-memory/               spec.md
+  voice-search-languages/       spec.md, fixtures/
 strings/values*/strings.xml     master strings
 tools/strings.mjs               check, convert to JS, copy into a Kotlin fork
 tools/vendor.mjs                copy fixtures (and strings) into the Smart TV app
