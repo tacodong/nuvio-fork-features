@@ -2,7 +2,7 @@
 
 Version 2. **Metadata language and original-language titles, descriptions and episode text are one feature** (decided 2026-12-23): a fork that takes one takes both.
 
-**Status:** Desktop has all of it, and its own code passes every version 1 fixture case. Android TV has the metadata language and the language list, checked against the version 1 fixtures; its original-language option is finished on a branch that isn't merged. Smart TV has only the metadata language, in its own code. Roku and Rust desktop also have only the metadata language, in their own code. No fork's tests read the version 2 cases (`original-language.json`) yet. It goes to every fork; the rollout hasn't started, and its order is in [FEATURES.md](../../FEATURES.md#whats-next-in-each-fork).
+**Status:** Desktop has all of it, and its own code passes every version 1 and version 2 fixture case (PR #85, b673317ef). Android TV has the metadata language and the language list, checked against the version 1 fixtures; its original-language option is finished on a branch that isn't merged. Smart TV has only the metadata language, in its own code. Roku and Rust desktop also have only the metadata language, in their own code. It goes to every fork; the rollout started on 2026-12-28, and where each fork stands is in [FEATURES.md](../../FEATURES.md#whats-next-in-each-fork).
 **Owner fork:** `tacodong/NuvioPlusIPTV-Desktop` (branch `desktop`).
 **Sources:**
 - PR #50 `codex/desktop-tmdb-language-pickers` "Desktop: TMDB language pickers" (merged 2026-12-16, bbc401051): `TmdbLanguageRow.desktop.kt`, `TmdbSettingsPage.kt`, the `settings_tmdb_language_picker_*` strings, `TmdbLanguagePickerTest.kt`.
@@ -150,7 +150,7 @@ Desktop is where this came from; the fixtures were generated from its code.
 3. **Fork-owned files call the library:** `desktopMain/…/settings/TmdbLanguageRow.desktop.kt` (`TmdbLanguage.metadataChoices`, `originalChoices`, `originalLanguageCodes`) and `desktopMain/…/core/format/DateSkeletonDisplay.desktop.kt` (`DateSkeleton`).
 4. **Tests:** `desktopTest/…/forkfeatures/SharedFixtureParityTest.kt` runs `AvailableLanguageOptions`, `normalizeLanguageCode`, `languageMatchesPreference`, `languageLabelResForCode`, `normalizeTmdbLanguage`, `normalizeLanguage` and `normalizeOriginalLanguageOnly` against the fixtures, with no known differences. Desktop's own `TmdbLanguagePickerTest.kt` and `PlayerLanguagePreferencesTest.kt` stay.
 5. **Strings:** nothing to add; the master strings match what Desktop has.
-6. **For version 2:** update the submodule and add `wantsOriginalSearchText`, `originalEpisodeLocale`, `originalLanguageText`, `originalLogoLanguages`, `pickOriginalLogo` and `tmdbOriginalLanguageKey` to the parity test. No app change is expected: the fixture's expected values come from the same logic.
+6. **Version 2:** the parity test also runs `wantsOriginalSearchText`, `originalEpisodeLocale`, `originalLanguageText`, `originalLogoLanguages`, `pickOriginalLogo` and `tmdbOriginalLanguageKey` (PR #85, no app change). The fixtures don't cover the sync rule or falling back episode by episode.
 
 Desktop loads TMDB details in one place, so the option covers the title page, the big picture on Home, the player and what plays next. Rows of titles on Home don't use TMDB there, so they don't change.
 

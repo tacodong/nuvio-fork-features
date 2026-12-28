@@ -15,8 +15,8 @@ Two features: [Multi-language](features/multi-language/spec.md), version 2, and 
 
 | Part | Android TV | Desktop | Smart TV (Samsung, LG) | Roku | Rust desktop |
 |---|---|---|---|---|---|
-| **Metadata language and original-language titles**, descriptions and episode text (one feature) | Metadata language: yes. Original titles: **built, not merged** | **Yes** | Metadata language only | Metadata language only | Metadata language only, typed as a code |
-| Shared language list | Yes, checked at v1 | **Origin**, checked at v1 | Its own | The same list plus Spanish (Mexico), for metadata, audio and subtitles | Same 78 languages, from the Kotlin app |
+| **Metadata language and original-language titles**, descriptions and episode text (one feature) | Metadata language: yes. Original titles: **built, not merged** | **Yes**, checked at v2 | Metadata language only | Metadata language only | Metadata language only, typed as a code |
+| Shared language list | Yes, checked at v1 | **Origin**, checked at v2 | Its own | The same list plus Spanish (Mexico), for metadata, audio and subtitles | Same 78 languages, from the Kotlin app |
 | Language names in the app's language | No, English | **Yes** | Its own names | Not in its lists, which are English; about 40 names are translated for tracks | Yes in settings; English in the player |
 | Dates in the language's order | No | **Origin** | The browser's own dates, not checked | Not by the shared rules | Its own, after Desktop's; not checked |
 | Voice search languages | **Origin**, checked at v2 | Yes, checked at v2 | Not possible: voice comes from the TV's own keyboard | Not looked into | Not started: no voice search |
@@ -28,7 +28,7 @@ In this order, each in its own PR. The steps are in the spec under "What each fo
 | Fork | Next | Details |
 |---|---|---|
 | 1. Android TV | Bring in original-language titles from `feat/tmdb-original-language` (4a9e513eb, no PR), with the sync rule | Lists **checked at v1** since PR #3 (daa28f3bb); every code case agrees since PR #5 (83921eb14). Known difference: stores `pt-br` (shared `pt-BR`). Voice: merged in PR #7 (76d29e887) and tried on a TV, **checked at v2** since PR #9 (60379fe3c). |
-| 2. Desktop | Check its original-language code against version 2. No app change expected | Has all of it. **Checked at v1** (PR #60 118fa44dc, then PR #61 9a178ec99): its own code in the upstream files passes every v1 case; its fork-owned TMDB picker and date formatting call the library. Lists, pickers and dates: PR #50 (bbc401051) and b4751a005. Original-language titles came from Android TV in PR #32 and #44. Voice: PR #58 (2bf118fcd), **checked at v2** since PR #80 (f3346f9ec); needs a test with a real microphone. |
+| 2. Desktop | Done | Has all of it. **Checked at v2** since PR #85 (b673317ef): its own code in the upstream files passes every v1 and v2 case, with no known differences; its fork-owned TMDB picker and date formatting call the library. Lists, pickers and dates: PR #50 (bbc401051) and b4751a005. Original-language titles came from Android TV in PR #32 and #44. Voice: PR #58 (2bf118fcd), **checked at v2** since PR #80 (f3346f9ec); needs a test with a real microphone. |
 | 3. Smart TV | Add original-language titles, with the shared list and names | Has the metadata language in its own code. Its copy of the shared files has only the TiviMate fixtures (21064d6). |
 | 4. Roku | Add original-language titles | Has the metadata language in its own code (`Lang_Catalog`, `Tmdb_Lang`) and syncs it. |
 | 5. Rust desktop | Add original-language titles and a language list to pick from | Has the metadata language, ported from the Kotlin app. Decide first whether to offer it to haaihond or keep it in our fork. |
@@ -76,7 +76,7 @@ In this order, each in its own PR. The steps are in the spec under "What each fo
 - **Languages first (2026-12-28):** the language features are the ones to bring to every fork. They are kept apart from the interface features, so neither waits for the other.
 - **Guide on Android TV, Desktop and Smart TV (2026-12-23):** Android TV's Modern guide, as written up in modern-interface.
 - **TiviMate guide (2026-12-23):** on hold on every fork while they settle on Android TV's Modern guide. It comes back later; keep its branches, spec and fixtures.
-- **Metadata language and original-language titles, descriptions and episode text (2026-12-23):** one feature, part of multi-language. Goes to all five forks (2026-12-28). Written up as version 2 on 2026-12-24; the rollout hasn't started.
+- **Metadata language and original-language titles, descriptions and episode text (2026-12-23):** one feature, part of multi-language. Goes to all five forks (2026-12-28). Written up as version 2 on 2026-12-24; the rollout started on 2026-12-28.
 - **Voice search languages (2026-12-24):** on Android TV and Desktop. Samsung and LG can't have it; Roku and Rust desktop aren't decided.
 - **Desktop only (2026-12-23):** account switcher, menu bar, external players and right-click menus. Do not port them.
 
