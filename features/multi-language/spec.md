@@ -2,7 +2,7 @@
 
 Version 2. **Metadata language and original-language titles, descriptions and episode text are one feature** (decided 2026-12-23): a fork that takes one takes both.
 
-**Status:** Desktop has all of it, and its own code passes every version 1 fixture case. Android TV has the metadata language and the language list, checked against the version 1 fixtures; its original-language option is finished on a branch that isn't merged. Smart TV has only the metadata language, in its own code. No fork's tests read the version 2 cases (`original-language.json`) yet, and the combined rollout hasn't started.
+**Status:** Desktop has all of it, and its own code passes every version 1 fixture case. Android TV has the metadata language and the language list, checked against the version 1 fixtures; its original-language option is finished on a branch that isn't merged. Smart TV has only the metadata language, in its own code. Roku and Rust desktop also have only the metadata language, in their own code. No fork's tests read the version 2 cases (`original-language.json`) yet. It goes to every fork; the rollout hasn't started, and its order is in [FEATURES.md](../../FEATURES.md#whats-next-in-each-fork).
 **Owner fork:** `tacodong/NuvioPlusIPTV-Desktop` (branch `desktop`).
 **Sources:**
 - PR #50 `codex/desktop-tmdb-language-pickers` "Desktop: TMDB language pickers" (merged 2026-12-16, bbc401051): `TmdbLanguageRow.desktop.kt`, `TmdbSettingsPage.kt`, the `settings_tmdb_language_picker_*` strings, `TmdbLanguagePickerTest.kt`.
@@ -109,7 +109,7 @@ The option applies when the title's original language is one of the picked langu
 
 An app without the option syncs TMDB settings without these three names. **Keep the local values when all three are missing; replace all three when any is there.** Without this rule, a sync from such a device turns the option off and forgets the globe choices, which happened on Desktop until PR #44.
 
-Android TV's branch doesn't follow this rule yet: it clears all TMDB settings before applying a sync. The Smart TV app neither reads nor sends the three names today.
+Android TV's branch doesn't follow this rule yet: it clears all TMDB settings before applying a sync. The Smart TV app neither reads nor sends the three names today. Neither does Roku, or Rust desktop, which sends settings it doesn't know back unchanged.
 
 ## Locale date formatting
 
@@ -177,6 +177,24 @@ Android TV has its own language list and code helpers (from Nuvio upstream TV). 
 3. Port `LanguageCodes.normalize`, `TmdbLanguage` and `OriginalLanguage` to `js/core/language/` and test them with the vendored fixtures, as `js/livetv/data/titleMarks.test.mjs` does.
 4. Add the three original-language settings to `js/data/local/tmdbSettingsStore.js` and to `js/core/profile/profileSettingsSyncFeature-tmdb-settings.js` (`export`, `project` and `import`), with the sync rule above.
 5. Use them in `js/core/tmdb/tmdbMetadataServiceMethods-01-fetch-enrichment.js` and `-02-fetch-episode-enrichment.js`, and add the globe to the title page.
+
+### Roku (`NuvioPlusIPTV-Roku`, branch `main`)
+
+BrightScript, so the rules are ported by hand. From its code at 536c0fab:
+
+1. **Has:** the metadata language per profile, synced as `tmdb_language`. `Lang_Catalog` in `components/Util.brs` is the shared TMDB list plus `es-MX`, with English names; the audio and subtitle settings use it too. `Lang_Name` has about 40 translated names, used for tracks. `Tmdb_Lang` in `components/Store.brs` follows `requestCode`, except that unset means the app's language, not `en`.
+2. **Original-language titles:** port `OriginalLanguage` into a new file and test it with the fixtures. `components/tasks/MetaTask.brs` loads the TMDB details and already reads the original language. The three settings go next to the metadata language in `components/Settings.brs`; reading and sending them goes in `components/Account.brs`, with the sync rule above. Add the globe to the title page.
+3. **Text:** its interface is written in Spanish with `L("...")` and translated in 11 `locale/*.json` files. `tools/strings.mjs` can't write that format, so new text is added there by hand.
+4. **Later:** translated names in the language lists, and dates.
+
+### Rust desktop (`NuvioDesktop-rs`, branch `main`)
+
+A fork of `haaihond/NuvioDesktop-rs`, itself a port of the Kotlin desktop app. From its code at 0fdb802:
+
+1. **Has:** the metadata language, typed as a code, with the same rules as `requestCode` and `normalizeSetting` (`crates/nuvio-metadata/src/tmdb/settings.rs`). The language names and codes in `crates/nuvio-core/src/languages.rs` come from the Kotlin app. Dates follow Desktop's `DateSkeletonDisplay` (`apps/desktop-gpui/src/locale_dates.rs`).
+2. **Original-language titles:** port `OriginalLanguage` into `crates/nuvio-metadata` and test it with the fixtures. Add the three settings to `tmdb/settings.rs` and to the list of synced settings in `crates/nuvio-sync/src/settings_blob.rs`, with the sync rule above. Add the globe to the title page.
+3. **Picker:** replace the typed code with the shared list.
+4. It shares synced settings with the Kotlin Desktop app, so both must use the names above.
 
 ## Not shared
 

@@ -1,12 +1,14 @@
 # nuvio-fork-features
 
-Features shared by my three forks of the Nuvio + IPTV apps:
+Features shared by my forks of the Nuvio and Nuvio + IPTV apps:
 
 | Fork | Platform | Stack | Default branch |
 |---|---|---|---|
 | [`tacodong/NuvioPlusIPTV`](https://github.com/tacodong/NuvioPlusIPTV) | Android TV | Kotlin, Compose for TV | `dev` |
 | [`tacodong/NuvioPlusIPTV-Desktop`](https://github.com/tacodong/NuvioPlusIPTV-Desktop) | Desktop, mobile | Kotlin Multiplatform, Compose Multiplatform | `desktop` |
 | [`tacodong/NuvioPlusIPTV-SmartTV`](https://github.com/tacodong/NuvioPlusIPTV-SmartTV) | Samsung (Tizen), LG (webOS) | web JavaScript | `main` |
+| [`tacodong-forks/NuvioPlusIPTV-Roku`](https://github.com/tacodong-forks/NuvioPlusIPTV-Roku) | Roku | BrightScript, SceneGraph | `main` |
+| [`tacodong/NuvioDesktop-rs`](https://github.com/tacodong/NuvioDesktop-rs) | Desktop, prototype | Rust, GPUI | `main` |
 
 A feature built in one fork is described here once, so the other forks can copy it in and the upstream merges in each fork stay clean. Which fork has what: [FEATURES.md](FEATURES.md).
 
@@ -15,7 +17,7 @@ A feature built in one fork is described here once, so the other forks can copy 
 The forks cannot share screens: the TV apps are d-pad interfaces, Desktop is mouse and touch, and the Smart TV app is JavaScript. They share everything under the screens.
 
 1. **`kotlin/`: pure logic** for the two Kotlin forks. Kotlin Multiplatform, `commonMain` only, standard library only, no UI. Package `nuvio.forkfeatures`.
-2. **`features/<name>/`: the definition of each feature**, for all three forks:
+2. **`features/<name>/`: the definition of each feature**, for every fork:
    - `spec.md`: behaviour, layout, keys, defaults, and what each fork adds;
    - `tokens.json`: sizes, gaps, colours, timings;
    - `fixtures/*.json`: inputs and expected outputs that every fork's tests read;
@@ -87,6 +89,10 @@ node tools/vendor.mjs --to ../NuvioPlusIPTV-SmartTV --features tivimate-guide
 That replaces `shared/nuvio-fork-features/` in the Smart TV checkout (outside `js/`, `assets/` and `res/`, so none of it ships in the TV package) and writes `SOURCE.json` with this repository's commit. The Smart TV tests read the fixtures from there. With `--strings js/i18n/forkFeatureStrings.js --prefix …` it also writes the master strings as an ES module.
 
 Commit this repository before vendoring: the tool refuses to run with uncommitted changes, so `SOURCE.json` always names a real commit.
+
+### Roku and Rust desktop: not set up yet
+
+Neither can use the Kotlin code. They port the rules by hand and can take the fixtures with `tools/vendor.mjs`, as the Smart TV app does. Nobody has tried that in either fork yet.
 
 ## Working on a feature
 
