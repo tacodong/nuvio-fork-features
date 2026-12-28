@@ -1,10 +1,10 @@
 # Voice search languages
 
-Version 2. **Status:** merged on Android TV and tried on a TV. Built on Desktop, not merged. Not possible on Samsung and LG.
+Version 2. **Status:** merged on Android TV and tried on a TV. Merged on Desktop, not tried with a real microphone yet. Not possible on Samsung and LG.
 **Origin:** Android TV. The first version is also on `feat/voice-search-languages`, based on upstream so it can be offered to homelessbrian; that branch still shows full names on the button.
 **Sources:**
 - Android TV PR #7, merged (76d29e887 on `dev`): `VoiceSearchLanguageDataStore.kt`, `VoiceSearchLanguagePicker.kt`, the chip, message and mic changes in `SearchScreen.kt`, the settings row in `livetv/mui/MuiSearch.kt`. Tried on a TV.
-- Desktop PR #58, open (`claude/desktop-voice-search`): the same picker, plus voice search itself, which Desktop didn't have. Not tried with a real microphone yet.
+- Desktop PR #58, merged (2bf118fcd on `desktop`): the same picker, plus voice search itself, which Desktop didn't have. Not tried with a real microphone yet.
 
 **People who search in more than one language pick those languages once, then switch between them with one press next to the mic.**
 
@@ -54,12 +54,12 @@ In `strings/values*/strings.xml`: `voice_search_language_auto`, `voice_search_la
 | Fork | State | Notes |
 |---|---|---|
 | Android TV | Merged (PR #7), tried on a TV | Uses the TV's speech service. The words appear when you stop speaking. |
-| Desktop | Built, not merged (PR #58) | Uses the speech recognition in macOS and Windows; the words appear as you speak. No mic on Linux. |
+| Desktop | Merged (PR #58), needs a test with a real microphone | Uses the speech recognition in macOS and Windows; the words appear as you speak. No mic on Linux. |
 | Samsung, LG | Not possible | Voice comes from the TV's own keyboard, which chooses the language itself. The app turns on its own voice search only in a web browser (`searchScreenMethods-01-get-route-state-key.js`), where it uses the browser's language. |
 
 What each fork's tests check:
 
-- **Desktop:** in PR #58, `SharedFixtureParityTest` compares `VoiceSearchLanguages.normalize` and `cycle` with `normalize`, and `tvLanguageOptions` (which leaves out `device`) with `options`. `VoiceSearchLanguageCodeTest` checks the codes. Once version 2 is on `main` here, compare `voiceSearchLanguageCode` with `codes` as well.
+- **Desktop:** `SharedFixtureParityTest` compares `VoiceSearchLanguages.normalize` and `cycle` with `normalize`, and `tvLanguageOptions` (which leaves out `device`) with `options`. `VoiceSearchLanguageCodeTest` checks the codes. When Desktop moves to version 2 of these fixtures, compare `voiceSearchLanguageCode` with `codes` as well.
 - **Android TV:** `VoiceSearchLanguageCodeTest` checks the codes. It doesn't read these fixtures yet. Compare `VOICE_SEARCH_LANGUAGE_OPTIONS` with `options` and `voiceSearchLanguageCode` with `codes`. `normalize` is private in the data store, so test it through `setChosen` and `cycleActive`.
 
 ## Not shared
