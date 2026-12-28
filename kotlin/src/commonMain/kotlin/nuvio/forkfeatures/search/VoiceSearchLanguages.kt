@@ -29,6 +29,18 @@ data class VoiceSearchLanguages private constructor(val chosen: List<String>, va
         )
 
         /**
+         * The button's short code for a language: "EN", "HU", "YUE". The region is added
+         * ("EN-US") only when two picked languages would otherwise read the same. Taken from the
+         * tag itself: a platform's Locale can give outdated codes ("iw", "in"). Not for
+         * [DEVICE_LANGUAGE], which shows the word "Auto".
+         */
+        fun code(tag: String, chosen: List<String>): String {
+            val language = tag.substringBefore('-')
+            val sameLanguage = chosen.count { it.substringBefore('-') == language }
+            return (if (sameLanguage > 1) tag else language).uppercase()
+        }
+
+        /**
          * Tidies a saved or new pick: blanks and repeats dropped, nothing picked means
          * [DEVICE_LANGUAGE], and an active language that isn't picked becomes the first one.
          */

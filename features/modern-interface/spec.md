@@ -176,10 +176,9 @@ Checked against `desktop` at 03c384f70. Its Modern screens are in `composeApp/sr
 - The guide opens without the side menu, and its group list stays open, so fewer hours fit.
 - League Networks opens as a drawer; on TV it is a page.
 
-**Not there yet:**
+**Since then:** PR #75 (15a5e6153, merged 2026-12-28) lets the arrow keys reach items inside scrolling lists: sport icons, day pills, games, groups and channels. It isn't in a release yet.
 
-- The full-screen player. [player.md](player.md) hasn't been ported; Desktop keeps its own controls.
-- Arrow keys inside scrolling lists (sport icons, day pills, games, groups, channels). Fixed in PR #75, which isn't merged.
+**Not there yet:** the full-screen player. [player.md](player.md) hasn't been ported; Desktop keeps its own controls.
 
 Not checked: Windows and Linux, a live game in the running app, and the picture inside the preview window.
 
@@ -199,4 +198,6 @@ Checked against `main` at 5411f51f. The port shipped in 1.8.0 (PR #7), with fixe
 
 The fork's `docs/iptv/android-1.2.0.md` has the full list.
 
-Not checked: anything on a Samsung TV, Game Autoplay, two channels at once in Multiview, and the player's Backups list on a TV.
+On a 2019 Samsung (Tizen 5.0), Live TV and Sports games have been used in the window and full screen. Its screens haven't been compared with Android's.
+
+Not checked on any TV: Game Autoplay, two channels at once in Multiview, and the player's Backups list.

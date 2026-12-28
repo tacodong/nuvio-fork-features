@@ -18,6 +18,18 @@ class VoiceSearchLanguagesFixtureTest {
     }
 
     @Test
+    fun codes() {
+        for (case in fixture.list("codes")) {
+            val chosen = case.getValue("chosen").strings()
+            val expected = case.obj("expected")
+            assertEquals(chosen.filter { it != VoiceSearchLanguages.DEVICE_LANGUAGE }, expected.keys.toList(), case.toString())
+            for (tag in expected.keys) {
+                assertEquals(expected.str(tag), VoiceSearchLanguages.code(tag, chosen), case.toString())
+            }
+        }
+    }
+
+    @Test
     fun normalizeAndCycle() {
         for (case in fixture.list("normalize")) {
             val actual = VoiceSearchLanguages.normalize(case.getValue("chosen").strings(), case.strOrNull("active"))
