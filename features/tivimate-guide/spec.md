@@ -16,7 +16,7 @@ The guide is an alternative layout behind one setting:
 
 | Setting | Key | Values | Default |
 |---|---|---|---|
-| Guide layout | `guideLayout` | `nuvio`, `tivimate` | `nuvio` on Android TV and Desktop; `tivimate` on Smart TV, which has only this layout today |
+| Guide layout | `guideLayout` | `nuvio`, `tivimate` | `nuvio`. No fork offers the setting today: all three show only Android TV's [Modern guide](../modern-interface/live-tv.md). Smart TV had only `tivimate` up to 1.7.1 |
 
 Strings: `tivimate_guide_layout`, `tivimate_guide_layout_nuvio`, `tivimate_guide_layout_tivimate`, `tivimate_guide_layout_description`.
 
