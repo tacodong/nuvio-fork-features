@@ -57,10 +57,10 @@ In `strings/values*/strings.xml`: `voice_search_language_auto`, `voice_search_la
 | Desktop | Merged (PR #58), needs a test with a real microphone | Uses the speech recognition in macOS and Windows; the words appear as you speak. No mic on Linux. |
 | Samsung, LG | Not possible | Voice comes from the TV's own keyboard, which chooses the language itself. The app turns on its own voice search only in a web browser (`searchScreenMethods-01-get-route-state-key.js`), where it uses the browser's language. |
 
-What each fork's tests check:
+Both forks' `SharedFixtureParityTest` compares its own code with every case here (`options`, `codes`, `normalize` and the next language):
 
-- **Desktop:** `SharedFixtureParityTest` compares `VoiceSearchLanguages.normalize` and `cycle` with `normalize`, and `tvLanguageOptions` (which leaves out `device`) with `options`. `VoiceSearchLanguageCodeTest` checks the codes. When Desktop moves to version 2 of these fixtures, compare `voiceSearchLanguageCode` with `codes` as well.
-- **Android TV:** `VoiceSearchLanguageCodeTest` checks the codes. It doesn't read these fixtures yet. Compare `VOICE_SEARCH_LANGUAGE_OPTIONS` with `options` and `voiceSearchLanguageCode` with `codes`. `normalize` is private in the data store, so test it through `setChosen` and `cycleActive`.
+- **Desktop:** `tvLanguageOptions` (which leaves out `device`), `voiceSearchLanguageCode`, `VoiceSearchLanguages.normalize` and `cycle`.
+- **Android TV:** `VOICE_SEARCH_LANGUAGE_OPTIONS`, `voiceSearchLanguageCode`, and `setChosen` and `cycleActive` in the data store, because `normalize` is private there.
 
 ## Not shared
 
