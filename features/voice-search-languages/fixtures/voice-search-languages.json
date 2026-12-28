@@ -1,9 +1,9 @@
 {
   "feature": "voice-search-languages",
-  "subject": "Languages offered, the saved pick and switching",
+  "subject": "Languages offered, the saved pick, switching and the button's codes",
   "spec": "../spec.md",
   "source": [
-    "NuvioPlusIPTV codex/voice-picker @ 1238c5aa4 VoiceSearchLanguagePicker.kt VOICE_SEARCH_LANGUAGE_OPTIONS",
+    "NuvioPlusIPTV dev @ 76d29e887 VoiceSearchLanguagePicker.kt VOICE_SEARCH_LANGUAGE_OPTIONS and voiceSearchLanguageCode (expected codes come from running this code)",
     "NuvioPlusIPTV-Desktop claude/desktop-voice-search @ fe1a6a438 VoiceSearchLanguageDataStore.kt VoiceSearchLanguages (expected values come from running this code)"
   ],
   "options": [
@@ -153,6 +153,169 @@
         "active": "zh-TW"
       },
       "nextActive": "en-US"
+    }
+  ],
+  "codes": [
+    {
+      "chosen": [
+        "en-US",
+        "hu-HU",
+        "yue-HK"
+      ],
+      "expected": {
+        "en-US": "EN",
+        "hu-HU": "HU",
+        "yue-HK": "YUE"
+      }
+    },
+    {
+      "chosen": [
+        "en-US",
+        "en-GB",
+        "zh-CN"
+      ],
+      "expected": {
+        "en-US": "EN-US",
+        "en-GB": "EN-GB",
+        "zh-CN": "ZH"
+      }
+    },
+    {
+      "chosen": [
+        "zh-CN",
+        "zh-TW",
+        "yue-HK"
+      ],
+      "expected": {
+        "zh-CN": "ZH-CN",
+        "zh-TW": "ZH-TW",
+        "yue-HK": "YUE"
+      }
+    },
+    {
+      "chosen": [
+        "he-IL",
+        "id-ID",
+        "fil-PH"
+      ],
+      "expected": {
+        "he-IL": "HE",
+        "id-ID": "ID",
+        "fil-PH": "FIL"
+      }
+    },
+    {
+      "chosen": [
+        "pt-BR"
+      ],
+      "expected": {
+        "pt-BR": "PT"
+      }
+    },
+    {
+      "chosen": [
+        "device",
+        "en-US"
+      ],
+      "expected": {
+        "en-US": "EN"
+      }
+    },
+    {
+      "chosen": [
+        "en-US",
+        "en-GB",
+        "zh-CN",
+        "zh-TW",
+        "yue-HK",
+        "es-ES",
+        "es-MX",
+        "fr-FR",
+        "de-DE",
+        "it-IT",
+        "pt-BR",
+        "pt-PT",
+        "ja-JP",
+        "ko-KR",
+        "hi-IN",
+        "bn-IN",
+        "ta-IN",
+        "vi-VN",
+        "th-TH",
+        "id-ID",
+        "ms-MY",
+        "fil-PH",
+        "ar-SA",
+        "he-IL",
+        "tr-TR",
+        "ru-RU",
+        "uk-UA",
+        "pl-PL",
+        "cs-CZ",
+        "sk-SK",
+        "hu-HU",
+        "ro-RO",
+        "bg-BG",
+        "el-GR",
+        "hr-HR",
+        "sr-RS",
+        "bs-BA",
+        "sl-SI",
+        "sq-AL",
+        "lt-LT",
+        "nl-NL",
+        "sv-SE",
+        "da-DK",
+        "nb-NO",
+        "fi-FI"
+      ],
+      "expected": {
+        "en-US": "EN-US",
+        "en-GB": "EN-GB",
+        "zh-CN": "ZH-CN",
+        "zh-TW": "ZH-TW",
+        "yue-HK": "YUE",
+        "es-ES": "ES-ES",
+        "es-MX": "ES-MX",
+        "fr-FR": "FR",
+        "de-DE": "DE",
+        "it-IT": "IT",
+        "pt-BR": "PT-BR",
+        "pt-PT": "PT-PT",
+        "ja-JP": "JA",
+        "ko-KR": "KO",
+        "hi-IN": "HI",
+        "bn-IN": "BN",
+        "ta-IN": "TA",
+        "vi-VN": "VI",
+        "th-TH": "TH",
+        "id-ID": "ID",
+        "ms-MY": "MS",
+        "fil-PH": "FIL",
+        "ar-SA": "AR",
+        "he-IL": "HE",
+        "tr-TR": "TR",
+        "ru-RU": "RU",
+        "uk-UA": "UK",
+        "pl-PL": "PL",
+        "cs-CZ": "CS",
+        "sk-SK": "SK",
+        "hu-HU": "HU",
+        "ro-RO": "RO",
+        "bg-BG": "BG",
+        "el-GR": "EL",
+        "hr-HR": "HR",
+        "sr-RS": "SR",
+        "bs-BA": "BS",
+        "sl-SI": "SL",
+        "sq-AL": "SQ",
+        "lt-LT": "LT",
+        "nl-NL": "NL",
+        "sv-SE": "SV",
+        "da-DK": "DA",
+        "nb-NO": "NB",
+        "fi-FI": "FI"
+      }
     }
   ]
 }
