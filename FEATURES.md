@@ -77,6 +77,7 @@ In this order, each in its own PR. The steps are in the spec under "What each fo
 - **Guide on Android TV, Desktop and Smart TV (2026-12-23):** Android TV's Modern guide, as written up in modern-interface.
 - **TiviMate guide (2026-12-23):** on hold on every fork while they settle on Android TV's Modern guide. It comes back later; keep its branches, spec and fixtures.
 - **Metadata language and original-language titles, descriptions and episode text (2026-12-23):** one feature, part of multi-language. Goes to all five forks (2026-12-28). Written up as version 2 on 2026-12-24; the rollout started on 2026-12-28.
+- **Logos with original-language titles (2026-12-28):** when TMDB has no logo in the original language, keep the usual one rather than showing the title as text.
 - **Voice search languages (2026-12-24):** on Android TV and Desktop. Samsung and LG can't have it; Roku and Rust desktop aren't decided.
 - **Desktop only (2026-12-23):** account switcher, menu bar, external players and right-click menus. Do not port them.
 

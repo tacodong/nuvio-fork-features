@@ -88,6 +88,7 @@ The option applies when the title's original language is one of the picked langu
 | Episode title and description | The season in the original language | The metadata-language text, for each episode and each part on its own |
 | Logo, only when the title changed | The best-rated logo in the original language | The logo that would have shown without the option |
 
+- **No logo in the original language:** the usual logo stays, even though its name is in another language and the globe is lit. Don't replace it with a text title (decided 2026-12-28).
 - **Which translation:** the title's first origin country (then its first production country), then any in that language.
 - **Chinese:** by region, in this order. The title's own code is tried before the other one for each region.
 
