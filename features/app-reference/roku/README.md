@@ -17,8 +17,8 @@ Use the directional pad and OK. Most screens do not use long press or key repeat
 | [Recordings](recordings.md) | 0 | 0 | 192 | 0 |
 | [Player](player.md) | 1 | 68 | 59 | 0 |
 | [Sports](sports.md) | 5 | 99 | 199 | 0 |
-| [NuTube, Music, VPN](media.md) | 0 | 18 | 300 | 0 |
-| [Every setting](settings/) | 73 | 352 | 1,081 | 33 |
-| **All** | **108** | **899** | **2,368** | **33** |
+| [NuTube, Music, VPN](media.md) | 0 | 36 | 282 | 0 |
+| [Every setting](settings/) | 73 | 355 | 1,078 | 33 |
+| **All** | **108** | **920** | **2,347** | **33** |
 
 These count numbered parts, not features. "Different" is strict: another size, label or key is enough, even when the page looks and works much like Android TV's. Recordings, downloads, Music, VPN and remote button changes don't exist on Roku and make up much of the Missing column.

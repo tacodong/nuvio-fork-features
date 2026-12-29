@@ -1,6 +1,6 @@
 # Music & NuTube — Roku
 
-Source `2d45650b` (`codex/page-layouts`). [Android TV reference](../../android-tv/settings/music-nutube.md).
+Source `138f8e39`. [Android TV reference](../../android-tv/settings/music-nutube.md).
 
 Music & NuTube contains NuTube settings. There is no separate Music settings section.
 
@@ -15,14 +15,17 @@ Music & NuTube contains NuTube settings. There is no separate Music settings sec
 | ID | Status | How Roku does it | Code |
 |---|---|---|---|
 | SET-MEDIA-13 | Different | “Show NuTube in the menu”, default off. Other rows appear when enabled. | `components/NuTubeUi.brs` (`NuTube_Section`) |
-| SET-MEDIA-14 | Different | NuTube is presented without sign-in; no account state or sign-out flow. | `components/NuTubeUi.brs` (`NuTube_Section`) |
-| SET-MEDIA-15 | Missing | No corresponding Roku control in this settings section. | `components/NuTubeUi.brs` (`NuTube_Section`) |
-| SET-MEDIA-16 | Different | NuTube is presented without sign-in; no account state or sign-out flow. | `components/NuTubeUi.brs` (`NuTube_Section`) |
-| SET-MEDIA-17 | Different | NuTube is presented without sign-in; no account state or sign-out flow. | `components/NuTubeUi.brs` (`NuTube_Section`) |
+| SET-MEDIA-14 | Different | “YouTube account” → “Sign in” opens a panel with a code and a QR code. One account per profile. | `components/NuTubeUi.brs` (`NuTube_SignIn`) |
+| SET-MEDIA-15 | Different | Back closes the panel and stops the sign-in. | `components/NuTubeUi.brs` (`NuTube_SignStop`) |
+| SET-MEDIA-16 | Different | The “YouTube account” row shows the account's name. | `components/NuTubeUi.brs` (`NuTube_Section`) |
+| SET-MEDIA-17 | Different | The same row opens a menu with “Sign out”, which also tells Google. | `components/NuTubeUi.brs` (`NuTube_AccountSheet`, `NuTube_SignOut`) |
 | SET-MEDIA-18–SET-MEDIA-24 | Missing | No corresponding Roku control in this settings section. | `components/NuTubeUi.brs` (`NuTube_Section`) |
 | SET-MEDIA-25 | Different | “Use H.264 video only” is off by default and limits quality to 1080p when on. | `components/NuTubeUi.brs` (`NuTube_Section`) |
 | SET-MEDIA-26 | Different | “Use H.264 video only” is off by default and limits quality to 1080p when on. | `components/NuTubeUi.brs` (`NuTube_Section`) |
-| SET-MEDIA-27–SET-MEDIA-39 | Missing | No corresponding Roku control in this settings section. | `components/NuTubeUi.brs` (`NuTube_Section`) |
+| SET-MEDIA-27 | Different | “Quality” is the highest NuTube may use: Automatic, or 2160p to 360p. The player changes the same setting. | `components/NuTubeUi.brs` (`NuTube_QualitySheet`) |
+| SET-MEDIA-28–SET-MEDIA-35 | Missing | No corresponding Roku control in this settings section. | `components/NuTubeUi.brs` (`NuTube_Section`) |
+| SET-MEDIA-36 | Different | “Hidden channels” opens a list; choosing one shows it again. | `components/NuTubeUi.brs` (`NuTube_Row`) |
+| SET-MEDIA-37–SET-MEDIA-39 | Missing | No corresponding Roku control in this settings section. | `components/NuTubeUi.brs` (`NuTube_Section`) |
 | SET-MEDIA-40 | Different | “Skip sponsors (SponsorBlock)” defaults off. Enabling it reveals individual segment categories. | `components/NuTubeUi.brs` (`NuTube_Section`); `components/NuTubeUi.brs` (`NuTube_KindNames`) |
 | SET-MEDIA-41–SET-MEDIA-42 | Missing | No corresponding Roku control in this settings section. | `components/NuTubeUi.brs` (`NuTube_Section`) |
 | SET-MEDIA-43 | Different | “Skip sponsors (SponsorBlock)” defaults off. Enabling it reveals individual segment categories. | `components/NuTubeUi.brs` (`NuTube_Section`); `components/NuTubeUi.brs` (`NuTube_KindNames`) |
