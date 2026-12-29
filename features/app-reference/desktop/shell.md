@@ -274,7 +274,9 @@ Review, trust-warning and official headings/bodies use the same text and HTTPS/p
 
 ### SHELL-11 Sidebar and top bar
 
-**Screenshot.** `desktop-shell-menu-rail.jpg`, `desktop-shell-menu-hover.jpg`, `desktop-shell-top-bar.jpg`, `desktop-shell-navigation-choice.jpg`
+**Screenshot.** `desktop-shell-menu-rail.jpg`, [`desktop-shell-menu-hover.jpg`](images/desktop-shell-menu-hover.jpg), `desktop-shell-top-bar.jpg`, `desktop-shell-navigation-choice.jpg`
+
+![Desktop: shell menu hover](images/desktop-shell-menu-hover.jpg)
 
 | ID | Same, different or missing | How Desktop does it (layout, mouse, right-click, hover, keyboard, narrow window) | Code |
 |---|---|---|---|

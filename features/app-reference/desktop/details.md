@@ -4,7 +4,9 @@ Source `3f7e7117d`. Paths are relative to `composeApp/src/commonMain/kotlin/com/
 
 ### DETAIL-01 Movie and series overview
 
-**Screenshot.** `desktop-details-movie.jpg`, `desktop-details-series.jpg`
+**Screenshot.** [`desktop-details-movie.jpg`](images/desktop-details-movie.jpg), `desktop-details-series.jpg`
+
+![Desktop: details movie](images/desktop-details-movie.jpg)
 
 | ID | Same, different or missing | How Desktop does it (layout, mouse, right-click, hover, keyboard, narrow window) | Code |
 |---|---|---|---|

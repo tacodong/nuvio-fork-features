@@ -1,6 +1,8 @@
 # TV guide
 
-Open Settings → Live TV & extras → TV guide. Guide Layout changes channel rows; Guide Listings changes schedule retention; Reminders lists and schedules notifications. Click a switch or action; Escape closes its dialog and the back button returns to headings. Screenshot: `desktop-settings-tv-guide.jpg`.
+Open Settings → Live TV & extras → TV guide. Guide Layout changes channel rows; Guide Listings changes schedule retention; Reminders lists and schedules notifications. Click a switch or action; Escape closes its dialog and the back button returns to headings. Screenshot: [`desktop-settings-tv-guide.jpg`](../images/desktop-settings-tv-guide.jpg).
+
+![Desktop: settings tv guide](../images/desktop-settings-tv-guide.jpg)
 
 | ID | Name | Description on screen | Choices (default in bold) | Saved as | Shown or enabled when | What it changes in the app | Syncs |
 |---|---|---|---|---|---|---|---|

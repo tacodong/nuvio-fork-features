@@ -2,7 +2,9 @@
 
 Open Settings → Look → Appearance for themes, display, the app icon and the language. Escape dismisses an open picker, then returns to Look. Navigation styles moved to [Layout](layout.md); the Android TV launcher aliases, app font and Ambient Mode are not on this page.
 
-**Screenshot.** `desktop-settings-appearance.jpg`, `desktop-settings-custom-theme.jpg`, `desktop-settings-app-icon.jpg`, `desktop-settings-language.jpg`.
+**Screenshot.** [`desktop-settings-appearance.jpg`](../images/desktop-settings-appearance.jpg), `desktop-settings-custom-theme.jpg`, `desktop-settings-app-icon.jpg`, `desktop-settings-language.jpg`.
+
+![Desktop: settings appearance](../images/desktop-settings-appearance.jpg)
 
 ## Theme
 

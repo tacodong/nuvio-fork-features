@@ -1,6 +1,8 @@
 # Music and NuTube
 
-Open Settings → Live TV & extras → Music & NuTube, then choose the feature's heading. Click its switch to make the feature available; its options appear below while it is on. The back arrow returns to Settings. Escape dismisses a picker or sign-in dialog before leaving the page. Screenshot slots: `desktop-settings-music.jpg`, `desktop-settings-nutube.jpg`.
+Open Settings → Live TV & extras → Music & NuTube, then choose the feature's heading. Click its switch to make the feature available; its options appear below while it is on. The back arrow returns to Settings. Escape dismisses a picker or sign-in dialog before leaving the page. Screenshot slots: [`desktop-settings-music.jpg`](../images/desktop-settings-music.jpg), `desktop-settings-nutube.jpg`.
+
+![Desktop: settings music](../images/desktop-settings-music.jpg)
 
 ## Music
 

@@ -1,6 +1,8 @@
 # Watching
 
-Open Settings → Live TV & extras → Watching. Click Changing channels or Picture & sound. For initial group, Home preview and clock format go to Home & menu. Escape dismisses the open sheet; click the settings back arrow to return to headings. Screenshot: `desktop-settings-watching.jpg`.
+Open Settings → Live TV & extras → Watching. Click Changing channels or Picture & sound. For initial group, Home preview and clock format go to Home & menu. Escape dismisses the open sheet; click the settings back arrow to return to headings. Screenshot: [`desktop-settings-watching.jpg`](../images/desktop-settings-watching.jpg).
+
+![Desktop: settings watching](../images/desktop-settings-watching.jpg)
 
 ## Changing channels and Picture & sound
 

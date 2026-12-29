@@ -36,7 +36,9 @@ Desktop keeps the [Modern colours and layout](../../modern-interface/spec.md#des
 
 ### SPORT-03 All Events, sport and league schedules
 
-**Screenshot.** `desktop-sports-all-events.jpg`, `desktop-sports-sport.jpg`, `desktop-sports-league.jpg`
+**Screenshot.** [`desktop-sports-all-events.jpg`](images/desktop-sports-all-events.jpg), `desktop-sports-sport.jpg`, `desktop-sports-league.jpg`
+
+![Desktop: sports all events](images/desktop-sports-all-events.jpg)
 
 | ID | Same, different or missing | How Desktop does it (layout, mouse, right-click, hover, keyboard, narrow window) | Code |
 |---|---|---|---|
@@ -161,7 +163,9 @@ Desktop keeps the [Modern colours and layout](../../modern-interface/spec.md#des
 
 ### SPORT-14 Game drawer and action row
 
-**Screenshot.** `desktop-sports-game-upcoming.jpg`, `desktop-sports-game-live.jpg`, `desktop-sports-game-finished.jpg`
+**Screenshot.** [`desktop-sports-game-upcoming.jpg`](images/desktop-sports-game-upcoming.jpg), `desktop-sports-game-live.jpg`, `desktop-sports-game-finished.jpg`
+
+![Desktop: sports game upcoming](images/desktop-sports-game-upcoming.jpg)
 
 | ID | Same, different or missing | How Desktop does it (layout, mouse, right-click, hover, keyboard, narrow window) | Code |
 |---|---|---|---|

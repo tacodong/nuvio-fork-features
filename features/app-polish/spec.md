@@ -142,7 +142,7 @@ Desktop file names are in `tacodong/NuvioPlusIPTV-Desktop`, branch `desktop`, un
 Read from each app's source on 2026-12-29, not seen on screen. Update a row when an item is fixed or checked on screen.
 
 - **Rust:** `NuvioDesktop-rs`, the unreleased full port (`prototype/full-port` at `116766d`). The public `main` has no Live TV yet. Paths are under `apps/desktop-gpui/src/`.
-- **Web:** `NuvioWeb`, `web` at `8e3f8b2b`, and for Live TV the branch `codex/preact-livetv-module` at `839f566f`, where Live TV is off by default. The L rows are from `3b408323`, run in a browser with sample channels. Paths are under `js/` unless another folder is given.
+- **Web:** `NuvioWeb`, `web` at `8e3f8b2b`, and for Live TV the branch `codex/preact-livetv-module` at `839f566f`, where Live TV is off by default. The L rows are from `3b408323` and K2, K3, V2 and V3 from `c516d7a2`, run in a browser with sample data. Paths are under `js/` unless another folder is given.
 - **Roku:** `NuvioPlusIPTV-Roku`, `main` at `e2d57a57`; P1 and P4 read again at `2d45650b`. Paths are under `components/`. It has no mouse, keyboard or window, so P3, L2, L4 and K1–K3 don't apply.
 
 | Item | Rust | Web | Roku |
@@ -160,11 +160,11 @@ Read from each app's source on 2026-12-29, not seen on screen. Update a row when
 | L5 previous channel | **Fix:** has it, but not on Backspace. `desktop/live_tv/watched.rs` | Fixed: Backspace and More. `modules/livetv/live.js` |
 | L6 channel number | **Fix:** uses 6 digits and 1.5 seconds, and shows no name. `desktop/live_tv/watched.rs` | Fixed. `modules/livetv/liveKeys.js` |
 | K1 shortcuts | **Missing:** Settings has none; Search is on Cmd/Ctrl+K. `desktop/spatial/input.rs` | Leaves them to the browser. Decide whether the installed app should differ | Doesn't apply |
-| K2 pop-ups | **Fix:** buttons wrap, but scroll away with the text. `desktop/live_tv/top.rs` | **Fix:** buttons don't wrap and scroll away. `modules/livetv/tvguide.js` | Doesn't apply |
-| K3 hover cards | **Look:** does scrolling Home close the card? `desktop/poster_preview.rs` | **Fix:** scrolling moves the card instead of closing it. `ui/components/desktopMediaHoverPreview.js` | Doesn't apply |
+| K2 pop-ups | **Fix:** buttons wrap, but scroll away with the text. `desktop/live_tv/top.rs` | Fixed: the text scrolls and the buttons wrap below it. `modules/livetv/modern.js` | Doesn't apply |
+| K3 hover cards | **Look:** does scrolling Home close the card? `desktop/poster_preview.rs` | Fixed: closes on a scroll, a key, a click elsewhere or Back. `ui/components/desktopMediaHoverPreview.js` | Doesn't apply |
 | V1 default color | OK | OK | **Look:** Live TV search results. `views/LiveSearchUi.brs` |
-| V2 posters | **Fix:** a failed address shows nothing. `desktop/poster_card.rs` | **Fix:** a failed address never tries another image. `ui/screens/library/libraryScreen.js` | **Look:** has a fallback; failed images weren't seen on screen. `views/PosterItem.brs` |
-| V3 wording | **Fix:** "Tap to retry" remains. `assets/i18n/en.json`, and texts inside the Rust files | **Fix:** "Tap play" remains. `res/values/strings.xml` | OK in English |
+| V2 posters | **Fix:** a failed address shows nothing. `desktop/poster_card.rs` | Fixed on Library, Home, Search and See all; Library was checked in a browser. `ui/components/posterArt.js` | **Look:** has a fallback; failed images weren't seen on screen. `views/PosterItem.brs` |
+| V3 wording | **Fix:** "Tap to retry" remains. `assets/i18n/en.json`, and texts inside the Rust files | Fixed in English. Phone-only steps, such as adding the app to an iPhone, still say "tap". `res/values/strings.xml` | OK in English |
 | V4 dead settings | **Fix:** search on a Mac lists controller settings the page hides. `desktop/settings/search.rs` | **Look:** the visible settings weren't all traced | **Look:** the settings weren't all traced |
 
 **Desktop:** all items are fixed in code. P1, P2, P5 and L1–L4 were also checked on screen on a Mac. The rest is being checked on screen before release `desktop.5`; if that changes a rule, it is corrected here. The code is in PR #95 (merged) and PR #97.

@@ -15,6 +15,8 @@ Unlike TV there is no separate Anime Skip integration entry. Open **Media → Pl
 
 **Code.** `IntegrationsSettingsPage.kt` → `integrationsContent`; `SettingsScreen.kt` → page dispatch; `ExtrasSettings.kt`; `UsenetRepository.kt` → `isSupported`; `UsenetPlatform.desktop.kt` → `isSupported`.
 
+![Desktop: settings integrations](../images/desktop-settings-integrations.jpg)
+
 ## TMDB Enrichment
 
 The page exposes enrichment, key, metadata language, original-language override and module switches. Defaults below are after reading Desktop storage, not before it loads. Desktop defaults Season Posters **On** unlike TV. It does not render the TV Modern Home or Enrich Continue Watching switches in this page.
@@ -87,4 +89,4 @@ The Usenet page is absent when the Desktop engine binary is not available. When 
 - SET-INT-06–28, D-INT-04 — exact provider buttons, connection and format editor screens, preparation default on enable, limits and choices, credentials versus preferences sync.
 - SET-INT-30–84, 114–205 — Usenet source/engine defaults, sorting, providers, editing, reports, diagnostics, permissions and sync; IDs are TV audit ranges, not an assertion of Desktop parity.
 - SET-INT-85–111, D-INT-01–03 — exact module descriptions, editor validation and gating, ratings provider order and credential sync.
-- SET-INT-01–04 — check on screen: keyboard focus after closing an integration editor; narrow-window wrapping. Screenshot slot: `desktop-settings-integrations.jpg`.
+- SET-INT-01–04 — check on screen: keyboard focus after closing an integration editor; narrow-window wrapping. Screenshot slot: [`desktop-settings-integrations.jpg`](../images/desktop-settings-integrations.jpg).

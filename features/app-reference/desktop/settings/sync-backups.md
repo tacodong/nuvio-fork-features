@@ -2,7 +2,9 @@
 
 > **Only partly compared with Android TV.** A TV number that isn't on this page hasn't been compared yet. It doesn't mean Desktop lacks it.
 
-Open Settings → Live TV & extras → Sharing. Expand **Profiles**, **Sync to your other devices**, **Backups**, or **Other settings**. Click a row to open a choice or file dialog. Escape dismisses the current dialog and the settings back arrow leaves Sharing. Screenshot slots: `desktop-settings-sharing.jpg`, `desktop-settings-setup-sync.jpg`, `desktop-settings-backups.jpg`.
+Open Settings → Live TV & extras → Sharing. Expand **Profiles**, **Sync to your other devices**, **Backups**, or **Other settings**. Click a row to open a choice or file dialog. Escape dismisses the current dialog and the settings back arrow leaves Sharing. Screenshot slots: `desktop-settings-sharing.jpg`, `desktop-settings-setup-sync.jpg`, [`desktop-settings-backups.jpg`](../images/desktop-settings-backups.jpg).
+
+![Desktop: settings backups](../images/desktop-settings-backups.jpg)
 
 ## Profiles and Other settings
 

@@ -4,7 +4,9 @@ Source `3f7e7117d`. See [TV reference](../android-tv/live-tv.md) for correspondi
 
 ### LIVE-01 Playlists & guides
 
-**Screenshot.** `desktop-live-tv-sources.jpg`
+**Screenshot.** [`desktop-live-tv-sources.jpg`](images/desktop-live-tv-sources.jpg)
+
+![Desktop: live tv sources](images/desktop-live-tv-sources.jpg)
 
 | ID | Same, different or missing | How Desktop does it | Code |
 |---|---|---|---|
@@ -16,7 +18,9 @@ Source `3f7e7117d`. See [TV reference](../android-tv/live-tv.md) for correspondi
 
 ### LIVE-02 Add/edit sources
 
-**Screenshot.** `desktop-live-tv-add-m3u.jpg` · `desktop-live-tv-add-xtream.jpg` · `desktop-live-tv-add-stalker.jpg` · `desktop-live-tv-add-epg.jpg`
+**Screenshot.** [`desktop-live-tv-add-m3u.jpg`](images/desktop-live-tv-add-m3u.jpg) · `desktop-live-tv-add-xtream.jpg` · `desktop-live-tv-add-stalker.jpg` · `desktop-live-tv-add-epg.jpg`
+
+![Desktop: live tv add m3u](images/desktop-live-tv-add-m3u.jpg)
 
 | ID | Same, different or missing | How Desktop does it | Code |
 |---|---|---|---|
@@ -83,7 +87,9 @@ Click or Tab to inputs, use OS text editing keys and mouse for switches. Advance
 
 ### LIVE-04 Channels
 
-**Screenshot.** `desktop-live-tv-channels.jpg` · `desktop-live-tv-channels-preview.jpg`
+**Screenshot.** [`desktop-live-tv-channels.jpg`](images/desktop-live-tv-channels.jpg) · `desktop-live-tv-channels-preview.jpg`
+
+![Desktop: live tv channels](images/desktop-live-tv-channels.jpg)
 
 | ID | Same, different or missing | How Desktop does it | Code |
 |---|---|---|---|
@@ -95,7 +101,11 @@ Click or Tab to inputs, use OS text editing keys and mouse for switches. Advance
 
 ### LIVE-05 Guide and programme menus
 
-**Screenshot.** `desktop-live-tv-guide.jpg` · `desktop-live-tv-guide-program.jpg` · `desktop-live-tv-guide-information.jpg`
+**Screenshot.** [`desktop-live-tv-guide.jpg`](images/desktop-live-tv-guide.jpg) · [`desktop-live-tv-guide-program.jpg`](images/desktop-live-tv-guide-program.jpg) · `desktop-live-tv-guide-information.jpg`
+
+![Desktop: live tv guide](images/desktop-live-tv-guide.jpg)
+
+![Desktop: live tv guide program](images/desktop-live-tv-guide-program.jpg)
 
 | ID | Same, different or missing | How Desktop does it | Code |
 |---|---|---|---|
@@ -136,7 +146,11 @@ Grid hover updates selection. Left click focuses the cell and then opens full de
 
 ### LIVE-06 Search and Tools
 
-**Screenshot.** `desktop-live-tv-search.jpg` · `desktop-live-tv-tools.jpg` · `desktop-live-tv-display.jpg`
+**Screenshot.** [`desktop-live-tv-search.jpg`](images/desktop-live-tv-search.jpg) · [`desktop-live-tv-tools.jpg`](images/desktop-live-tv-tools.jpg) · `desktop-live-tv-display.jpg`
+
+![Desktop: live tv search](images/desktop-live-tv-search.jpg)
+
+![Desktop: live tv tools](images/desktop-live-tv-tools.jpg)
 **Input.** In **Live TV** › **Tools**, left-click or focused Enter/Numpad Enter activates a row; right-click has no alternative action. Escape or outside click dismisses. Search, display, available standard actions and available additional actions appear in that order. **Live TV display** opens **Guide** from Guide, otherwise **Groups & channels**; its tabs use the same click/focused Enter and no secondary action.
 
 | ID | Same, different or missing | How Desktop does it | Code |
@@ -164,7 +178,9 @@ Grid hover updates selection. Left click focuses the cell and then opens full de
 
 ### LIVE-07 Channel options and edit dialogs
 
-**Screenshot.** `desktop-live-tv-channel-options.jpg`
+**Screenshot.** [`desktop-live-tv-channel-options.jpg`](images/desktop-live-tv-channel-options.jpg)
+
+![Desktop: live tv channel options](images/desktop-live-tv-channel-options.jpg)
 
 Right-click a channel or choose the preview’s options button. The Modern quick menu runs Play → Watch from the start → Past shows → Favorite → Record now/Stop recording → Schedule → Rename → Number → Logo → EPG → Copy → Fix Match → Hide → More. **More actions** hands off to the separate full channel sheet. Quick rows use click or focused Enter/Numpad Enter; right-click opens quick from channel row, but inside the quick menu does not activate a row. Escape/backdrop close. In the full sheet the recording rows are supplied by the Channels caller, but not by Guide.
 

@@ -1,6 +1,8 @@
 # Channels & playlists
 
-Open Settings → Live TV & extras → Channels & playlists. Click Playlists & Guides, Channels or Groups. Clicking a source opens its actions, not its edit form; Escape closes dialogs and the settings back button returns to headings. Screenshot: `desktop-settings-playlists-guides.jpg`.
+Open Settings → Live TV & extras → Channels & playlists. Click Playlists & Guides, Channels or Groups. Clicking a source opens its actions, not its edit form; Escape closes dialogs and the settings back button returns to headings. Screenshot: [`desktop-settings-playlists-guides.jpg`](../images/desktop-settings-playlists-guides.jpg).
+
+![Desktop: settings playlists guides](../images/desktop-settings-playlists-guides.jpg)
 
 ## Playlists & Guides
 
