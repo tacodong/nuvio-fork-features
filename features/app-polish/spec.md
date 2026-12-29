@@ -143,14 +143,14 @@ Read from each app's source on 2026-12-29, not seen on screen. Update a row when
 
 - **Rust:** `NuvioDesktop-rs`, the unreleased full port (`prototype/full-port` at `116766d`). The public `main` has no Live TV yet. Paths are under `apps/desktop-gpui/src/`.
 - **Web:** `NuvioWeb`, `web` at `8e3f8b2b`, and for Live TV the branch `codex/preact-livetv-module` at `839f566f`, where Live TV is off by default. The L rows are from `3b408323` and K2, K3, V2 and V3 from `c516d7a2`, run in a browser with sample data. Paths are under `js/` unless another folder is given.
-- **Roku:** `NuvioPlusIPTV-Roku`, `main` at `e2d57a57`. Paths are under `components/`. It has no mouse, keyboard or window, so P3, L2, L4 and K1–K3 don't apply.
+- **Roku:** `NuvioPlusIPTV-Roku`, `main` at `e2d57a57`; P1 and P4 read again at `2d45650b`. Paths are under `components/`. It has no mouse, keyboard or window, so P3, L2, L4 and K1–K3 don't apply.
 
 | Item | Rust | Web | Roku |
 |---|---|---|---|
-| P1 pages | **Missing:** Calendar, On Demand, Recordings, Downloads and the synced order. `desktop/topbar.rs` | **Missing:** has four main pages; the Live TV branch adds Live TV and Sports. `ui/components/desktopNavigation.js` | **Missing:** On Demand, Recordings, Downloads and the synced order. `views/NavRail.brs` |
+| P1 pages | **Missing:** Calendar, On Demand, Recordings, Downloads and the synced order. `desktop/topbar.rs` | **Missing:** has four main pages; the Live TV branch adds Live TV and Sports. `ui/components/desktopNavigation.js` | **Missing:** Recordings, Downloads and the synced order. `views/NavRail.brs` |
 | P2 menu stays | **Fix:** Calendar and separate library pages hide it. `desktop/view.rs` | OK | OK for the main pages |
 | P3 menu covers page | **Fix:** choosing a page doesn't close it. `desktop/shell.rs` | **Look:** does the sidebar fold after a click? `css/desktop.css` | Doesn't apply |
-| P4 icons | **Fix:** no shared icon table; On Demand has a movie icon. `desktop/topbar.rs`, `desktop/live_tv/top.rs` | Not yet: none of the three pages is in the menu | **Missing:** no icons for On Demand and Music. `views/NavRail.brs` |
+| P4 icons | **Fix:** no shared icon table; On Demand has a movie icon. `desktop/topbar.rs`, `desktop/live_tv/top.rs` | Not yet: none of the three pages is in the menu | **Look:** On Demand has a play icon. There is no Music. `views/NavRail.brs` |
 | P5 names fit | **Fix:** labels are cut at a fixed width. `desktop/topbar.rs`, `desktop/shell.rs` | **Look:** try the longest language | **Fix:** the name box has a fixed width. `views/NavRail.brs` |
 | F1 no account | **Fix:** same empty picker as Desktop had. `desktop.rs:login`, `crates/nuvio-sync/src/profiles.rs` | OK | **Fix:** the first profile is called Main, not Profile 1. `Store.brs` |
 | L1 control bar | **Fix:** channel guide and sleep timer only in full screen. `hud.rs` | Fixed: live channels have their own player and bar. No record button; the web server can't record. `modules/livetv/live.js` |
