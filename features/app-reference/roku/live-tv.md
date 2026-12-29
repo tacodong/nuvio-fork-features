@@ -2,6 +2,8 @@
 
 Source `2d45650b` (`codex/page-layouts`). [Android TV reference](../android-tv/live-tv.md).
 
+The guide matching in LIVE-05A was updated from `2f6939b8` (`main`) and seen on a Roku Ultra unless a row says otherwise.
+
 The Guide, Channels, options and Tools drawers, full-screen banner and button bar, Quick Channels and the channel browser were listed as seen in Roku Ultra stills. The behavior and measurements below come from source.
 
 ### LIVE-01 Playlists & guides
@@ -75,7 +77,7 @@ The Guide, Channels, options and Tools drawers, full-screen banner and button ba
 
 | ID | Status | How Roku does it | Code |
 |---|---|---|---|
-| LIVE-05A | Different | Top bar, group rail and timeline below the info panel. Poster 147×221 px, info starts at x=323; default guide rows are 79 px high on 91 px pitch. Up on the first row goes to the top bar. | `components/views/LiveScreen.brs` (`Live_Layout`); `components/views/LiveScreen.brs` (`Live_Render`); `components/views/LiveScreen.brs` (`Live_GridKey`) |
+| LIVE-05A | Different | Top bar, group rail and timeline below the info panel. Poster 147×221 px, info starts at x=323; default guide rows are 79 px high on 91 px pitch. Up on the first row goes to the top bar. Programs are matched by the channel’s guide ID, then by the same ID in another guide, then by name, as on Android TV. | `components/views/LiveScreen.brs` (`Live_Layout`); `components/views/LiveScreen.brs` (`Live_Render`); `components/views/LiveScreen.brs` (`Live_GridKey`); `components/Iptv.brs` (`Iptv_EpgUse`, `Iptv_EpgFill`) |
 | LIVE-05B-01 | Different | OK on a current listing tunes or opens full screen; not a separate program-menu row. | `components/views/LiveScreen.brs` (`Live_GridKey`) |
 | LIVE-05B-02 | Different | “Watch from the beginning” appears when catch-up and a current program are available. | `components/LiveUi.brs` (`Live_OptionsSheet`) |
 | LIVE-05B-03 | Different | Program details are in the guide info panel or channel card, not a standalone program info / Fix Match dialog. | `components/views/LiveScreen.brs` (`Live_RenderInfo`) |

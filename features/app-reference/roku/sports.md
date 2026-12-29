@@ -2,6 +2,8 @@
 
 Source `2d45650b` (`codex/page-layouts`). [Android TV reference](../android-tv/sports.md).
 
+The My Sports, Tables and League Networks rows were updated from `2f6939b8` (`main`) and seen on a Roku Ultra unless a row says otherwise.
+
 All Events, the game drawer and Follow were listed as seen in Roku Ultra stills. The game drawer is 1,102 px wide; the comparison below is from source.
 
 ### SPORT-01 Sports hub and toolbar
@@ -10,9 +12,10 @@ All Events, the game drawer and Follow were listed as seen in Roku Ultra stills.
 |---|---|---|---|
 | SPORT-01A | Different | “My Sports” opens followed shelves; no hold menu. | `components/views/SportsScreen.brs` (`Sports_PaintBar`); `components/views/SportsScreen.brs` (`Sports_BarKey`) |
 | SPORT-01A2 | Same | “All Events” opens the full schedule. | `components/views/SportsScreen.brs` (`Sports_BarKey`) |
-| SPORT-01A3 | Missing | No matching control in the Sports hub, game drawer, Follow page or Sports options at this revision. | `components/SportsUi.brs` (`Sports_OptionsSheet`); `components/views/SportsScreen.brs` (`Sports_BarKey`); `components/views/SportsGameScreen.brs` (`Game_Content`) |
+| SPORT-01A3 | Different | “League Networks” opens the list of league channels. | `components/views/SportsScreen.brs` (`Sports_BarKey`), `components/views/SportsNetworks.brs` |
 | SPORT-01B | Different | Sport buttons come from selected/followed leagues; no long-press reorder. | `components/SportsUi.brs` (`Sports_BarSports`) |
-| SPORT-01B2–SPORT-01C | Missing | No matching control in the Sports hub, game drawer, Follow page or Sports options at this revision. | `components/SportsUi.brs` (`Sports_OptionsSheet`); `components/views/SportsScreen.brs` (`Sports_BarKey`); `components/views/SportsGameScreen.brs` (`Game_Content`) |
+| SPORT-01B2 | Missing | No matching control in the Sports hub, game drawer, Follow page or Sports options at this revision. | `components/SportsUi.brs` (`Sports_OptionsSheet`); `components/views/SportsScreen.brs` (`Sports_BarKey`); `components/views/SportsGameScreen.brs` (`Game_Content`) |
+| SPORT-01C | Different | “Tables” replaces the page below the toolbar with standings. | `components/views/SportsScreen.brs` (`Sports_OpenTables`), `components/views/SportsTables.brs` |
 | SPORT-01C2 | Same | “Hide scores” / “Show scores” toggles spoilers; default off. | `components/SportsUi.brs` (`onSportsEvent`); `components/SportsUi.brs` (`Sports_View`) |
 | SPORT-01C3 | Missing | No matching control in the Sports hub, game drawer, Follow page or Sports options at this revision. | `components/SportsUi.brs` (`Sports_OptionsSheet`); `components/views/SportsScreen.brs` (`Sports_BarKey`); `components/views/SportsGameScreen.brs` (`Game_Content`) |
 | SPORT-01C4 | Different | “Follow” opens a page for teams, leagues and names. | `components/SportsFollowUi.brs` (`Sf_OpenPage`) |
@@ -23,9 +26,9 @@ All Events, the game drawer and Follow were listed as seen in Roku Ultra stills.
 
 | ID | Status | How Roku does it | Code |
 |---|---|---|---|
-| SPORT-02A | Different | Followed live/today and upcoming shelves, with followed-league shelves; no separate standings spotlight. | `components/views/SportsScreen.brs` (`Sports_Shelves`) |
-| SPORT-02B | Missing | No matching control in the Sports hub, game drawer, Follow page or Sports options at this revision. | `components/SportsUi.brs` (`Sports_OptionsSheet`); `components/views/SportsScreen.brs` (`Sports_BarKey`); `components/views/SportsGameScreen.brs` (`Game_Content`) |
-| SPORT-02C | Different | Followed live/today and upcoming shelves, with followed-league shelves; no separate standings spotlight. | `components/views/SportsScreen.brs` (`Sports_Shelves`) |
+| SPORT-02A | Different | A large card for the live or next game of the teams you follow. OK opens the game; hold OK watches it. | `components/views/SportsScreen.brs` (`Sports_Lead`, `Sports_Held`) |
+| SPORT-02B | Different | A short table for that game’s league beside the card, with the game’s teams marked. Not shown with scores hidden. | `components/views/SportsScreen.brs` (`Sports_Mini`, `Sports_PaintMini`), `components/SportsTables.brs` (`Stb_Mini`) |
+| SPORT-02C | Different | A row for each followed team: earlier games to the left of the current or next one, and the last result in the heading. | `components/views/SportsScreen.brs` (`Sports_Shelves`, `Sports_PaintLast`) |
 | SPORT-02D | Different | “Follow more” opens the Follow page. | `components/views/SportsScreen.brs` (`Sports_Shelves`); `components/views/SportsScreen.brs` (`Sports_RowKey`) |
 
 ### SPORT-03 All Events, sport and league schedules
@@ -71,7 +74,7 @@ All Events, the game drawer and Follow were listed as seen in Roku Ultra stills.
 
 | ID | Status | How Roku does it | Code |
 |---|---|---|---|
-| SPORT-07A–SPORT-07B | Missing | No matching control in the Sports hub, game drawer, Follow page or Sports options at this revision. | `components/SportsUi.brs` (`Sports_OptionsSheet`); `components/views/SportsScreen.brs` (`Sports_BarKey`); `components/views/SportsGameScreen.brs` (`Game_Content`) |
+| SPORT-07A–SPORT-07B | Different | “Tables” lists leagues that have a table, and shows the picked league’s standings. OK on a team opens its choices. Pressing OK on a team was not tried on a Roku. | `components/views/SportsTables.brs` (`Stv_Table`, `Stv_Fill`), `components/SportsTables.brs` (`Stb_Parse`) |
 
 ### SPORT-08 Team card
 
@@ -113,13 +116,13 @@ All Events, the game drawer and Follow were listed as seen in Roku Ultra stills.
 
 | ID | Status | How Roku does it | Code |
 |---|---|---|---|
-| SPORT-12A–SPORT-12B | Missing | No matching control in the Sports hub, game drawer, Follow page or Sports options at this revision. | `components/SportsUi.brs` (`Sports_OptionsSheet`); `components/views/SportsScreen.brs` (`Sports_BarKey`); `components/views/SportsGameScreen.brs` (`Game_Content`) |
+| SPORT-12A–SPORT-12B | Different | Each network matched to one of your channels, with what’s on now and next. OK plays it full screen and Back returns to the same row. No video beside the list. | `components/views/SportsNetworks.brs` (`Snv_Paint`, `onKey`), `components/SportsNetworks.brs` (`Snet_Find`) |
 
 ### SPORT-13 Network options and picker
 
 | ID | Status | How Roku does it | Code |
 |---|---|---|---|
-| SPORT-13A–SPORT-13B | Missing | No matching control in the Sports hub, game drawer, Follow page or Sports options at this revision. | `components/SportsUi.brs` (`Sports_OptionsSheet`); `components/views/SportsScreen.brs` (`Sports_BarKey`); `components/views/SportsGameScreen.brs` (`Game_Content`) |
+| SPORT-13A–SPORT-13B | Different | OK plays the network’s channel full screen. `*` lists its other copies; there is no search by name here. The list of copies was not tried on a Roku. | `components/views/SportsNetworks.brs` (`onKey`), `components/SportsUi.brs` (`Sports_NetworkSheet`) |
 
 ### SPORT-14 Game drawer and action row
 
@@ -173,8 +176,8 @@ All Events, the game drawer and Follow were listed as seen in Roku Ultra stills.
 
 | ID | Status | How Roku does it | Code |
 |---|---|---|---|
-| SPORT-18A | Different | Form and Table data can appear inside the game drawer, not in a top-level Tables route. | `components/views/SportsGameScreen.brs` (`onView`) |
-| SPORT-18B | Different | Form and Table data can appear inside the game drawer, not in a top-level Tables route. | `components/views/SportsGameScreen.brs` (`onView`) |
+| SPORT-18A | Different | Form data is inside the game drawer. | `components/views/SportsGameScreen.brs` (`onView`) |
+| SPORT-18B | Different | The table is in the game drawer, and also in the “Tables” page (SPORT-07). | `components/views/SportsGameScreen.brs` (`onView`), `components/views/SportsTables.brs` |
 | SPORT-18C | Missing | No matching control in the Sports hub, game drawer, Follow page or Sports options at this revision. | `components/SportsUi.brs` (`Sports_OptionsSheet`); `components/views/SportsScreen.brs` (`Sports_BarKey`); `components/views/SportsGameScreen.brs` (`Game_Content`) |
 
 ### SPORT-19 Info tab and broadcasts
