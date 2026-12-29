@@ -2,6 +2,8 @@
 
 Source `2d45650b` (`codex/page-layouts`). This page describes code only, except that the full-screen Live TV bar, Quick Channels and channel list were also seen on a Roku Ultra. Code paths are relative to the Roku repository. Sizes use a 1920 × 1080 px canvas. ID ranges follow the order in the matching Android TV page.
 
+The audio, subtitle and source rows (PLAY-01E to 01H, PLAY-03 to PLAY-05) were updated from `2f6939b8` (`main`) and seen on a Roku Ultra unless a row says otherwise.
+
 ### PLAY-01 Movie/episode player bar
 
 | ID | Status | How Roku does it | Code |
@@ -10,10 +12,10 @@ Source `2d45650b` (`codex/page-layouts`). This page describes code only, except 
 | PLAY-01B | Different | The same control changes to “Resume” when paused. OK on it or Play/Pause resumes. | `components/views/PlayerScreen.brs` (`paintButtons`, `togglePlay`, `onKeyEvent`) |
 | PLAY-01C | Different | “Pause” is the playing state of the same control. Play/Pause also works with the bar hidden. | `components/views/PlayerScreen.brs` (`paintButtons`, `togglePlay`, `onKeyEvent`) |
 | PLAY-01D | Different | “Next episode” is in the series controls and opens the next episode. | `components/views/PlayerScreen.brs` (`buildButtons`, `activate`) |
-| PLAY-01E | Different | “Subtitles” opens Off, language groups, timing and style. | `components/views/PlayerScreen.brs` (`buildButtons`, `openSubs`) |
-| PLAY-01F | Different | The audio button opens the track panel; some sources offer the original link for more tracks. | `components/views/PlayerScreen.brs` (`openAudio`, `activate`) |
+| PLAY-01E | Different | “Subtitles” opens three columns: languages, that language’s tracks and the style settings. | `components/views/PlayerScreen.brs` (`openSubs`, `Rails_Show`), `components/views/TrackRails.brs` |
+| PLAY-01F | Different | The audio button opens the audio menu; some sources offer the original link for more tracks. | `components/views/PlayerScreen.brs` (`openAudio`), `components/views/TrackRails.brs` |
 | PLAY-01G | Missing | No chapter or disc-title button in the player bar. | `components/views/PlayerScreen.brs` (`buildButtons`) |
-| PLAY-01H | Different | “Sources” opens the in-player source panel and keeps position when switching. | `components/views/PlayerScreen.brs` (`openSources`, `onSrcPanel`) |
+| PLAY-01H | Different | “Sources” opens the in-player source panel, marks the source that’s playing, and keeps the position when switching. | `components/views/PlayerScreen.brs` (`openSources`, `onSrcPanel`) |
 | PLAY-01I | Missing | No chapter or disc-title button in the player bar. | `components/views/PlayerScreen.brs` (`buildButtons`) |
 | PLAY-01J | Different | “Episodes” opens the season and episode overlay. | `components/views/PlayerScreen.brs` (`buildButtons`, `activate`), `components/views/PlayerExtras.brs` (`EpP_Open`) |
 | PLAY-01K | Different | Watch Party opens its panel on eligible playback; sign-in is required to start. | `components/views/PlayerScreen.brs` (`buildButtons`, `activate`), `components/views/PartyPanel.brs` (`renderStart`) |
@@ -34,25 +36,25 @@ Source `2d45650b` (`codex/page-layouts`). This page describes code only, except 
 
 | ID | Status | How Roku does it | Code |
 |---|---|---|---|
-| PLAY-03A | Different | “Audio tracks” lists playable tracks; OK sets the track or reopens the stream with the selected audio. | `components/views/PlayerScreen.brs` (`openAudio`, `choosePanel`) |
+| PLAY-03A | Different | Cards with language, codec and channels; the current track is checked. OK plays it, or reopens the stream with that audio. The pick is remembered for the title and its other episodes. A codec the Roku can’t play is avoided at start. | `components/views/PlayerScreen.brs` (`openAudio`, `pickAudio`, `Audio_Pick`), `components/Tracks.brs` (`Tracks_AudioCard`, `Tracks_FindAudio`) |
 | PLAY-03B–PLAY-03F1 | Missing | No delay, amplification, center mix, night mode or persistence controls in the audio panel. | `components/views/PlayerScreen.brs` (`openAudio`, `choosePanel`) |
 
 ### PLAY-04 Subtitle tracks
 
 | ID | Status | How Roku does it | Code |
 |---|---|---|---|
-| PLAY-04A | Different | “Off” at the top of the subtitle panel disables captions. | `components/views/PlayerScreen.brs` (`openSubs`, `choosePanel`), `components/views/PlayerExtras.brs` (`Ex_SubOff`) |
-| PLAY-04B | Different | Built-in tracks are grouped by language and marked “Built-in”. | `components/views/PlayerScreen.brs` (`Player_CollectSubs`, `openSubsLang`) |
-| PLAY-04C | Different | Add-on tracks appear within language groups with an add-on label. | `components/views/PlayerScreen.brs` (`Player_CollectSubs`, `openSubsLang`) |
-| PLAY-04D | Different | “Subtitle style” opens a cycling panel with a preview. | `components/views/PlayerScreen.brs` (`openSubStyle`, `choosePanel`), `components/views/PlayerExtras.brs` (`Ex_SetSubPreview`) |
-| PLAY-04J | Different | OK on a language shows its tracks. Back or Left returns to languages. | `components/views/PlayerScreen.brs` (`openSubs`, `openSubsLang`) |
+| PLAY-04A | Different | “Off” is the first entry of the language column. | `components/views/PlayerScreen.brs` (`openSubs`), `components/views/TrackRails.brs` |
+| PLAY-04B | Different | Built-in tracks are listed under their language and marked “Built-in”. | `components/views/PlayerScreen.brs` (`Player_CollectSubs`, `openSubs`), `components/Tracks.brs` (`Tracks_SubCard`) |
+| PLAY-04C | Different | Add-on tracks are listed under their language with the add-on’s name. The pick is remembered for the title and its other episodes. | `components/views/PlayerScreen.brs` (`Player_CollectSubs`), `components/Tracks.brs` (`Tracks_SubCard`, `Tracks_FindSub`) |
+| PLAY-04D | Different | The style settings are the third column, beside the tracks, and apply at once. | `components/views/TrackRails.brs` (`Style_Make`, `Style_Set`) |
+| PLAY-04J | Different | Moving to a language shows its tracks in the next column; Right enters them. | `components/views/PlayerScreen.brs` (`openSubs`), `components/views/TrackRails.brs` (`Go_Side`) |
 | PLAY-04Q | Different | Stream-provided external tracks appear in the language group and may require reopening the stream. | `components/views/PlayerScreen.brs` (`openSubsLang`, `choosePanel`) |
 
 ### PLAY-04K Subtitle Style rail
 
 | ID | Status | How Roku does it | Code |
 |---|---|---|---|
-| PLAY-04K01 | Different | “Subtitle timing” is separate from Style and available for supported external captions. | `components/views/PlayerScreen.brs` (`openSubs`), `components/views/PlayerExtras.brs` (`Ex_SubSyncOpen`) |
+| PLAY-04K01 | Different | The delay is in the style column. It shows “-” for built-in subtitles, which a Roku can’t shift. | `components/views/TrackRails.brs`, `components/views/PlayerExtras.brs` (`Ex_DelayBadge`) |
 | PLAY-04K02 | Missing | No ASS/SSA styling switch. | `components/views/PlayerScreen.brs` (`openSubStyle`) |
 | PLAY-04K03 | Different | “Size” cycles small, normal, large and extra large with OK. | `components/views/PlayerScreen.brs` (`openSubStyle`, `choosePanel`) |
 | PLAY-04K04 | Missing | No font selector. | `components/views/PlayerScreen.brs` (`openSubStyle`) |
@@ -108,8 +110,8 @@ Source `2d45650b` (`codex/page-layouts`). This page describes code only, except 
 | PLAY-05B | Different | “Episodes” opens the overlay; Left/Right moves season chips and Down enters the episode list. | `components/views/PlayerExtras.brs` (`EpP_Open`, `EpP_Chips`, `EpP_Key`) |
 | PLAY-05C | Different | Up/Down selects a row; OK picks that episode. | `components/views/PlayerExtras.brs` (`EpP_List`, `EpP_Key`) |
 | PLAY-05D | Different | Episode selection returns through the scene's source selection, not a second inline list. | `components/views/PlayerExtras.brs` (`EpP_Key`), `components/Playback.brs` (`pickEpisodeById`, `fetchStreams`) |
-| PLAY-05E | Missing | Source panel has no separate Reload action. | `components/views/PlayerScreen.brs` (`openSources`), `components/views/SourcesPanel.brs` (`Chips_Build`, `onKeyEvent`) |
-| PLAY-05F | Different | Up leads to the add-on filter chips in the source panel. | `components/views/PlayerScreen.brs` (`openSources`), `components/views/SourcesPanel.brs` (`Chips_Build`, `onKeyEvent`) |
+| PLAY-05E | Different | “Reload” asks the add-ons again without leaving the video. Up from the list reaches it. | `components/views/SourcesPanel.brs` (`Chips_Build`, `onKeyEvent`) |
+| PLAY-05F | Different | A chip per add-on, on the same line as “Reload”. | `components/views/SourcesPanel.brs` (`Chips_Build`, `Apply_Filter`) |
 | PLAY-05G | Different | OK on another source switches at the current settled position. | `components/views/PlayerScreen.brs` (`onSrcPanel`, `choosePanel`) |
 | PLAY-05H | Different | “Skip Intro” appears when a segment is known; OK skips it. Recap and credits have separate labels. | `components/views/PlayerExtras.brs` (`Ex_SegLabel`, `Ex_Skip`, `Ex_OverlayKey`) |
 | PLAY-05I | Different | Next episode overlay shows a countdown; OK starts it and Back dismisses the prompt. | `components/views/PlayerExtras.brs` (`Ex_Next`, `Ex_PaintNext`, `Ex_OverlayKey`) |
