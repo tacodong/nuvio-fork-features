@@ -1,5 +1,7 @@
 # App polish checklist
 
+**For everything the app has, see the [app reference](../app-reference/README.md).** This page is only a short list of problems to check for.
+
 What a full look through every Desktop page turned up in December 2026, written so another app can check for the same problems without repeating the search. It is meant first for **NuvioWeb** and the **Rust desktop app** (`NuvioDesktop-rs`).
 
 **How to use it.** Go through the items in order. Each has a *check* that takes a minute or two in the running app, the *rule* to follow and what went wrong on Desktop. Record the result in [Status by app](#status-by-app).
