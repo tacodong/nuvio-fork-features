@@ -2,7 +2,9 @@
 
 For Claude Code, Codex and any other coding agent. `CLAUDE.md` imports this file. [README.md](README.md) explains the layout and the commands; this file says when to use them.
 
-This repository holds what my three Nuvio + IPTV forks share: the Android TV app (`tacodong/NuvioPlusIPTV`), Desktop (`tacodong/NuvioPlusIPTV-Desktop`) and Smart TV (`tacodong/NuvioPlusIPTV-SmartTV`). Each fork's own `AGENTS.md` points back here.
+This repository holds what my Nuvio forks share: Android TV (`tacodong/NuvioPlusIPTV`), Desktop (`tacodong/NuvioPlusIPTV-Desktop`), Smart TV (`tacodong/NuvioPlusIPTV-SmartTV`), Roku (`tacodong-forks/NuvioPlusIPTV-Roku`) and the Rust desktop prototype (`tacodong/NuvioDesktop-rs`). Each fork's own `AGENTS.md` points back here, except Rust desktop, which has none yet.
+
+Language features go to every fork and come first. Interface features are separate and decided fork by fork. Don't mix the two in one fork PR.
 
 ## Before you change a fork feature
 
@@ -28,6 +30,7 @@ If a fork's own code disagrees with a fixture, the fixture wins unless the spec 
 2. **Each fork that should have it**, on its own branch and PR:
    - Kotlin forks: `git submodule update --remote shared/nuvio-fork-features`, rebuild, and run the fork's tests. They include the library's fixture tests and the fork's `SharedFixtureParityTest`, which runs the fork's own code against the fixtures. Where it fails, change the fork's own code to match, or, if the fork should stay different for now, add the case to the test's known differences with the reason.
    - Smart TV: `node tools/vendor.mjs --to <Smart TV checkout> --features <name>` from a clean commit here, then run `npm run test:livetv`.
+   - Roku and Rust desktop: port the rules by hand and test them with the fixtures; see the feature's spec.
    - If strings changed, rerun the strings command.
 3. **Here again:** update that fork's cell in `FEATURES.md` ("Checked at vN", the fork's commit, and its known differences).
 
