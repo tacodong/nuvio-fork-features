@@ -215,14 +215,14 @@ Not checked on any TV: Game Autoplay, two channels at once in Multiview, and the
 
 How close each app is to home.md, details.md, browse.md, settings.md and video-player.md. Add your app's column when you compare it.
 
-| Page | Roku (`main` at e2d57a57, 2026-12-29, read from source and seen on a Roku Ultra) |
+| Page | Roku (`codex/page-layouts` at 2d45650b, 2026-12-29, read from source; "seen" means on a Roku Ultra) |
 |---|---|
-| Side menu | **Differs:** order, white instead of grey focus, wider background, no divider, Settings not pinned, no saved order. No On Demand, Recordings, Downloads or Music. |
-| Home | **Close:** same structure. Smaller cards, content starts further left, three description lines instead of four, no Live TV row above. Default accent is purple. |
-| Details | **Differs:** button order, smaller episode cards with the text underneath, a person opens a list instead of a page. |
-| Search | **Differs:** letter grid first, results on the right. |
-| Library | **Differs:** rows instead of a grid with filters. |
-| Calendar | **Differs:** one list of upcoming episodes. No other views. |
-| On Demand | **Missing** as a page. |
-| Settings | **Differs:** one long sheet per section, no settings search, several sections elsewhere. |
-| Movie player | **Differs:** Back leaves from the pause screen, OK opens the controls instead of pausing, pause screen after 15 s, "still watching" on by default. |
+| Side menu | **Close, seen:** same order, white focus, a line above Live TV, Settings at the bottom. The order saved with the profile isn't used. No Recordings, Downloads or Music. |
+| Home | **Close, seen:** same structure. Smaller cards, content starts further left, three description lines instead of four, no Live TV row above. |
+| Details | **Close, seen:** same button order and larger episode cards. A person opens a list instead of a page. |
+| Search | **Close, seen:** wide field above the results. The Roku keyboard is used for typing. |
+| Library | **Close:** grid with filters and sorting. Only seen empty. |
+| Calendar | **Close, seen:** month and list views. |
+| On Demand | **Has a page**, not seen: the test playlist had no movies or series. |
+| Settings | **Close, seen:** sections in groups with a search. Many settings change on OK instead of opening a list. |
+| Movie player | **Differs:** OK opens the controls instead of pausing. Back closes the pause screen first, which appears after 5 s, and "still watching" is off, as on Android TV. |
