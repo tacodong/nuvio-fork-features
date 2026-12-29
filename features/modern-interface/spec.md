@@ -1,6 +1,6 @@
 # Modern Interface (Nuvio + IPTV for Android TV 1.2.0)
 
-What Brian's Android TV app looks like and does in 1.2.0, written down so the other forks can match it. It covers Live TV, the full-screen player and Sports, with every display setting that changes them.
+What Brian's Android TV app looks like and does in 1.2.0, written down so the other forks can match it. It covers Live TV, the full-screen player and Sports with every display setting that changes them, and since version 2 the ordinary pages: menu, Home, details, Search, Library, Calendar, Settings and the movie player.
 
 | Part | File |
 |---|---|
@@ -8,12 +8,21 @@ What Brian's Android TV app looks like and does in 1.2.0, written down so the ot
 | Guide, Channels tab, search, drawers, Live TV display | [live-tv.md](live-tv.md) |
 | Full-screen bar, Quick Channels, channel browser, Backups, audio, More | [player.md](player.md) |
 | My Sports, All Events, tables, networks, follow pages, game page | [sports.md](sports.md) |
+| Side menu, Home, and the shared look of ordinary pages | [home.md](home.md) |
+| Movie and series page, seasons, episodes, cast, choosing a source | [details.md](details.md) |
+| Search, Discover, Library, See All, Calendar, On Demand | [browse.md](browse.md) |
+| Settings, profiles, sign-in, first start | [settings.md](settings.md) |
+| Movie and episode player | [video-player.md](video-player.md) |
 
 **Where it comes from.** The released 1.2.0 app running on a 1920 × 1080 Android TV box on 2026-12-22, compared with the 1.2.0 source. File and line references are to `app/src/main/java/com/nuvio/tv/` in that version, mostly `livetv/mui/`. Each section says whether it was seen on the TV or comes **from source only**.
 
-**The screenshots are not here.** Names such as `r04-top.png` are captures that show a real profile and real playlists, so they stay on the owner's drive. The text stands on its own without them.
+**The screenshots are not here.** Names such as `r04-top.png` are captures that show a real profile and real playlists, so they stay on the owner's drive. The text stands on its own without them. The owner's agents can find the captures in the private repository `tacodong/nuvio-reference-private`; never copy one into a public repository, issue or pull request.
 
 This is a reference, not a checked feature: it has no fixtures, so no fork can be "checked at v1" against it.
+
+**Pages added in version 2** were read mostly from the source, by AI agents. Every file and line they cite was checked to exist, but not every number was checked by hand. Check a size against the source or the app before relying on it, and correct the page if it is wrong. Paths starting with `music-tv/` are outside the main source folder.
+
+**How to use it in another app.** Read the page for the screen you are building, start from its dp and sp sizes and convert them once for your canvas, then go through its "Check your page" list. If your platform can't do something, say so in the status table below instead of leaving it out silently.
 
 ## Units and scale
 
@@ -201,3 +210,19 @@ The fork's `docs/iptv/android-1.2.0.md` has the full list.
 On a 2019 Samsung (Tizen 5.0), Live TV and Sports games have been used in the window and full screen. Its screens haven't been compared with Android's.
 
 Not checked on any TV: Game Autoplay, two channels at once in Multiview, and the player's Backups list.
+
+## Status of the ordinary pages by app
+
+How close each app is to home.md, details.md, browse.md, settings.md and video-player.md. Add your app's column when you compare it.
+
+| Page | Roku (`main` at e2d57a57, 2026-12-29, read from source and seen on a Roku Ultra) |
+|---|---|
+| Side menu | **Differs:** order, white instead of grey focus, wider background, no divider, Settings not pinned, no saved order. No On Demand, Recordings, Downloads or Music. |
+| Home | **Close:** same structure. Smaller cards, content starts further left, three description lines instead of four, no Live TV row above. Default accent is purple. |
+| Details | **Differs:** button order, smaller episode cards with the text underneath, a person opens a list instead of a page. |
+| Search | **Differs:** letter grid first, results on the right. |
+| Library | **Differs:** rows instead of a grid with filters. |
+| Calendar | **Differs:** one list of upcoming episodes. No other views. |
+| On Demand | **Missing** as a page. |
+| Settings | **Differs:** one long sheet per section, no settings search, several sections elsewhere. |
+| Movie player | **Differs:** Back leaves from the pause screen, OK opens the controls instead of pausing, pause screen after 15 s, "still watching" on by default. |
