@@ -36,6 +36,7 @@ features/
   tivimate-guide/               spec.md, tokens.json, fixtures/
   multi-language/               spec.md, fixtures/
   live-tv-memory/               spec.md
+  app-polish/                   spec.md: what to check in a desktop or web app
   voice-search-languages/       spec.md, fixtures/
 strings/values*/strings.xml     master strings
 tools/strings.mjs               check, convert to JS, copy into a Kotlin fork
