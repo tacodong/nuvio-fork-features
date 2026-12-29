@@ -166,7 +166,9 @@ Native input uses primary activation, with no right-click action for these contr
 
 ### PLAY-06 Live bar
 
-**Screenshot.** `desktop-player-live.jpg` · `desktop-player-live-guide.jpg` · `desktop-player-live-numbers.jpg`
+**Screenshot.** [`desktop-player-live.jpg`](images/desktop-player-live.jpg) · `desktop-player-live-guide.jpg` · `desktop-player-live-numbers.jpg`
+
+![Desktop: player live](images/desktop-player-live.jpg)
 
 | ID | Same, different or missing | How Desktop does it | Code |
 |---|---|---|---|

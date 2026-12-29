@@ -18,6 +18,8 @@ Open **Settings → Media → Playback**. Unlike [Android TV](../../android-tv/s
 
 **Code.** `PlaybackSettingsPage.kt` → `playbackSettingsContent`; `PlaybackSettingsModel.kt` → `visiblePlaybackSections`; `SettingsScreen.kt` → route availability. No Buffer & Network route or TV Essential Playback list.
 
+![Desktop: settings playback](../images/desktop-settings-playback.jpg)
+
 ## Player
 
 | ID | Name | Description on screen | Choices (default in bold) | Saved as | Shown or enabled when | What it changes in the app | Syncs |
@@ -100,4 +102,4 @@ Audio also renders secondary language selection; Android-only downmix, remembere
 - SET-PLAY-46–59, D-PLAY-16–20 — automatic skip options, IntroDB and Anime Skip dialog copy, interface enabled states and sync, hold speed picker steps.
 - SET-PLAY-60–71, SET-SUBS-01–41 — exact language, style and rendering controls, ASS controls, defaults after native player scaling, audio runtime gates and sync.
 - SET-PLAY-104–126 — exact P2P desktop consent, option labels, cache limits and storage defaults.
-- D-PLAY-12–15 — detected app order by OS, picker focus and narrow-window geometry. Check on screen: shell focus return and app name cropping. Screenshot slot: `desktop-settings-playback.jpg`.
+- D-PLAY-12–15 — detected app order by OS, picker focus and narrow-window geometry. Check on screen: shell focus return and app name cropping. Screenshot slot: [`desktop-settings-playback.jpg`](../images/desktop-settings-playback.jpg).
