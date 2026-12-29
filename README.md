@@ -36,6 +36,7 @@ features/
   tivimate-guide/               spec.md, tokens.json, fixtures/
   multi-language/               spec.md, fixtures/
   live-tv-memory/               spec.md
+  app-reference/                every screen, control and setting: Android TV first, then Desktop
   app-polish/                   spec.md: what to check in a desktop or web app
   voice-search-languages/       spec.md, fixtures/
 strings/values*/strings.xml     master strings
