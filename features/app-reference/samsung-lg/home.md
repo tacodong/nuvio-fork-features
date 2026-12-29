@@ -134,7 +134,7 @@ Source `7314b70d` (1.12.0). The biggest differences are no Downloads, no collect
 | ID | Same, different or missing | How Samsung and LG do it | Code |
 |---|---|---|---|
 | HOME-11a, HOME-11b, HOME-11c | Same | Row Title, Backdrop Image and Pin Above Catalogs (off). | `js/ui/screens/collection/collectionEditorScreen.js` (`renderMainEditor`) |
-| HOME-11d | Different | The "Focus Glow" switch is saved but nothing on screen uses it. | `js/ui/screens/home/homeScreenHelpers-05-normalize-collection-folder-item.js` (`normalizeCollectionFolderItem`) |
+| HOME-11d | Different | The "Focus Glow" switch is saved but nothing on screen uses it. After [PR 20](https://github.com/tacodong/NuvioPlusIPTV-SmartTV/pull/20): the highlighted card glows in Modern and Grid, in a color made from its name instead of its artwork. | `js/ui/screens/home/homeScreenHelpers-05-normalize-collection-folder-item.js` (`normalizeCollectionFolderItem`) |
 | HOME-11e, HOME-11f, HOME-11g, HOME-11h | Same | Tabs (default), Rows, Follow Home Layout, and Show "All" Tab (on). | `js/ui/screens/collection/collectionEditorScreen.js` (`renderMainEditor`) |
 | HOME-11i, HOME-11j, HOME-11k, HOME-11l, HOME-11m | Same | Add, edit, reorder and delete folders; Save needs a title and a folder. | `js/ui/screens/collection/collectionEditorScreen.js` (`renderMainEditor`) |
 | HOME-11n, HOME-11o | Same | Folder Title (blank becomes "Untitled") and no cover. | `js/ui/screens/collection/collectionEditorScreen.js` (`renderFolderEditor`) |

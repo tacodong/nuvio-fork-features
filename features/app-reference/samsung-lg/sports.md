@@ -144,7 +144,7 @@ Source `7314b70d` (1.12.0). Sports is largely there, but customising is not: no 
 | SPORT-14D | Missing | No Record button; this app has no recording. | - |
 | SPORT-14E | Missing | No "From the start" (no catch-up play from Sports). | - |
 | SPORT-14F | Same | Score alerts or Score alerts on. | `js/ui/screens/sports/mysports/mySportsActions.js` |
-| SPORT-14G | Different | Pin score or Pinned, but this list of pins is separate from the one used by Pin in the player. | `js/ui/screens/sports/mysports/mySportsActions.js` |
+| SPORT-14G | Different | Pin score or Pinned, but this list of pins is separate from the one used by Pin in the player. After [PR 20](https://github.com/tacodong/NuvioPlusIPTV-SmartTV/pull/20): one list, shared with the player. | `js/ui/screens/sports/mysports/mySportsActions.js` |
 | SPORT-14H | Same | Follow [team] or Following [team]. | `js/ui/screens/sports/mysports/mySportsActions.js` |
 | SPORT-14I | Same | Watch live channel on finished games. | `js/ui/screens/sports/replays/sportsReplaysExtension.js` (`WATCH_DIALOG`) |
 | SPORT-14I2 | Different | Fix channel also shows on finished games. | `js/ui/screens/sports/channels/sportsChannels.js` (`openChannelOptions`), `js/ui/screens/sports/sportsScreen.js` (`actionButtons`) |
@@ -293,7 +293,7 @@ Source `7314b70d` (1.12.0). Sports is largely there, but customising is not: no 
 | SPORT-31B | Different | The reverse of Android: the pop-up is for the game you are watching, not other games, and only in low-scoring sports. | `js/ui/screens/sports/overlay/sportsPlayerOverlay.js` (`tick`), `js/livetv/sports/sportsLive.js` (`goalPopupAllowed`) |
 | SPORT-31C | Different | Abbreviations, score and clock, never a spread. | `js/ui/screens/sports/overlay/sportsPlayerOverlay.js` (`renderScoreTag`) |
 | SPORT-31D | Same | Game card in the top right while the controls are up. | `js/ui/screens/sports/overlay/sportsPlayerOverlay.js` (`render`) |
-| SPORT-31E | Different | Two separate pin lists of up to three each (game page and player), drawn by different code. A game pinned on its page does not show as pinned in the player. | `js/ui/screens/sports/overlay/sportsPlayerOverlay.js` (`togglePin, render`), `js/ui/screens/sports/mysports/mySportsAlerts.js` (`drawPins`) |
+| SPORT-31E | Different | Two separate pin lists of up to three each (game page and player), drawn by different code. A game pinned on its page does not show as pinned in the player. After [PR 20](https://github.com/tacodong/NuvioPlusIPTV-SmartTV/pull/20): one list of up to three, drawn by the player. | `js/ui/screens/sports/overlay/sportsPlayerOverlay.js` (`togglePin, render`), `js/ui/screens/sports/mysports/mySportsAlerts.js` (`drawPins`) |
 
 ### SPORT-32 UFC landing
 

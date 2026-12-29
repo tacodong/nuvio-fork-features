@@ -1,6 +1,6 @@
 # Samsung and LG app compared with Android TV
 
-How [NuvioPlusIPTV-SmartTV](https://github.com/tacodong/NuvioPlusIPTV-SmartTV) 1.12.0 (`7314b70d`) does each numbered part of the [Android TV reference](../android-tv/). The pages have the same names. Written December 29, 2026 from the code only; nothing here was tried on a TV.
+How [NuvioPlusIPTV-SmartTV](https://github.com/tacodong/NuvioPlusIPTV-SmartTV) 1.12.0 (`7314b70d`) does each numbered part of the [Android TV reference](../android-tv/). The pages have the same names. Written December 29, 2026 from the code only; nothing here was tried on a TV. Totals and rows describe 1.12.0; rows changed since then also say "After PR 20".
 
 ## Totals
 
@@ -37,6 +37,8 @@ These count numbered parts, not features. A few missing features make up much of
 NuTube and Music work on LG only.
 
 ## Problems confirmed in the code
+
+All nine are fixed in code in [PR 20](https://github.com/tacodong/NuvioPlusIPTV-SmartTV/pull/20), not yet tried on a TV. The [handoff page](https://github.com/tacodong/NuvioPlusIPTV-SmartTV/blob/main/docs/iptv/android-tv-gaps.md) says what changed, what to try and what is still different.
 
 | Problem | Code |
 |---|---|

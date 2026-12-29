@@ -180,11 +180,11 @@ Source `7314b70d` (1.12.0). Live TV covers browsing, the guide and playback from
 | LIVE-13-20 | Different | "24-hour clock" follows the TV's locale until chosen, instead of Off. | `js/livetv/data/liveTvGuideDisplay.js` |
 | LIVE-13-21, LIVE-13-22, LIVE-13-23 | Same | "Poster" (on), "Smaller top" (off), "Info panel parts" ("All 8" or "n / 8"). | `js/ui/screens/livetv/liveTvDisplayPanel.js` |
 | LIVE-13-24, LIVE-13-25, LIVE-13-26, LIVE-13-27, LIVE-13-28 | Same | Same part switches. | `js/ui/screens/livetv/liveTvDisplayPanel.js`, `js/livetv/data/liveTvGuideDisplay.js` |
-| LIVE-13-29 | Different | The "Category" switch is there but does nothing: the guide never reads a category. | `js/ui/screens/livetv/liveTvScreen.js` (`renderHeroInfo`), `js/livetv/data/xmltvParser.js` |
+| LIVE-13-29 | Different | The "Category" switch is there but does nothing: the guide never reads a category. After [PR 20](https://github.com/tacodong/NuvioPlusIPTV-SmartTV/pull/20): works with XMLTV guides. | `js/ui/screens/livetv/liveTvScreen.js` (`renderHeroInfo`), `js/livetv/data/xmltvParser.js` |
 | LIVE-13-30, LIVE-13-31 | Same | Progress bar and description switches. | `js/ui/screens/livetv/liveTvScreen.js` (`renderHeroInfo`) |
 | LIVE-13-32, LIVE-13-33, LIVE-13-34 | Missing | No visible time slots, guide rows or two-line title settings. | |
 | LIVE-13-35, LIVE-13-36 | Same | "Preview window" (on), "Detailed rows" (off). | `js/ui/screens/livetv/liveTvDisplayPanel.js`, `js/livetv/data/liveTvGuideDisplay.js` |
-| LIVE-13-37 | Different | "Episode numbers" is there but does nothing: the guide never reads episode numbers. | `js/ui/screens/livetv/liveTvScreen.js` (`renderHeroInfo`), `js/livetv/data/xmltvParser.js` |
+| LIVE-13-37 | Different | "Episode numbers" is there but does nothing: the guide never reads episode numbers. After [PR 20](https://github.com/tacodong/NuvioPlusIPTV-SmartTV/pull/20): works with XMLTV guides. | `js/ui/screens/livetv/liveTvScreen.js` (`renderHeroInfo`), `js/livetv/data/xmltvParser.js` |
 | LIVE-13-38 | Same | "Playlist name", on. | `js/ui/screens/livetv/liveTvDisplayPanel.js` |
 | LIVE-13-39 | Same | "Background color", Match Theme by default, same seven other colors. | `js/ui/screens/livetv/liveTvDisplayPanel.js` |
 | LIVE-13-40 | Same | "Language" list, "All" by default. | `js/ui/screens/livetv/liveTvDisplayPanel.js`, `js/livetv/data/guideChannelFilters.js` |
