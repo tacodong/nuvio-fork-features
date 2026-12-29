@@ -142,7 +142,7 @@ Desktop file names are in `tacodong/NuvioPlusIPTV-Desktop`, branch `desktop`, un
 Read from each app's source on 2026-12-29, not seen on screen. Update a row when an item is fixed or checked on screen.
 
 - **Rust:** `NuvioDesktop-rs`, the unreleased full port (`prototype/full-port` at `116766d`). The public `main` has no Live TV yet. Paths are under `apps/desktop-gpui/src/`.
-- **Web:** `NuvioWeb`, `web` at `8e3f8b2b`, and for Live TV the branch `codex/preact-livetv-module` at `839f566f`, where Live TV is off by default. Paths are under `js/` unless another folder is given.
+- **Web:** `NuvioWeb`, `web` at `8e3f8b2b`, and for Live TV the branch `codex/preact-livetv-module` at `839f566f`, where Live TV is off by default. The L rows are from `3b408323`, run in a browser with sample channels. Paths are under `js/` unless another folder is given.
 - **Roku:** `NuvioPlusIPTV-Roku`, `main` at `e2d57a57`. Paths are under `components/`. It has no mouse, keyboard or window, so P3, L2, L4 and K1–K3 don't apply.
 
 | Item | Rust | Web | Roku |
@@ -153,12 +153,12 @@ Read from each app's source on 2026-12-29, not seen on screen. Update a row when
 | P4 icons | **Fix:** no shared icon table; On Demand has a movie icon. `desktop/topbar.rs`, `desktop/live_tv/top.rs` | Not yet: none of the three pages is in the menu | **Missing:** no icons for On Demand and Music. `views/NavRail.brs` |
 | P5 names fit | **Fix:** labels are cut at a fixed width. `desktop/topbar.rs`, `desktop/shell.rs` | **Look:** try the longest language | **Fix:** the name box has a fixed width. `views/NavRail.brs` |
 | F1 no account | **Fix:** same empty picker as Desktop had. `desktop.rs:login`, `crates/nuvio-sync/src/profiles.rs` | OK | **Fix:** the first profile is called Main, not Profile 1. `Store.brs` |
-| L1 control bar | **Fix:** channel guide and sleep timer only in full screen. `hud.rs` | **Missing:** channels open the general player. `modules/livetv/screen.js` | **Fix:** no buttons on the live bar; list and sleep timer are behind keys. `views/LiveWatch.brs` |
-| L2 double-click | **Fix:** each click starts a lookup. `desktop/live_tv.rs` | **Look:** opens are blocked only while one is loading. `modules/livetv/view.js` | Doesn't apply |
-| L3 mute and title | **Fix:** changing channel loses mute; the title is fine. `shortcuts.rs`, `main.rs` | **Missing:** no channel change inside the player | **Fix:** changing channel unmutes; the title is fine. `views/LiveScreen.brs` |
-| L4 Up and Down | **Fix:** only work in full screen at the live point. `desktop/live_tv/watched.rs` | **Missing:** they change the volume. `ui/screens/player/playerScreen.js` | Doesn't apply |
-| L5 previous channel | **Fix:** has it, but not on Backspace. `desktop/live_tv/watched.rs` | **Missing** | OK |
-| L6 channel number | **Fix:** uses 6 digits and 1.5 seconds, and shows no name. `desktop/live_tv/watched.rs` | **Missing.** `ui/screens/player/playerBrowserShortcutRouting.js` | **Missing** |
+| L1 control bar | **Fix:** channel guide and sleep timer only in full screen. `hud.rs` | Fixed: live channels have their own player and bar. No record button; the web server can't record. `modules/livetv/live.js` |
+| L2 double-click | **Fix:** each click starts a lookup. `desktop/live_tv.rs` | OK, checked in a browser: a double-click opens one stream and Escape closes it. `modules/livetv/view.js` |
+| L3 mute and title | **Fix:** changing channel loses mute; the title is fine. `shortcuts.rs`, `main.rs` | Fixed. `modules/livetv/livePlayback.js` |
+| L4 Up and Down | **Fix:** only work in full screen at the live point. `desktop/live_tv/watched.rs` | Fixed. `modules/livetv/liveKeys.js` |
+| L5 previous channel | **Fix:** has it, but not on Backspace. `desktop/live_tv/watched.rs` | Fixed: Backspace and More. `modules/livetv/live.js` |
+| L6 channel number | **Fix:** uses 6 digits and 1.5 seconds, and shows no name. `desktop/live_tv/watched.rs` | Fixed. `modules/livetv/liveKeys.js` |
 | K1 shortcuts | **Missing:** Settings has none; Search is on Cmd/Ctrl+K. `desktop/spatial/input.rs` | Leaves them to the browser. Decide whether the installed app should differ | Doesn't apply |
 | K2 pop-ups | **Fix:** buttons wrap, but scroll away with the text. `desktop/live_tv/top.rs` | **Fix:** buttons don't wrap and scroll away. `modules/livetv/tvguide.js` | Doesn't apply |
 | K3 hover cards | **Look:** does scrolling Home close the card? `desktop/poster_preview.rs` | **Fix:** scrolling moves the card instead of closing it. `ui/components/desktopMediaHoverPreview.js` | Doesn't apply |
