@@ -4,6 +4,8 @@
 
 Open **Settings → Services → Tracking**. Compare [Android TV](../../android-tv/settings/tracking.md). Desktop provider cards expand in the page. Preference rows use an adaptive picker: tablet layout uses a dialog, compact layout a bottom sheet. Selecting an enabled option applies it and closes the picker. Source: `81c33439d`.
 
+![Desktop: settings tracking](../images/desktop-settings-tracking.jpg)
+
 ## Accounts
 
 | ID | Name | Description on screen | Choices (default in bold) | Saved as | Shown or enabled when | What it changes in the app | Syncs |
@@ -56,4 +58,4 @@ No AniList connection card or AniList tracking settings route is rendered. The S
 - SET-TRACK-01–06, 18–28, D-TRACK-01 — exact provider card actions in order, browser failure and synchronization states, approval timing, capability gates and account sync.
 - SET-TRACK-07–12, 29–50 — exact Desktop label/copy per picker option, disconnected and source-change state differences, comments default and sync.
 - SET-TRACK-13–17, 51–59 — exact Simkl upgrade flow, MDBList list visibility states and sync, slider behavior and connected-state copy.
-- SET-TRACK-01–17 — check on screen: card and picker initial keyboard focus, mouse/keyboard dismissal and compact-width sheet behavior. Screenshot slot: `desktop-settings-tracking.jpg`.
+- SET-TRACK-01–17 — check on screen: card and picker initial keyboard focus, mouse/keyboard dismissal and compact-width sheet behavior. Screenshot slot: [`desktop-settings-tracking.jpg`](../images/desktop-settings-tracking.jpg).

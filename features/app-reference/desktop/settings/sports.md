@@ -1,6 +1,8 @@
 # Sports
 
-Open Settings → Live TV & extras → Sports, then pick Teams & leagues, Watching, Alerts, Channels, or Replays. The settings back arrow returns to Sports headings; Escape dismisses an open picker without applying an unchosen value. The sports cards themselves are specified in [Modern Interface: Sports](../../../modern-interface/sports.md). Screenshot slot: `desktop-settings-sports.jpg`.
+Open Settings → Live TV & extras → Sports, then pick Teams & leagues, Watching, Alerts, Channels, or Replays. The settings back arrow returns to Sports headings; Escape dismisses an open picker without applying an unchosen value. The sports cards themselves are specified in [Modern Interface: Sports](../../../modern-interface/sports.md). Screenshot slot: [`desktop-settings-sports.jpg`](../images/desktop-settings-sports.jpg).
+
+![Desktop: settings sports](../images/desktop-settings-sports.jpg)
 
 ## Teams & leagues
 

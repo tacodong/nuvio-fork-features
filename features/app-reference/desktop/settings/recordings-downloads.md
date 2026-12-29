@@ -1,6 +1,8 @@
 # Recordings and Downloads
 
-Open Settings → Live TV & extras → Recordings for scheduled Live TV files. Downloads for Desktop media has its own settings; the shared Downloads preferences function also supplies the common Show Download button row. Click a row to open a picker. Escape leaves a picker without changing an unchosen option; the settings back arrow returns to headings. Screenshot slots: `desktop-settings-recordings.jpg`, `desktop-settings-downloads.jpg`.
+Open Settings → Live TV & extras → Recordings for scheduled Live TV files. Downloads for Desktop media has its own settings; the shared Downloads preferences function also supplies the common Show Download button row. Click a row to open a picker. Escape leaves a picker without changing an unchosen option; the settings back arrow returns to headings. Screenshot slots: [`desktop-settings-recordings.jpg`](../images/desktop-settings-recordings.jpg), `desktop-settings-downloads.jpg`.
+
+![Desktop: settings recordings](../images/desktop-settings-recordings.jpg)
 
 ## Recordings
 

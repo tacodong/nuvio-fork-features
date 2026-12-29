@@ -4,7 +4,9 @@ Source `3f7e7117d`. Paths are in `composeApp/src/commonMain/kotlin/com/nuvio/app
 
 ### HOME-01 Home: Classic, Grid and Modern
 
-**Screenshot.** `desktop-home-main.jpg`, `desktop-home-hero.jpg`
+**Screenshot.** [`desktop-home-main.jpg`](images/desktop-home-main.jpg), `desktop-home-hero.jpg`
+
+![Desktop: home main](images/desktop-home-main.jpg)
 
 | ID | Same, different or missing | How Desktop does it (layout, mouse, right-click, hover, keyboard, narrow window) | Code |
 |---|---|---|---|
@@ -61,7 +63,11 @@ Source `3f7e7117d`. Paths are in `composeApp/src/commonMain/kotlin/com/nuvio/app
 
 ### HOME-04 Search, voice and recent searches
 
-**Screenshot.** `desktop-home-search.jpg`, `desktop-home-search-results.jpg`, `desktop-home-search-voice.jpg`
+**Screenshot.** [`desktop-home-search.jpg`](images/desktop-home-search.jpg), [`desktop-home-search-results.jpg`](images/desktop-home-search-results.jpg), `desktop-home-search-voice.jpg`
+
+![Desktop: home search](images/desktop-home-search.jpg)
+
+![Desktop: home search results](images/desktop-home-search-results.jpg)
 
 | ID | Same, different or missing | How Desktop does it (layout, mouse, right-click, hover, keyboard, narrow window) | Code |
 |---|---|---|---|
@@ -97,7 +103,9 @@ Source `3f7e7117d`. Paths are in `composeApp/src/commonMain/kotlin/com/nuvio/app
 
 ### HOME-06 Saved Library and filters
 
-**Screenshot.** `desktop-home-library.jpg`, `desktop-home-library-layout.jpg`
+**Screenshot.** [`desktop-home-library.jpg`](images/desktop-home-library.jpg), `desktop-home-library-layout.jpg`
+
+![Desktop: home library](images/desktop-home-library.jpg)
 
 | ID | Same, different or missing | How Desktop does it (layout, mouse, right-click, hover, keyboard, narrow window) | Code |
 |---|---|---|---|
@@ -397,7 +405,9 @@ Source `3f7e7117d`. Paths are in `composeApp/src/commonMain/kotlin/com/nuvio/app
 
 **What it's for.** Expands a hovered poster into a separate detail card without opening a route.
 **Opens from.** Hovering a supported poster while Hover Preview is enabled; leaving both origin and preview dismisses.
-**Screenshot.** `desktop-home-hover.jpg`, `desktop-home-hover-trailer.jpg`
+**Screenshot.** [`desktop-home-hover.jpg`](images/desktop-home-hover.jpg), `desktop-home-hover-trailer.jpg`
+
+![Desktop: home hover](images/desktop-home-hover.jpg)
 **Layout.** Width 420. Artwork/title/logo over metadata, description and action footer; logo box 180 × 52. Pane follows the source anchor with visible-window bounds. Enter 260 ms, exit 170 ms.
 
 | ID | Part | What it shows | What it does | Shown when |

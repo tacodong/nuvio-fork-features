@@ -4,7 +4,9 @@ Desktop source `3f7e7117d`; corresponding IDs are in the [TV media reference](..
 
 ### MEDIA-01 NuTube browse, account and item actions
 
-**Screenshot.** `desktop-media-nutube-home.jpg` · `desktop-media-nutube-search.jpg` · `desktop-media-nutube-sign-in.jpg` · `desktop-media-nutube-card-actions.jpg`
+**Screenshot.** [`desktop-media-nutube-home.jpg`](images/desktop-media-nutube-home.jpg) · `desktop-media-nutube-search.jpg` · `desktop-media-nutube-sign-in.jpg` · `desktop-media-nutube-card-actions.jpg`
+
+![Desktop: media nutube home](images/desktop-media-nutube-home.jpg)
 
 | ID | Same, different or missing | How Desktop does it | Code |
 |---|---|---|---|
@@ -105,7 +107,9 @@ Close/Escape dismisses. A repeated download identity is `nutube:` plus media ID,
 
 ### MEDIA-04HOME Home
 
-**Screenshot.** `desktop-media-music-home.jpg`
+**Screenshot.** [`desktop-media-music-home.jpg`](images/desktop-media-music-home.jpg)
+
+![Desktop: media music home](images/desktop-media-music-home.jpg)
 
 Click featured Play or Details; wheel over shelves or use horizontal scroll. Search and current-track controls remain in separate header.
 

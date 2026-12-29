@@ -2,7 +2,11 @@
 
 Open Settings from the app navigation. A wide Settings pane uses a category rail and inline detail; under 960 dp it uses the single-column Settings screen. Back or Escape leaves the active subpage or closes the search, before the surrounding app handles Back. This is not the Android TV Horizon tab-and-detail shell.
 
-**Screenshot.** `desktop-settings-shell.jpg`, `desktop-settings-search.jpg`.
+**Screenshot.** [`desktop-settings-shell.jpg`](../images/desktop-settings-shell.jpg), [`desktop-settings-search.jpg`](../images/desktop-settings-search.jpg).
+
+![Desktop: settings shell](../images/desktop-settings-shell.jpg)
+
+![Desktop: settings search](../images/desktop-settings-search.jpg)
 
 | ID | Name | Description on screen | Choices (default in bold) | Saved as | Shown or enabled when | What it changes in the app | Syncs |
 |---|---|---|---|---|---|---|---|

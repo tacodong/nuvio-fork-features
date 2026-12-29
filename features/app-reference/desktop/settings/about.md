@@ -2,7 +2,9 @@
 
 Open Settings → System → About. Back returns here from the community or license page and returns to System from About. The footer displays the wordmark and version. The Desktop updater uses its own release feed, not the Android installer or idle-install notification settings.
 
-**Screenshot.** `desktop-settings-about.jpg`, `desktop-settings-community.jpg`, `desktop-settings-licenses.jpg`.
+**Screenshot.** [`desktop-settings-about.jpg`](../images/desktop-settings-about.jpg), `desktop-settings-community.jpg`, `desktop-settings-licenses.jpg`.
+
+![Desktop: settings about](../images/desktop-settings-about.jpg)
 
 | ID | Name | Description on screen | Choices (default in bold) | Saved as | Shown or enabled when | What it changes in the app | Syncs |
 |---|---|---|---|---|---|---|---|

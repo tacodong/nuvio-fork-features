@@ -2,7 +2,9 @@
 
 Open Settings → Look → Layout. The page opens Home Layout, Continue Watching, Poster Card Style, Hover Preview, Streams and Detail Page, in that order, before the Navigation Bar controls. Escape dismisses the active sheet, then returns from a nested page to Layout and from Layout to Look. Catalog ordering belongs to Content and Discovery → Catalogs, not Home Layout.
 
-**Screenshot.** `desktop-settings-layout.jpg`, `desktop-settings-hover-preview.jpg`, `desktop-settings-stream-badges.jpg`, `desktop-settings-detail-page.jpg`, `desktop-settings-navigation-style.jpg`.
+**Screenshot.** [`desktop-settings-layout.jpg`](../images/desktop-settings-layout.jpg), `desktop-settings-hover-preview.jpg`, `desktop-settings-stream-badges.jpg`, `desktop-settings-detail-page.jpg`, `desktop-settings-navigation-style.jpg`.
+
+![Desktop: settings layout](../images/desktop-settings-layout.jpg)
 
 ## Home Layout
 
