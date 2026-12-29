@@ -6,7 +6,7 @@ What a full look through every Desktop page turned up in December 2026, written 
 
 **Android TV is the reference** for which pages, buttons and rules exist. Desktop is the reference for mouse, keyboard and window behaviour, because Android TV has none. For the look of Live TV, the player and Sports, see [modern-interface](../modern-interface/spec.md).
 
-**Apps used with a remote** (Roku and other TV apps): use P1, P2, P4, P5, F1, L1, L3, L5, L6, V2, V3 and V4. Skip P3, L2, L4 and all K items, which are about a mouse, a keyboard or a window. For L5 and L6, pick keys the remote really has. In V3, say "TV" and "press" or "select".
+**Apps used with a remote** (Roku and other TV apps): use P1, P2, P4, P5, F1, L1, L3, L5, L6 and all V items. Skip P3, L2, L4 and all K items, which are about a mouse, a keyboard or a window. For L5 and L6, pick keys the remote really has. In V3, say "TV" and "press" or "select".
 
 Desktop file names are in `tacodong/NuvioPlusIPTV-Desktop`, branch `desktop`, under `composeApp/src/commonMain/kotlin/com/nuvio/app/` unless another path is given.
 
