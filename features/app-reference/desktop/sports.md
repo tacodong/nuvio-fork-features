@@ -25,7 +25,9 @@ Desktop keeps the [Modern colours and layout](../../modern-interface/spec.md#des
 
 ### SPORT-02 My Sports
 
-**Screenshot.** `desktop-sports-my-sports.jpg`
+**Screenshot.** [`desktop-sports-my-sports.jpg`](images/desktop-sports-my-sports.jpg)
+
+![Desktop: sports my sports](images/desktop-sports-my-sports.jpg)
 
 | ID | Same, different or missing | How Desktop does it (layout, mouse, right-click, hover, keyboard, narrow window) | Code |
 |---|---|---|---|
@@ -36,9 +38,13 @@ Desktop keeps the [Modern colours and layout](../../modern-interface/spec.md#des
 
 ### SPORT-03 All Events, sport and league schedules
 
-**Screenshot.** [`desktop-sports-all-events.jpg`](images/desktop-sports-all-events.jpg), `desktop-sports-sport.jpg`, `desktop-sports-league.jpg`
+**Screenshot.** [`desktop-sports-all-events.jpg`](images/desktop-sports-all-events.jpg), [`desktop-sports-sport.jpg`](images/desktop-sports-sport.jpg), [`desktop-sports-league.jpg`](images/desktop-sports-league.jpg)
 
 ![Desktop: sports all events](images/desktop-sports-all-events.jpg)
+
+![Desktop: sports sport](images/desktop-sports-sport.jpg)
+
+![Desktop: sports league](images/desktop-sports-league.jpg)
 
 | ID | Same, different or missing | How Desktop does it (layout, mouse, right-click, hover, keyboard, narrow window) | Code |
 |---|---|---|---|
@@ -49,7 +55,9 @@ Desktop keeps the [Modern colours and layout](../../modern-interface/spec.md#des
 
 ### SPORT-04 Match cards and design chooser
 
-**Screenshot.** `desktop-sports-card-states.jpg`, `desktop-sports-card-design.jpg`
+**Screenshot.** `desktop-sports-card-states.jpg`, [`desktop-sports-card-design.jpg`](images/desktop-sports-card-design.jpg)
+
+![Desktop: sports card design](images/desktop-sports-card-design.jpg)
 
 | ID | Same, different or missing | How Desktop does it (layout, mouse, right-click, hover, keyboard, narrow window) | Code |
 |---|---|---|---|
@@ -81,7 +89,9 @@ Desktop keeps the [Modern colours and layout](../../modern-interface/spec.md#des
 
 ### SPORT-07 Tables
 
-**Screenshot.** `desktop-sports-tables.jpg`
+**Screenshot.** [`desktop-sports-tables.jpg`](images/desktop-sports-tables.jpg)
+
+![Desktop: sports tables](images/desktop-sports-tables.jpg)
 
 | ID | Same, different or missing | How Desktop does it (layout, mouse, right-click, hover, keyboard, narrow window) | Code |
 |---|---|---|---|
@@ -408,7 +418,9 @@ Desktop keeps the [Modern colours and layout](../../modern-interface/spec.md#des
 
 ### SPORT-35 Top bar options and sport reorder
 
-**Screenshot.** `desktop-sports-top-bar-options.jpg`, `desktop-sports-sport-reorder.jpg`, `desktop-sports-options.jpg`
+**Screenshot.** `desktop-sports-top-bar-options.jpg`, `desktop-sports-sport-reorder.jpg`, [`desktop-sports-options.jpg`](images/desktop-sports-options.jpg)
+
+![Desktop: sports options](images/desktop-sports-options.jpg)
 
 | ID | Same, different or missing | How Desktop does it (layout, mouse, right-click, hover, keyboard, narrow window) | Code |
 |---|---|---|---|

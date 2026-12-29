@@ -308,7 +308,9 @@ Past shows lists programmes grouped by local dates. Opening a replay or changing
 
 ### LIVE-10 Multiview workspace, source picker and layout picker
 
-**Screenshot.** `desktop-live-tv-multiview.jpg`
+**Screenshot.** [`desktop-live-tv-multiview.jpg`](images/desktop-live-tv-multiview.jpg)
+
+![Desktop: live tv multiview](images/desktop-live-tv-multiview.jpg)
 
 Desktop creates separate player surfaces and validates each selected channel against the profile; selecting sound changes which pane is audible, not which feed the pane plays.
 

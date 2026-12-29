@@ -4,7 +4,9 @@ Desktop source `3f7e7117d`. References below to `RecordingsScreen.kt` and relate
 
 ### REC-01 Record now and Record until
 
-**Screenshot.** `desktop-recordings-live.jpg` · `desktop-recordings-until.jpg`
+**Screenshot.** [`desktop-recordings-live.jpg`](images/desktop-recordings-live.jpg) · `desktop-recordings-until.jpg`
+
+![Desktop: recordings live](images/desktop-recordings-live.jpg)
 
 | ID | Same, different or missing | How Desktop does it | Code |
 |---|---|---|---|
@@ -21,7 +23,9 @@ Desktop also offers **15 min**. Other live duration labels are **Until the end o
 
 ### REC-02 Recorded tab
 
-**Screenshot.** `desktop-recordings-recorded.jpg` · `desktop-recordings-active.jpg` · `desktop-recordings-group.jpg`
+**Screenshot.** [`desktop-recordings-recorded.jpg`](images/desktop-recordings-recorded.jpg) · `desktop-recordings-active.jpg` · `desktop-recordings-group.jpg`
+
+![Desktop: recordings recorded](images/desktop-recordings-recorded.jpg)
 
 | ID | Same, different or missing | How Desktop does it | Code |
 |---|---|---|---|
@@ -48,7 +52,11 @@ A row keeps title, episode, capture status and play progress. Desktop stores pos
 
 ### REC-03 Scheduled and manual recording
 
-**Screenshot.** `desktop-recordings-scheduled.jpg` · `desktop-recordings-manual.jpg` · `desktop-recordings-keyword.jpg`
+**Screenshot.** [`desktop-recordings-scheduled.jpg`](images/desktop-recordings-scheduled.jpg) · [`desktop-recordings-manual.jpg`](images/desktop-recordings-manual.jpg) · `desktop-recordings-keyword.jpg`
+
+![Desktop: recordings manual](images/desktop-recordings-manual.jpg)
+
+![Desktop: recordings scheduled](images/desktop-recordings-scheduled.jpg)
 
 | ID | Same, different or missing | How Desktop does it | Code |
 |---|---|---|---|
@@ -101,7 +109,9 @@ Mouse click chips, Tab to fields and buttons, type in focused field. Weekday and
 
 ### REC-05 Recording actions
 
-**Screenshot.** `desktop-recordings-actions.jpg` · `desktop-recordings-rename.jpg` · `desktop-recordings-delete.jpg`
+**Screenshot.** [`desktop-recordings-actions.jpg`](images/desktop-recordings-actions.jpg) · `desktop-recordings-rename.jpg` · `desktop-recordings-delete.jpg`
+
+![Desktop: recordings actions](images/desktop-recordings-actions.jpg)
 
 | ID | Same, different or missing | How Desktop does it | Code |
 |---|---|---|---|

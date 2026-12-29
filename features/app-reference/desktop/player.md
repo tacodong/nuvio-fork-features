@@ -4,7 +4,9 @@ Desktop source: `3f7e7117d`. `player-ui/` below means `composeApp/src/desktopMai
 
 ### PLAY-01 Movie and episode controls
 
-**Screenshot.** `desktop-player-movie.jpg` · `desktop-player-episode.jpg` · `desktop-player-opening.jpg`
+**Screenshot.** [`desktop-player-movie.jpg`](images/desktop-player-movie.jpg) · `desktop-player-episode.jpg` · `desktop-player-opening.jpg`
+
+![Desktop: player movie](images/desktop-player-movie.jpg)
 
 | ID | Same, different or missing | How Desktop does it | Code |
 |---|---|---|---|
@@ -25,7 +27,9 @@ Footer order: Play/Pause → Next episode (conditional) → aspect → speed →
 
 ### PLAY-02 Speed, picture, external player and stream info
 
-**Screenshot.** `desktop-player-speed.jpg` · `desktop-player-stream-info.jpg` · `desktop-player-video-settings.jpg`
+**Screenshot.** [`desktop-player-speed.jpg`](images/desktop-player-speed.jpg) · `desktop-player-stream-info.jpg` · `desktop-player-video-settings.jpg`
+
+![Desktop: player speed](images/desktop-player-speed.jpg)
 
 | ID | Same, different or missing | How Desktop does it | Code |
 |---|---|---|---|
@@ -39,7 +43,9 @@ Footer order: Play/Pause → Next episode (conditional) → aspect → speed →
 
 ### PLAY-03 Audio
 
-**Screenshot.** `desktop-player-audio.jpg`
+**Screenshot.** [`desktop-player-audio.jpg`](images/desktop-player-audio.jpg)
+
+![Desktop: player audio](images/desktop-player-audio.jpg)
 
 The WebView Audio rail selects tracks only; the native **Audio Tracks** panel is separate. Native opens from the Compose Audio control or the runtime Audio action/command. It is not a submenu inside the WebView track rail. Modern Live More also has its own audio sync choices (D-PLAY-07). `PlayerScreenRuntimeUi.kt`: `RenderPlayerRuntimeUi`.
 
@@ -65,7 +71,9 @@ Native input uses primary activation, with no right-click action for these contr
 
 ### PLAY-04 Subtitle tracks
 
-**Screenshot.** `desktop-player-subtitles.jpg`
+**Screenshot.** [`desktop-player-subtitles.jpg`](images/desktop-player-subtitles.jpg)
+
+![Desktop: player subtitles](images/desktop-player-subtitles.jpg)
 
 | ID | Same, different or missing | How Desktop does it | Code |
 |---|---|---|---|
@@ -149,7 +157,9 @@ Native input uses primary activation, with no right-click action for these contr
 
 ### PLAY-05 Chapters, episodes, sources, skip and post-play
 
-**Screenshot.** `desktop-player-chapters.jpg` · `desktop-player-episodes.jpg` · `desktop-player-episode-streams.jpg` · `desktop-player-sources.jpg` · `desktop-player-skip.jpg` · `desktop-player-next.jpg` · `desktop-player-recommendation.jpg`
+**Screenshot.** `desktop-player-chapters.jpg` · `desktop-player-episodes.jpg` · `desktop-player-episode-streams.jpg` · [`desktop-player-sources.jpg`](images/desktop-player-sources.jpg) · `desktop-player-skip.jpg` · `desktop-player-next.jpg` · `desktop-player-recommendation.jpg`
+
+![Desktop: player sources](images/desktop-player-sources.jpg)
 
 | ID | Same, different or missing | How Desktop does it | Code |
 |---|---|---|---|
@@ -166,9 +176,11 @@ Native input uses primary activation, with no right-click action for these contr
 
 ### PLAY-06 Live bar
 
-**Screenshot.** [`desktop-player-live.jpg`](images/desktop-player-live.jpg) · `desktop-player-live-guide.jpg` · `desktop-player-live-numbers.jpg`
+**Screenshot.** [`desktop-player-live.jpg`](images/desktop-player-live.jpg) · [`desktop-player-live-guide.jpg`](images/desktop-player-live-guide.jpg) · `desktop-player-live-numbers.jpg`
 
 ![Desktop: player live](images/desktop-player-live.jpg)
+
+![Desktop: player live guide](images/desktop-player-live-guide.jpg)
 
 | ID | Same, different or missing | How Desktop does it | Code |
 |---|---|---|---|
@@ -183,7 +195,9 @@ Native input uses primary activation, with no right-click action for these contr
 
 ### PLAY-07 Live More, tracks, sync and timers
 
-**Screenshot.** `desktop-player-live-more.jpg` · `desktop-player-live-record-until.jpg` · `desktop-player-live-sleep.jpg` · `desktop-player-live-sync.jpg` · `desktop-player-live-backups.jpg`
+**Screenshot.** [`desktop-player-live-more.jpg`](images/desktop-player-live-more.jpg) · `desktop-player-live-record-until.jpg` · `desktop-player-live-sleep.jpg` · `desktop-player-live-sync.jpg` · `desktop-player-live-backups.jpg`
+
+![Desktop: player live more](images/desktop-player-live-more.jpg)
 
 | ID | Same, different or missing | How Desktop does it | Code |
 |---|---|---|---|
