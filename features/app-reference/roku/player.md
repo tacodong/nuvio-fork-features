@@ -2,7 +2,7 @@
 
 Source `2d45650b` (`codex/page-layouts`). This page describes code only, except that the full-screen Live TV bar, Quick Channels and channel list were also seen on a Roku Ultra. Code paths are relative to the Roku repository. Sizes use a 1920 × 1080 px canvas. ID ranges follow the order in the matching Android TV page.
 
-The audio, subtitle and source rows (PLAY-01E to 01H, PLAY-03 to PLAY-05) were updated from `2f6939b8` (`main`) and seen on a Roku Ultra unless a row says otherwise.
+The audio, subtitle and source rows (PLAY-01E to 01H, PLAY-03 to PLAY-05) were updated from `2f6939b8` (`main`) and seen on a Roku Ultra unless a row says otherwise. Remembering a pick for another episode (PLAY-03A, PLAY-04C) was not tried on a Roku.
 
 ### PLAY-01 Movie/episode player bar
 
