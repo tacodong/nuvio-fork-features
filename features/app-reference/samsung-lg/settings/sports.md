@@ -23,7 +23,7 @@ Source `7314b70d` (1.12.0). These settings open only from the gear in the Sports
 | SET-SPORT-10 | Different | Same name, opposite behaviour: the pop-up is for the game you are watching full screen, not other games. | `js/ui/screens/sports/mysports/mySportsSettings.js` (`sportsSettingsRows`), `js/ui/screens/sports/overlay/sportsPlayerOverlay.js` (`tick`) |
 | SET-SPORT-11 | Same | Video Window in Sports, on. | `js/ui/screens/sports/mysports/mySportsSettings.js` (`sportsSettingsRows`) |
 | SET-SPORT-12, SET-SPORT-13, SET-SPORT-14 | Missing | No Simple game cards, Jump Between Cards or Point Spread. | - |
-| SET-SPORT-15 | Different | Shown and saved, but nothing reads it: games none of your channels show are not left out. | `js/ui/screens/sports/mysports/mySportsSettings.js` (`sportsSettingsRows`) |
+| SET-SPORT-15 | Different | Shown and saved, but nothing reads it: games none of your channels show are not left out. After [PR 20](https://github.com/tacodong/NuvioPlusIPTV-SmartTV/pull/20): works like Android. | `js/ui/screens/sports/mysports/mySportsSettings.js` (`sportsSettingsRows`) |
 | SET-SPORT-16 | Different | Off by default; the text reads "Find channels in hidden Live TV groups. Hidden channels are still excluded." | `js/ui/screens/sports/mysports/mySportsSettings.js` (`sportsSettingsRows`) |
 | SET-SPORT-17 | Same | Best Channel First, on. | `js/ui/screens/sports/mysports/mySportsSettings.js` (`sportsSettingsRows`) |
 | SET-SPORT-18 | Different | Off (default), Play immediately, "Check first". Described as "What happens when you open a live game's page"; OK steps through. | `js/ui/screens/sports/mysports/mySportsSettings.js` (`sportsSettingsRows`) |

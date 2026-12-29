@@ -44,7 +44,7 @@ Source `7314b70d` (1.12.0). There is no such section in app Settings: playlists 
 | SET-SOURCE-66 | Same | "Username". | `js/ui/screens/livetv/liveTvScreen.js` (`formRows`) |
 | SET-SOURCE-67 | Different | "Password", always masked. | `js/ui/screens/livetv/liveTvScreen.js` (`renderForm`) |
 | SET-SOURCE-68, SET-SOURCE-69 | Missing | No Stalker. | |
-| SET-SOURCE-70 | Different | "Guide link (optional)", M3U only. Clearing it while editing keeps the old link. | `js/ui/screens/livetv/liveTvScreen.js` (`saveForm`) |
+| SET-SOURCE-70 | Different | "Guide link (optional)", M3U only. Clearing it while editing keeps the old link. After [PR 20](https://github.com/tacodong/NuvioPlusIPTV-SmartTV/pull/20): clearing it works, on that TV only. | `js/ui/screens/livetv/liveTvScreen.js` (`saveForm`) |
 | SET-SOURCE-71, SET-SOURCE-72 | Missing | No XMLTV source form and no user agent field. | |
 | SET-SOURCE-73 | Different | "Backup servers", comma-separated; not validated. | `js/ui/screens/livetv/liveTvScreen.js` (`saveForm`) |
 | SET-SOURCE-74, SET-SOURCE-75, SET-SOURCE-76, SET-SOURCE-77, SET-SOURCE-78, SET-SOURCE-79, SET-SOURCE-80, SET-SOURCE-81, SET-SOURCE-82, SET-SOURCE-83, SET-SOURCE-84 | Missing | No Stalker settings and no "Include TV channels". | |

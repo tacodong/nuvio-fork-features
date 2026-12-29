@@ -18,7 +18,7 @@ Source `7314b70d` (1.12.0). There is no TV guide section in app Settings; the di
 | SET-GUIDE-10, SET-GUIDE-11 | Different | Behave the same (on); "Channel name & logo" and "Tags" under "Info panel parts". | `js/ui/screens/livetv/liveTvDisplayPanel.js` |
 | SET-GUIDE-12 | Same | "Show title", on. | `js/ui/screens/livetv/liveTvDisplayPanel.js` |
 | SET-GUIDE-13, SET-GUIDE-14 | Different | Behave the same (on); "Start – end time" and "Time left". | `js/ui/screens/livetv/liveTvDisplayPanel.js`, `js/ui/screens/livetv/liveTvScreen.js` (`renderHeroInfo`) |
-| SET-GUIDE-15 | Different | "Category" switch does nothing: the guide never reads a category. | `js/ui/screens/livetv/liveTvScreen.js` (`renderHeroInfo`), `js/livetv/data/xmltvParser.js` |
+| SET-GUIDE-15 | Different | "Category" switch does nothing: the guide never reads a category. After [PR 20](https://github.com/tacodong/NuvioPlusIPTV-SmartTV/pull/20): works with XMLTV guides. | `js/ui/screens/livetv/liveTvScreen.js` (`renderHeroInfo`), `js/livetv/data/xmltvParser.js` |
 | SET-GUIDE-16, SET-GUIDE-17 | Different | Behave the same (on); "Progress bar" and "Description". | `js/ui/screens/livetv/liveTvDisplayPanel.js` |
 | SET-GUIDE-18 | Different | Behaves the same (on); "Channel names". | `js/ui/screens/livetv/liveTvDisplayPanel.js` |
 | SET-GUIDE-19 | Same | "Detailed rows", off. | `js/ui/screens/livetv/liveTvDisplayPanel.js`, `js/livetv/data/liveTvGuideDisplay.js` |
@@ -27,7 +27,7 @@ Source `7314b70d` (1.12.0). There is no TV guide section in app Settings; the di
 | SET-GUIDE-25 | Different | On by default; "Highlight playing channel". | `js/ui/screens/livetv/liveTvDisplayPanel.js`, `js/livetv/data/liveTvGuideDisplay.js` |
 | SET-GUIDE-26, SET-GUIDE-27, SET-GUIDE-28 | Missing | No two-line titles, visible time slots or guide rows. | |
 | SET-GUIDE-29 | Different | Behaves the same (off); "Show program times". | `js/ui/screens/livetv/liveTvDisplayPanel.js` |
-| SET-GUIDE-30 | Different | "Episode numbers" switch does nothing: no episode number is read. | `js/ui/screens/livetv/liveTvScreen.js` (`renderHeroInfo`), `js/livetv/data/xmltvParser.js` |
+| SET-GUIDE-30 | Different | "Episode numbers" switch does nothing: no episode number is read. After [PR 20](https://github.com/tacodong/NuvioPlusIPTV-SmartTV/pull/20): works with XMLTV guides. | `js/ui/screens/livetv/liveTvScreen.js` (`renderHeroInfo`), `js/livetv/data/xmltvParser.js` |
 | SET-GUIDE-31 | Different | Behaves the same (on); "Show now line". | `js/ui/screens/livetv/liveTvDisplayPanel.js` |
 | SET-GUIDE-32 | Different | On by default, but the badge is taken from the channel or group name, not measured. | `js/ui/screens/livetv/liveTvScreen.js` (`renderRow`) |
 | SET-GUIDE-33 | Missing | No frame rate on the info bar. | |

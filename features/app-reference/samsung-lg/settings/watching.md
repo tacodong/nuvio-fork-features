@@ -68,7 +68,7 @@ Source `7314b70d` (1.12.0). There is no Watching section in app Settings: a few 
 |---|---|---|---|
 | SET-WATCH-37 | Different | Only a "Clock" switch in the play bar layout: shown with the controls or not. No "Always". | `js/ui/screens/livetv/player/livePlayerOverlay.js`, `js/livetv/player/livePlayerPresentation.js` |
 | SET-WATCH-38, SET-WATCH-39, SET-WATCH-40, SET-WATCH-41 | Missing | No persistent corner clock. | |
-| SET-WATCH-42 | Different | "24-hour clock" follows the TV until chosen; the player shows 12-hour unless the switch was turned on. | `js/livetv/data/liveTvGuideDisplay.js`, `js/ui/screens/livetv/player/livePlayerOverlay.js` |
+| SET-WATCH-42 | Different | "24-hour clock" follows the TV until chosen; the player shows 12-hour unless the switch was turned on. After [PR 20](https://github.com/tacodong/NuvioPlusIPTV-SmartTV/pull/20): the player follows the TV too. | `js/livetv/data/liveTvGuideDisplay.js`, `js/ui/screens/livetv/player/livePlayerOverlay.js` |
 
 ## Live TV in Nuvio
 
