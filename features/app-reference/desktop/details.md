@@ -4,9 +4,11 @@ Source `3f7e7117d`. Paths are relative to `composeApp/src/commonMain/kotlin/com/
 
 ### DETAIL-01 Movie and series overview
 
-**Screenshot.** [`desktop-details-movie.jpg`](images/desktop-details-movie.jpg), `desktop-details-series.jpg`
+**Screenshot.** [`desktop-details-movie.jpg`](images/desktop-details-movie.jpg), [`desktop-details-series.jpg`](images/desktop-details-series.jpg)
 
 ![Desktop: details movie](images/desktop-details-movie.jpg)
+
+![Desktop: details series](images/desktop-details-series.jpg)
 
 | ID | Same, different or missing | How Desktop does it (layout, mouse, right-click, hover, keyboard, narrow window) | Code |
 |---|---|---|---|
@@ -50,7 +52,9 @@ Source `3f7e7117d`. Paths are relative to `composeApp/src/commonMain/kotlin/com/
 
 ### DETAIL-02 Seasons, episode overlay and season actions
 
-**Screenshot.** `desktop-details-episodes.jpg`, `desktop-details-episode-overlay.jpg`, `desktop-details-season-options.jpg`
+**Screenshot.** [`desktop-details-episodes.jpg`](images/desktop-details-episodes.jpg), `desktop-details-episode-overlay.jpg`, `desktop-details-season-options.jpg`
+
+![Desktop: details episodes](images/desktop-details-episodes.jpg)
 
 | ID | Same, different or missing | How Desktop does it (layout, mouse, right-click, hover, keyboard, narrow window) | Code |
 |---|---|---|---|
@@ -138,7 +142,9 @@ Source `3f7e7117d`. Paths are relative to `composeApp/src/commonMain/kotlin/com/
 
 ### DETAIL-06 Sources and provider filters
 
-**Screenshot.** `desktop-details-sources.jpg`, `desktop-details-download-sources.jpg`
+**Screenshot.** [`desktop-details-sources.jpg`](images/desktop-details-sources.jpg), `desktop-details-download-sources.jpg`
+
+![Desktop: details sources](images/desktop-details-sources.jpg)
 
 | ID | Same, different or missing | How Desktop does it (layout, mouse, right-click, hover, keyboard, narrow window) | Code |
 |---|---|---|---|
@@ -219,7 +225,9 @@ Source `3f7e7117d`. Paths are relative to `composeApp/src/commonMain/kotlin/com/
 
 ### DETAIL-08 Downloads root, queue and show page
 
-**Screenshot.** `desktop-details-downloads.jpg`, `desktop-details-download-show.jpg`, `desktop-details-download-progress.jpg`
+**Screenshot.** [`desktop-details-downloads.jpg`](images/desktop-details-downloads.jpg), `desktop-details-download-show.jpg`, `desktop-details-download-progress.jpg`
+
+![Desktop: details downloads](images/desktop-details-downloads.jpg)
 
 | ID | Same, different or missing | How Desktop does it (layout, mouse, right-click, hover, keyboard, narrow window) | Code |
 |---|---|---|---|
@@ -276,7 +284,10 @@ Source `3f7e7117d`. Paths are relative to `composeApp/src/commonMain/kotlin/com/
 
 **What it's for.** Copies a direct result, changes the playback target for one launch, or downloads an eligible result.
 **Opens from.** Secondary click on a stream card; dismiss returns to that list without launching unless an action was chosen.
-**Screenshot.** `desktop-details-stream-actions.jpg`
+**Screenshot.** [`desktop-details-stream-actions.jpg`](images/desktop-details-stream-actions.jpg)
+
+![Desktop: details stream actions](images/desktop-details-stream-actions.jpg)
+
 **Layout.** Modal sheet skips half-expanded state; header 16 × 14 inset, gap 4, title and subtitle max two lines each, then divider/actions, bottom safe pad 16.
 
 | ID | Part | What it shows | What it does | Shown when |

@@ -1,6 +1,8 @@
 # Internet — VPN and Connection help
 
-Open Settings → Live TV & extras → Internet, then choose VPN or Connection help. Click **VPN profiles** to open the profile dialog. Escape returns from the current dialog step; the settings back arrow returns to the category list. Screenshot slots: `desktop-settings-vpn.jpg`, `desktop-settings-connection-help.jpg`.
+Open Settings → Live TV & extras → Internet, then choose VPN or Connection help. Click **VPN profiles** to open the profile dialog. Escape returns from the current dialog step; the settings back arrow returns to the category list. Screenshot slots: [`desktop-settings-vpn.jpg`](../images/desktop-settings-vpn.jpg), `desktop-settings-connection-help.jpg`.
+
+![Desktop: settings vpn](../images/desktop-settings-vpn.jpg)
 
 ## VPN profiles
 

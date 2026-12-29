@@ -195,7 +195,9 @@ Review, trust-warning and official headings/bodies use the same text and HTTPS/p
 
 ### SHELL-06 Create, edit, avatar and background
 
-**Screenshot.** `desktop-shell-profile-editor.jpg`, `desktop-shell-profile-avatar.jpg`, `desktop-shell-profile-background.jpg`
+**Screenshot.** [`desktop-shell-profile-editor.jpg`](images/desktop-shell-profile-editor.jpg), `desktop-shell-profile-avatar.jpg`, `desktop-shell-profile-background.jpg`
+
+![Desktop: shell profile editor](images/desktop-shell-profile-editor.jpg)
 
 | ID | Same, different or missing | How Desktop does it (layout, mouse, right-click, hover, keyboard, narrow window) | Code |
 |---|---|---|---|

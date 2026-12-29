@@ -24,7 +24,9 @@ Source `3f7e7117d`. Paths are in `composeApp/src/commonMain/kotlin/com/nuvio/app
 
 ### HOME-02 Continue Watching and options
 
-**Screenshot.** `desktop-home-continue.jpg`, `desktop-home-continue-options.jpg`
+**Screenshot.** [`desktop-home-continue.jpg`](images/desktop-home-continue.jpg), `desktop-home-continue-options.jpg`
+
+![Desktop: home continue](images/desktop-home-continue.jpg)
 
 | ID | Same, different or missing | How Desktop does it (layout, mouse, right-click, hover, keyboard, narrow window) | Code |
 |---|---|---|---|
@@ -41,7 +43,9 @@ Source `3f7e7117d`. Paths are in `composeApp/src/commonMain/kotlin/com/nuvio/app
 
 ### HOME-03 Home title options, list picker and tracking removal
 
-**Screenshot.** `desktop-home-title-options.jpg`, `desktop-home-list-picker.jpg`
+**Screenshot.** [`desktop-home-title-options.jpg`](images/desktop-home-title-options.jpg), `desktop-home-list-picker.jpg`
+
+![Desktop: home title options](images/desktop-home-title-options.jpg)
 
 | ID | Same, different or missing | How Desktop does it (layout, mouse, right-click, hover, keyboard, narrow window) | Code |
 |---|---|---|---|
@@ -89,7 +93,9 @@ Source `3f7e7117d`. Paths are in `composeApp/src/commonMain/kotlin/com/nuvio/app
 
 ### HOME-05 Discover and catalog grid
 
-**Screenshot.** `desktop-home-discover.jpg`, `desktop-home-catalog.jpg`
+**Screenshot.** [`desktop-home-discover.jpg`](images/desktop-home-discover.jpg), `desktop-home-catalog.jpg`
+
+![Desktop: home discover](images/desktop-home-discover.jpg)
 
 | ID | Same, different or missing | How Desktop does it (layout, mouse, right-click, hover, keyboard, narrow window) | Code |
 |---|---|---|---|
@@ -189,7 +195,9 @@ Source `3f7e7117d`. Paths are in `composeApp/src/commonMain/kotlin/com/nuvio/app
 
 ### HOME-10 Collection list and import
 
-**Screenshot.** `desktop-home-collections.jpg`, `desktop-home-collection-import.jpg`, `desktop-home-collection-delete.jpg`
+**Screenshot.** [`desktop-home-collections.jpg`](images/desktop-home-collections.jpg), `desktop-home-collection-import.jpg`, `desktop-home-collection-delete.jpg`
+
+![Desktop: home collections](images/desktop-home-collections.jpg)
 
 | ID | Same, different or missing | How Desktop does it (layout, mouse, right-click, hover, keyboard, narrow window) | Code |
 |---|---|---|---|
