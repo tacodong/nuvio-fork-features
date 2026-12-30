@@ -75,7 +75,7 @@ Source `2d45650b` (`codex/page-layouts`). The supplied Roku Ultra screenshot lis
 
 | ID | Status | How Roku does it | Code |
 |---|---|---|---|
-| DETAIL-04a | Different | Full-screen native Video or optional autoplay in the title hero. | `components/Playback.brs` (`openTrailer`, `onTrailerFound`), `components/views/TrailerPlayer.brs` (`onTrailer`), `components/views/DetailsScreen.brs` (`startTrailer`) |
+| DETAIL-04a | Different | Full-screen native Video or optional autoplay in the title hero, where the first arrow key also does its normal job, and Back or OK only stops the video. | `components/Playback.brs` (`openTrailer`, `onTrailerFound`), `components/views/TrailerPlayer.brs` (`onTrailer`), `components/views/DetailsScreen.brs` (`startTrailer`) |
 | DETAIL-04b | Different | Back closes the full-screen trailer. | `components/views/TrailerPlayer.brs` (`onKeyEvent`), `components/Playback.brs` (`onTrailerEvent`) |
 | DETAIL-04c, DETAIL-04d | Missing | No trailer retry or custom seek bar controls in the trailer surface. | `components/views/TrailerPlayer.brs` (`onState`, `onKeyEvent`), `components/views/TrailerPlayer.xml` |
 | DETAIL-04e | Missing | No separate synopsis dialog; description is inline. | `components/views/DetailsScreen.xml`, `components/Playback.brs` (`openDetails`) |

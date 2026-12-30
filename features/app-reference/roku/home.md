@@ -1,6 +1,6 @@
 # Home, Search, Library, Calendar and collections — Roku
 
-Source `2d45650b` (`codex/page-layouts`). The supplied Roku Ultra screenshot list covers Home, Search, empty Library and Calendar month and agenda. Behavior and other states below are from code only. The collection editor is in the Spanish phone setup page; the English and Portuguese pages do not expose it. Code paths are relative to the Roku repository. Sizes use a 1920 × 1080 px canvas. ID ranges follow the order in the matching Android TV page.
+Source `2d45650b` (`codex/page-layouts`); the saved Library (HOME-06) from `33844071`, seen on a Roku Ultra with a full list. The supplied Roku Ultra screenshot list covers Home, Search, empty Library and Calendar month and agenda. Behavior and other states below are from code only. The collection editor is in the Spanish phone setup page; since `33844071` also in the English and Portuguese pages, not tried on a phone. Code paths are relative to the Roku repository. Sizes use a 1920 × 1080 px canvas. ID ranges follow the order in the matching Android TV page.
 
 ### HOME-01 Home: Classic, Grid and Modern
 
@@ -84,11 +84,11 @@ Source `2d45650b` (`codex/page-layouts`). The supplied Roku Ultra screenshot lis
 | HOME-06a | Different | “Saved” is the 228 px initial tab. Saved results use six 252 × 378 tiles with 24 px gaps. | `components/BrowseLibrary.brs` (`BrowseLib_Render`) |
 | HOME-06b | Different | “Cloud library” is a 300 px button only when cloud is linked; it opens a list screen. | `components/BrowseLibrary.brs` (`BrowseLib_Render`), `components/CloudUi.brs` (`Cloud_Open`) |
 | HOME-06c | Different | “Your servers” is a 280 px tab only when there are server tiles. | `components/BrowseLibrary.brs` (`BrowseLib_Render`), `components/Pages.brs` (`Srv_LibraryTiles`) |
-| HOME-06d | Different | “List” selector is 360 px wide and appears only when there are multiple lists. | `components/BrowseLibrary.brs` (`BrowseLib_Render`, `BrowseLib_Selector`) |
+| HOME-06d | Different | “List” selector is 360 px wide and appears only when there are multiple lists. All selectors sit in one line and open the app's side menu. | `components/BrowseLibrary.brs` (`BrowseLib_Render`, `BrowseLib_Selector`) |
 | HOME-06e | Different | “Type” selector is 320 px wide and appears only when types are present. | `components/BrowseLibrary.brs` (`BrowseLib_Render`) |
 | HOME-06f | Different | “Provider order” is the default for a linked list; local lists use added order. | `components/BrowseLibrary.brs` (`BrowseLib_Render`), `components/BrowseLibraryData.brs` (`BrowseLib_Filter`) |
-| HOME-06g | Different | “Added ↓” is the local default, not an option for linked lists. | `components/BrowseLibrary.brs` (`BrowseLib_Render`), `components/BrowseLibraryData.brs` (`BrowseLib_Filter`) |
-| HOME-06h | Different | “Added ↑” is local only. | `components/BrowseLibrary.brs` (`BrowseLib_Render`), `components/BrowseLibraryData.brs` (`BrowseLib_Filter`) |
+| HOME-06g | Different | “Added ↓” is the local default, not an option for linked lists. In the menu it reads “Last added first”. | `components/BrowseLibrary.brs` (`BrowseLib_Render`), `components/BrowseLibraryData.brs` (`BrowseLib_Filter`) |
+| HOME-06h | Different | “Added ↑” is local only. In the menu it reads “First added first”. | `components/BrowseLibrary.brs` (`BrowseLib_Render`), `components/BrowseLibraryData.brs` (`BrowseLib_Filter`) |
 | HOME-06i, HOME-06j | Missing | No release-date sort. | `components/BrowseLibrary.brs` (`BrowseLib_Render`) |
 | HOME-06k | Same | “Title A–Z” sorts by ascending title. | `components/BrowseLibrary.brs` (`BrowseLib_Render`), `components/BrowseLibraryData.brs` (`BrowseLib_Filter`) |
 | HOME-06l | Same | “Title Z–A” sorts by descending title. | `components/BrowseLibrary.brs` (`BrowseLib_Render`), `components/BrowseLibraryData.brs` (`BrowseLib_Filter`) |
@@ -102,7 +102,7 @@ Source `2d45650b` (`codex/page-layouts`). The supplied Roku Ultra screenshot lis
 
 | ID | Status | How Roku does it | Code |
 |---|---|---|---|
-| HOME-07a–HOME-07l | Missing | Roku can display saved lists but has no personal list editor, reorder, privacy or delete dialogs. | `components/BrowseLibrary.brs` (`BrowseLib_Render`, `onBrowseLibPick`), `components/Sheet.brs` (`Options_Open`) |
+| HOME-07a–HOME-07l | Missing | Roku can display saved lists but has no personal list editor, reorder, privacy or delete dialogs. | `components/BrowseLibrary.brs` (`BrowseLib_Render`, `BrowseLib_Sheet`), `components/Sheet.brs` (`Options_Open`) |
 
 ### HOME-08 Cloud Library, file and player pickers
 
