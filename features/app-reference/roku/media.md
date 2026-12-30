@@ -1,6 +1,6 @@
 # NuTube, Music and VPN — Roku
 
-Source `713d4b63` for NuTube, `2d45650b` for the rest. There is no separate Music or VPN app route. NuTube was checked on a Roku Ultra, signed out and with a real account, including like, save and subscribe. “Not interested” and deleting a playlist were tried up to the last step only; the audio list was not tried. Code paths are relative to the Roku repository. Sizes use a 1920 × 1080 px canvas. ID ranges follow the order in the matching Android TV page.
+Source `33844071` for NuTube search, `713d4b63` for the rest of NuTube, `2d45650b` for Music and VPN. There is no separate Music or VPN app route. NuTube was checked on a Roku Ultra, signed out and with a real account, including like, save and subscribe. “Not interested” and deleting a playlist were tried up to the last step only; the audio list was not tried. Code paths are relative to the Roku repository. Sizes use a 1920 × 1080 px canvas. ID ranges follow the order in the matching Android TV page.
 
 ### MEDIA-01 NuTube feed, search, account and item menu
 
@@ -8,8 +8,8 @@ Source `713d4b63` for NuTube, `2d45650b` for the rest. There is no separate Musi
 |---|---|---|---|
 | MEDIA-01A | Different | Tabs: Home, Subscriptions, History, Playlists, Live, Music, Gaming, News and Sports. Signed in, Home is the account's own. Signed out, it has “Recently watched”, new videos from followed channels and public rows. | `components/views/NuTubeScreen.brs` (`NuS_Tab`, `NuS_Home`) |
 | MEDIA-01B | Different | Signed in, the Subscriptions tab has a row of channels above the newest videos; there is no split view. Signed out, up to 40 channels can be followed on this Roku. | `components/views/NuTubeScreen.brs` (`NuS_Home`), `components/NuTubeUi.brs` (`NuTube_Follow`) |
-| MEDIA-01C | Different | “Search” lists recent searches, then opens the Roku keyboard. No suggestions while typing. The keyboard shows Chinese as boxes, but searches with it. | `components/NuTubeUi.brs` (`NuTube_SearchSheet`, `NuTube_Keyboard`) |
-| MEDIA-01D | Different | “Clear recent searches” is in the search menu; there is no clear button for the text. | `components/NuTubeUi.brs` (`NuTube_SearchSheet`) |
+| MEDIA-01C | Different | “Search” opens a page with the Roku keyboard on the left and a list on the right: recent searches first, suggestions while typing. The keyboard shows Chinese as boxes, but searches with it. Voice typing was not tried. | `components/views/NuTubeFind.brs`, `components/NuTube.brs` (`Nu_Suggestions`) |
+| MEDIA-01D | Different | “Clear recent searches” is at the end of the recent searches; there is no clear button for the text. | `components/views/NuTubeFind.brs` |
 | MEDIA-01E | Different | “All”, “Videos”, “Channels”, “Playlists” and “Live” are search filters. | `components/views/NuTubeScreen.brs` (`NuS_ChipList`) |
 | MEDIA-01F | Different | “Sign in” at the end of the tabs opens a panel with a code and a QR code for a phone. One account per profile; it stays on the Roku. | `components/NuTubeUi.brs` (`NuTube_SignIn`), `components/tasks/NuTubeTask.brs` (`NuT_SignIn`) |
 | MEDIA-01G | Different | The account's name replaces “Sign in”. Its menu only has “Sign out”; there is no choice between accounts. | `components/NuTubeUi.brs` (`NuTube_AccountSheet`) |
