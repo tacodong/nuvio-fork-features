@@ -1,6 +1,6 @@
 # Music & NuTube — Roku
 
-Source `138f8e39`. [Android TV reference](../../android-tv/settings/music-nutube.md).
+Source `713d4b63`. [Android TV reference](../../android-tv/settings/music-nutube.md).
 
 Music & NuTube contains NuTube settings. There is no separate Music settings section.
 
@@ -19,7 +19,8 @@ Music & NuTube contains NuTube settings. There is no separate Music settings sec
 | SET-MEDIA-15 | Different | Back closes the panel and stops the sign-in. | `components/NuTubeUi.brs` (`NuTube_SignStop`) |
 | SET-MEDIA-16 | Different | The “YouTube account” row shows the account's name. | `components/NuTubeUi.brs` (`NuTube_Section`) |
 | SET-MEDIA-17 | Different | The same row opens a menu with “Sign out”, which also tells Google. | `components/NuTubeUi.brs` (`NuTube_AccountSheet`, `NuTube_SignOut`) |
-| SET-MEDIA-18–SET-MEDIA-24 | Missing | No corresponding Roku control in this settings section. | `components/NuTubeUi.brs` (`NuTube_Section`) |
+| SET-MEDIA-18–SET-MEDIA-23 | Missing | No corresponding Roku control in this settings section. | `components/NuTubeUi.brs` (`NuTube_Section`) |
+| SET-MEDIA-24 | Different | “Play the next video”, default on: the next one in the list or a related one. | `components/NuTubeUi.brs` (`NuTube_Section`), `components/views/NuTubePlayer.brs` (`NuP_NextItem`) |
 | SET-MEDIA-25 | Different | “Use H.264 video only” is off by default and limits quality to 1080p when on. | `components/NuTubeUi.brs` (`NuTube_Section`) |
 | SET-MEDIA-26 | Different | “Use H.264 video only” is off by default and limits quality to 1080p when on. | `components/NuTubeUi.brs` (`NuTube_Section`) |
 | SET-MEDIA-27 | Different | “Quality” is the highest NuTube may use: Automatic, or 2160p to 360p. The player changes the same setting. | `components/NuTubeUi.brs` (`NuTube_QualitySheet`) |
