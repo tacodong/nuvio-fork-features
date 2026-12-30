@@ -2,13 +2,15 @@
 
 Source `713d4b63`. [Android TV reference](../../android-tv/settings/music-nutube.md).
 
-Music & NuTube contains NuTube settings. There is no separate Music settings section.
+Music comes first, then NuTube. Music rows are from `8326ed78`.
 
 ## Music
 
 | ID | Status | How Roku does it | Code |
 |---|---|---|---|
-| SET-MEDIA-01–SET-MEDIA-12 | Missing | No corresponding Roku control in this settings section. | `components/NuTubeUi.brs` (`NuTube_Section`) |
+| SET-MEDIA-01 | Different | “Show Music in the menu”; YouTube Music only. Default off. | `components/MusicUi.brs` (`Music_Section`) |
+| SET-MEDIA-05 | Different | “Keep going with similar songs”. Default on. | `components/MusicUi.brs` (`Music_Section`) |
+| SET-MEDIA-02–SET-MEDIA-04, SET-MEDIA-06–SET-MEDIA-12 | Missing | Music always goes on while browsing, and can’t go on outside the app. Roku has “Save what you play” and “Clear listening history” instead. | `components/MusicUi.brs` (`Music_Section`) |
 
 ## NuTube
 

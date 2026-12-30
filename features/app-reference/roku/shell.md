@@ -113,9 +113,9 @@ Source `2d45650b` (`codex/page-layouts`). The Roku Ultra screenshots supplied as
 | SHELL-11i | Same | “Live TV” selects Live TV when enabled. | `components/views/NavRail.brs` (`Nav_Build`), `components/MainScene.brs` (`onNavChosen`) |
 | SHELL-11j | Same | “Sports” selects Sports when enabled. | `components/views/NavRail.brs` (`Nav_Build`), `components/MainScene.brs` (`onNavChosen`) |
 | SHELL-11k | Same | “On Demand” selects On Demand when enabled. | `components/views/NavRail.brs` (`Nav_Build`), `components/MainScene.brs` (`onNavChosen`) |
-| SHELL-11l, SHELL-11m | Missing | No rail entry for Recordings, Downloads or Music. | `components/views/NavRail.brs` (`Nav_Build`) |
+| SHELL-11l, SHELL-11m | Missing | No rail entry for Recordings or Downloads. | `components/views/NavRail.brs` (`Nav_Build`) |
 | SHELL-11n | Same | “NuTube” selects NuTube when enabled. | `components/views/NavRail.brs` (`Nav_Build`), `components/NuTubeUi.brs` (`NuTube_ShowPage`) |
-| SHELL-11o | Missing | No rail entry for Recordings, Downloads or Music. | `components/views/NavRail.brs` (`Nav_Build`) |
+| SHELL-11o | Different | “Music” below NuTube, when turned on. | `components/views/NavRail.brs` (`Nav_Build`) |
 | SHELL-11p | Same | “Settings” opens Settings; `*` on the rail also opens it. | `components/views/NavRail.brs` (`Nav_Build`), `components/MainScene.brs` (`onNavChosen`, `onKeyEvent`) |
 | SHELL-11c | Different | Separating line is 244 px wide expanded, 44 px collapsed; no recording dot. | `components/views/NavRail.brs` (`Nav_Build`, `paint`) |
 | SHELL-11d | Different | Modern rail has a floating 64 px indicator that widens to fit the label. It can be hidden. | `components/views/NavRail.brs` (`Nav_Pill`, `paint`), `components/Settings.brs` (`Settings_Model`) |

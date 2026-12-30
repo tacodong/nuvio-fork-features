@@ -1,6 +1,6 @@
 # NuTube, Music and VPN — Roku
 
-Source `33844071` for NuTube search, `713d4b63` for the rest of NuTube, `2d45650b` for Music and VPN. There is no separate Music or VPN app route. NuTube was checked on a Roku Ultra, signed out and with a real account, including like, save and subscribe. “Not interested” and deleting a playlist were tried up to the last step only; the audio list was not tried. Code paths are relative to the Roku repository. Sizes use a 1920 × 1080 px canvas. ID ranges follow the order in the matching Android TV page.
+Source `33844071` for NuTube search, `713d4b63` for the rest of NuTube, `8326ed78` for Music, `2d45650b` for VPN. There is no separate VPN app route. Music was tried on a Roku Ultra; it uses YouTube Music without an account and stops when you leave the app. NuTube was checked on a Roku Ultra, signed out and with a real account, including like, save and subscribe. “Not interested” and deleting a playlist were tried up to the last step only; the audio list was not tried. Code paths are relative to the Roku repository. Sizes use a 1920 × 1080 px canvas. ID ranges follow the order in the matching Android TV page.
 
 ### MEDIA-01 NuTube feed, search, account and item menu
 
@@ -61,127 +61,143 @@ Source `33844071` for NuTube search, `713d4b63` for the rest of NuTube, `2d45650
 
 | ID | Status | How Roku does it | Code |
 |---|---|---|---|
-| MEDIA-04A–MEDIA-04O | Missing | No full Music browser, player, downloads, Party, account or music sources. “Music and NuTube” settings lead only to NuTube controls. | `components/Settings.brs` (`Settings_Model`), `components/NuTubeUi.brs` (`NuTube_Section`), `components/views/NavRail.brs` (`Nav_Build`) |
+| MEDIA-04A | Different | YouTube Music’s own rows without an account, under a featured item with its record; new releases and charts are here too. | `components/views/MusicScreen.brs` |
+| MEDIA-04F, MEDIA-04G | Different | Search and Now Playing, for YouTube Music only. | `components/views/MusicScreen.brs`, `components/views/MusicNow.brs` |
+| MEDIA-04L | Different | The gear opens the app’s Settings at Live TV & extras. | `components/MusicUi.brs` |
+| MEDIA-04B, MEDIA-04C, MEDIA-04D, MEDIA-04E, MEDIA-04H, MEDIA-04I, MEDIA-04J, MEDIA-04K, MEDIA-04M, MEDIA-04N, MEDIA-04O | Missing | No Discover, Explore, Library, local files, other sources, downloads, Party or Music account yet. | `components/MusicUi.brs` |
 
 ### MEDIA-04HOME Home
 
 | ID | Status | How Roku does it | Code |
 |---|---|---|---|
-| MEDIA-04HOME-01–MEDIA-04HOME-11 | Missing | No full Music browser, player, downloads, Party, account or music sources. “Music and NuTube” settings lead only to NuTube controls. | `components/Settings.brs` (`Settings_Model`), `components/NuTubeUi.brs` (`NuTube_Section`), `components/views/NavRail.brs` (`Nav_Build`) |
+| MEDIA-04HOME-01–MEDIA-04HOME-03 | Different | One featured item from the first row, with “Play” or “Open”, and “Details” for a song with an album. | `components/views/MusicScreen.brs` |
+| MEDIA-04HOME-05 | Different | Up to 24 songs, albums and playlists, for this profile on this Roku. | `components/MusicStore.brs` |
+| MEDIA-04HOME-11 | Different | YouTube Music’s rows as cards. | `components/views/MusicScreen.brs` |
+| MEDIA-04HOME-04, MEDIA-04HOME-06–MEDIA-04HOME-10 | Missing | No picks, mixes, likes or playlists of your own. | `components/views/MusicScreen.brs` |
 
 ### MEDIA-04DISC Discover
 
 | ID | Status | How Roku does it | Code |
 |---|---|---|---|
-| MEDIA-04DISC-01–MEDIA-04DISC-03 | Missing | No full Music browser, player, downloads, Party, account or music sources. “Music and NuTube” settings lead only to NuTube controls. | `components/Settings.brs` (`Settings_Model`), `components/NuTubeUi.brs` (`NuTube_Section`), `components/views/NavRail.brs` (`Nav_Build`) |
+| MEDIA-04DISC-01–MEDIA-04DISC-03 | Missing | Not in Music on Roku yet. | `components/MusicUi.brs` |
 
 ### MEDIA-04EXP Explore
 
 | ID | Status | How Roku does it | Code |
 |---|---|---|---|
-| MEDIA-04EXP-01–MEDIA-04EXP-04 | Missing | No full Music browser, player, downloads, Party, account or music sources. “Music and NuTube” settings lead only to NuTube controls. | `components/Settings.brs` (`Settings_Model`), `components/NuTubeUi.brs` (`NuTube_Section`), `components/views/NavRail.brs` (`Nav_Build`) |
+| MEDIA-04EXP-02, MEDIA-04EXP-03 | Different | Rows on Home, not a page of their own. | `components/tasks/MusicTask.brs` |
+| MEDIA-04EXP-01, MEDIA-04EXP-04 | Missing | No moods or genres. | `components/views/MusicScreen.brs` |
 
 ### MEDIA-04LIB Library
 
 | ID | Status | How Roku does it | Code |
 |---|---|---|---|
-| MEDIA-04LIB-01–MEDIA-04LIB-22 | Missing | No full Music browser, player, downloads, Party, account or music sources. “Music and NuTube” settings lead only to NuTube controls. | `components/Settings.brs` (`Settings_Model`), `components/NuTubeUi.brs` (`NuTube_Section`), `components/views/NavRail.brs` (`Nav_Build`) |
+| MEDIA-04LIB-01–MEDIA-04LIB-22 | Missing | Not in Music on Roku yet. | `components/MusicUi.brs` |
 
 ### MEDIA-04LOCAL Local
 
 | ID | Status | How Roku does it | Code |
 |---|---|---|---|
-| MEDIA-04LOCAL-01–MEDIA-04LOCAL-12 | Missing | No full Music browser, player, downloads, Party, account or music sources. “Music and NuTube” settings lead only to NuTube controls. | `components/Settings.brs` (`Settings_Model`), `components/NuTubeUi.brs` (`NuTube_Section`), `components/views/NavRail.brs` (`Nav_Build`) |
+| MEDIA-04LOCAL-01–MEDIA-04LOCAL-12 | Missing | Not in Music on Roku yet. | `components/MusicUi.brs` |
 
 ### MEDIA-04SRCH Search
 
 | ID | Status | How Roku does it | Code |
 |---|---|---|---|
-| MEDIA-04SRCH-01–MEDIA-04SRCH-11 | Missing | No full Music browser, player, downloads, Party, account or music sources. “Music and NuTube” settings lead only to NuTube controls. | `components/Settings.brs` (`Settings_Model`), `components/NuTubeUi.brs` (`NuTube_Section`), `components/views/NavRail.brs` (`Nav_Build`) |
+| MEDIA-04SRCH-01, MEDIA-04SRCH-02 | Different | A page with the Roku keyboard at the left, recent searches and suggestions at the right. | `components/views/NuTubeFind.brs` |
+| MEDIA-04SRCH-03–MEDIA-04SRCH-09, MEDIA-04SRCH-11 | Different | The same filters; songs are lines and the rest are cards. | `components/views/MusicScreen.brs` |
+| MEDIA-04SRCH-10 | Missing | No “Show all”; the filters do the same. | `components/views/MusicScreen.brs` |
 
 ### MEDIA-04DET Artist, album and playlist detail
 
 | ID | Status | How Roku does it | Code |
 |---|---|---|---|
-| MEDIA-04DET-01–MEDIA-04DET-08 | Missing | No full Music browser, player, downloads, Party, account or music sources. “Music and NuTube” settings lead only to NuTube controls. | `components/Settings.brs` (`Settings_Model`), `components/NuTubeUi.brs` (`NuTube_Section`), `components/views/NavRail.brs` (`Nav_Build`) |
+| MEDIA-04DET-01 | Different | The remote’s Back; no arrow. | `components/views/MusicScreen.brs` |
+| MEDIA-04DET-02, MEDIA-04DET-06–MEDIA-04DET-08 | Different | “Play” and “Shuffle”, numbered songs, and an artist’s rows. Right on a song opens its menu, because Roku keeps `*` for itself while music plays. | `components/views/MusicScreen.brs` |
+| MEDIA-04DET-03–MEDIA-04DET-05 | Missing | No downloads: Roku apps can’t keep media files. | `components/views/MusicScreen.brs` |
 
 ### MEDIA-04NOW Now Playing
 
 | ID | Status | How Roku does it | Code |
 |---|---|---|---|
-| MEDIA-04NOW-01–MEDIA-04NOW-26 | Missing | No full Music browser, player, downloads, Party, account or music sources. “Music and NuTube” settings lead only to NuTube controls. | `components/Settings.brs` (`Settings_Model`), `components/NuTubeUi.brs` (`NuTube_Section`), `components/views/NavRail.brs` (`Nav_Build`) |
+| MEDIA-04NOW-01, MEDIA-04NOW-09, MEDIA-04NOW-10 | Different | Back closes it and the music goes on. Artist and album are links. | `components/views/MusicNow.brs` |
+| MEDIA-04NOW-14–MEDIA-04NOW-17, MEDIA-04NOW-19–MEDIA-04NOW-22 | Different | The same buttons. The remote’s Play works on every page; fast forward and rewind change the song inside Music. | `components/views/MusicNow.brs`, `components/views/MusicPlayer.brs` |
+| MEDIA-04NOW-23 | Different | Left and Right move 10 seconds. A jump takes the Roku a few seconds. | `components/views/MusicPlayer.brs` |
+| MEDIA-04NOW-25, MEDIA-04NOW-26 | Different | Two tabs under the buttons. | `components/views/MusicNow.brs` |
+| MEDIA-04NOW-02–MEDIA-04NOW-08, MEDIA-04NOW-11–MEDIA-04NOW-13, MEDIA-04NOW-18, MEDIA-04NOW-24 | Missing | No downloads, lyrics, likes, own playlists, Radio button or music video. Similar songs follow by themselves when the queue ends. | `components/views/MusicNow.brs` |
 
 ### MEDIA-04NOWQ Up Next
 
 | ID | Status | How Roku does it | Code |
 |---|---|---|---|
-| MEDIA-04NOWQ-01 | Missing | No full Music browser, player, downloads, Party, account or music sources. “Music and NuTube” settings lead only to NuTube controls. | `components/Settings.brs` (`Settings_Model`), `components/NuTubeUi.brs` (`NuTube_Section`), `components/views/NavRail.brs` (`Nav_Build`) |
+| MEDIA-04NOWQ-01 | Different | OK plays it from there; Right opens its menu. | `components/views/MusicNext.brs` |
 
 ### MEDIA-04NOWL Lyrics and canvas
 
 | ID | Status | How Roku does it | Code |
 |---|---|---|---|
-| MEDIA-04NOWL-01–MEDIA-04NOWL-03 | Missing | No full Music browser, player, downloads, Party, account or music sources. “Music and NuTube” settings lead only to NuTube controls. | `components/Settings.brs` (`Settings_Model`), `components/NuTubeUi.brs` (`NuTube_Section`), `components/views/NavRail.brs` (`Nav_Build`) |
+| MEDIA-04NOWL-01–MEDIA-04NOWL-03 | Missing | Not in Music on Roku yet. | `components/MusicUi.brs` |
 
 ### MEDIA-04NOWI Info
 
 | ID | Status | How Roku does it | Code |
 |---|---|---|---|
-| MEDIA-04NOWI-01–MEDIA-04NOWI-06 | Missing | No full Music browser, player, downloads, Party, account or music sources. “Music and NuTube” settings lead only to NuTube controls. | `components/Settings.brs` (`Settings_Model`), `components/NuTubeUi.brs` (`NuTube_Section`), `components/views/NavRail.brs` (`Nav_Build`) |
+| MEDIA-04NOWI-01–MEDIA-04NOWI-05 | Different | Artist, album, length, song or video, place in the queue and source. | `components/views/MusicNow.brs` (`MuN_Info`) |
+| MEDIA-04NOWI-06 | Missing | No likes. | `components/views/MusicNow.brs` |
 
 ### MEDIA-04PL Add to playlist
 
 | ID | Status | How Roku does it | Code |
 |---|---|---|---|
-| MEDIA-04PL-01–MEDIA-04PL-03 | Missing | No full Music browser, player, downloads, Party, account or music sources. “Music and NuTube” settings lead only to NuTube controls. | `components/Settings.brs` (`Settings_Model`), `components/NuTubeUi.brs` (`NuTube_Section`), `components/views/NavRail.brs` (`Nav_Build`) |
+| MEDIA-04PL-01–MEDIA-04PL-03 | Missing | Not in Music on Roku yet. | `components/MusicUi.brs` |
 
 ### MEDIA-04VID Music video
 
 | ID | Status | How Roku does it | Code |
 |---|---|---|---|
-| MEDIA-04VID-01–MEDIA-04VID-13 | Missing | No full Music browser, player, downloads, Party, account or music sources. “Music and NuTube” settings lead only to NuTube controls. | `components/Settings.brs` (`Settings_Model`), `components/NuTubeUi.brs` (`NuTube_Section`), `components/views/NavRail.brs` (`Nav_Build`) |
+| MEDIA-04VID-01–MEDIA-04VID-13 | Missing | Not in Music on Roku yet. | `components/MusicUi.brs` |
 
 ### MEDIA-04SET Music settings
 
 | ID | Status | How Roku does it | Code |
 |---|---|---|---|
-| MEDIA-04SET-01–MEDIA-04SET-11 | Missing | No full Music browser, player, downloads, Party, account or music sources. “Music and NuTube” settings lead only to NuTube controls. | `components/Settings.brs` (`Settings_Model`), `components/NuTubeUi.brs` (`NuTube_Section`), `components/views/NavRail.brs` (`Nav_Build`) |
+| MEDIA-04SET-01–MEDIA-04SET-11 | Missing | Not in Music on Roku yet. | `components/MusicUi.brs` |
 
 ### MEDIA-04INT Music integrations
 
 | ID | Status | How Roku does it | Code |
 |---|---|---|---|
-| MEDIA-04INT-01–MEDIA-04INT-13 | Missing | No full Music browser, player, downloads, Party, account or music sources. “Music and NuTube” settings lead only to NuTube controls. | `components/Settings.brs` (`Settings_Model`), `components/NuTubeUi.brs` (`NuTube_Section`), `components/views/NavRail.brs` (`Nav_Build`) |
+| MEDIA-04INT-01–MEDIA-04INT-13 | Missing | Not in Music on Roku yet. | `components/MusicUi.brs` |
 
 ### MEDIA-04ACCT YouTube Music account
 
 | ID | Status | How Roku does it | Code |
 |---|---|---|---|
-| MEDIA-04ACCT-01–MEDIA-04ACCT-06 | Missing | No full Music browser, player, downloads, Party, account or music sources. “Music and NuTube” settings lead only to NuTube controls. | `components/Settings.brs` (`Settings_Model`), `components/NuTubeUi.brs` (`NuTube_Section`), `components/views/NavRail.brs` (`Nav_Build`) |
+| MEDIA-04ACCT-01–MEDIA-04ACCT-06 | Missing | Not in Music on Roku yet. | `components/MusicUi.brs` |
 
 ### MEDIA-04SRC Sources
 
 | ID | Status | How Roku does it | Code |
 |---|---|---|---|
-| MEDIA-04SRC01–MEDIA-04SRC08 | Missing | No full Music browser, player, downloads, Party, account or music sources. “Music and NuTube” settings lead only to NuTube controls. | `components/Settings.brs` (`Settings_Model`), `components/NuTubeUi.brs` (`NuTube_Section`), `components/views/NavRail.brs` (`Nav_Build`) |
+| MEDIA-04SRC01–MEDIA-04SRC08 | Missing | Not in Music on Roku yet. | `components/MusicUi.brs` |
 
 ### MEDIA-04NAV Navidrome
 
 | ID | Status | How Roku does it | Code |
 |---|---|---|---|
-| MEDIA-04NAV01–MEDIA-04NAV17 | Missing | No full Music browser, player, downloads, Party, account or music sources. “Music and NuTube” settings lead only to NuTube controls. | `components/Settings.brs` (`Settings_Model`), `components/NuTubeUi.brs` (`NuTube_Section`), `components/views/NavRail.brs` (`Nav_Build`) |
+| MEDIA-04NAV01–MEDIA-04NAV17 | Missing | Not in Music on Roku yet. | `components/MusicUi.brs` |
 
 ### MEDIA-04DAV WebDAV
 
 | ID | Status | How Roku does it | Code |
 |---|---|---|---|
-| MEDIA-04DAV01–MEDIA-04DAV13 | Missing | No full Music browser, player, downloads, Party, account or music sources. “Music and NuTube” settings lead only to NuTube controls. | `components/Settings.brs` (`Settings_Model`), `components/NuTubeUi.brs` (`NuTube_Section`), `components/views/NavRail.brs` (`Nav_Build`) |
+| MEDIA-04DAV01–MEDIA-04DAV13 | Missing | Not in Music on Roku yet. | `components/MusicUi.brs` |
 
 ### MEDIA-04PTY Music Party
 
 | ID | Status | How Roku does it | Code |
 |---|---|---|---|
-| MEDIA-04PTY01–MEDIA-04PTY11 | Missing | No full Music browser, player, downloads, Party, account or music sources. “Music and NuTube” settings lead only to NuTube controls. | `components/Settings.brs` (`Settings_Model`), `components/NuTubeUi.brs` (`NuTube_Section`), `components/views/NavRail.brs` (`Nav_Build`) |
+| MEDIA-04PTY01–MEDIA-04PTY11 | Missing | Not in Music on Roku yet. | `components/MusicUi.brs` |
 
 ### MEDIA-05 Basic Music files, queue, playlists and connection dialogs
 

@@ -18,7 +18,8 @@ The Roku sidebar is changed by edition and feature-specific preferences; there i
 | SET-MENU-03 | Different | “Discover location” in Layout: In Search (default), In the sidebar, Off. | `components/Settings.brs` (`Settings_Model`); `components/Settings.brs` (`onSettingsEvent`) |
 | SET-MENU-04–SET-MENU-11 | Missing | No corresponding Roku control in this settings section. | `components/Settings.brs` (`Settings_Model`) |
 | SET-MENU-12 | Different | “Show NuTube in the menu” under Music & NuTube; default off. | `components/NuTubeUi.brs` (`NuTube_Section`) |
-| SET-MENU-13–SET-MENU-15 | Missing | No corresponding Roku control in this settings section. | `components/Settings.brs` (`Settings_Model`) |
+| SET-MENU-13 | Different | “Show Music in the menu” under Music & NuTube; default off. | `components/MusicUi.brs` (`Music_Section`) |
+| SET-MENU-14, SET-MENU-15 | Missing | No corresponding Roku control in this settings section. | `components/Settings.brs` (`Settings_Model`) |
 
 ## Music; How the Menu Looks
 
