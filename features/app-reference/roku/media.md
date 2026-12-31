@@ -1,6 +1,6 @@
 # NuTube, Music and VPN — Roku
 
-Source `33844071` for NuTube search, `713d4b63` for the rest of NuTube, `8326ed78` for Music, `2d45650b` for VPN. There is no separate VPN app route. Music was tried on a Roku Ultra; it uses YouTube Music without an account and stops when you leave the app. NuTube was checked on a Roku Ultra, signed out and with a real account, including like, save and subscribe. “Not interested” and deleting a playlist were tried up to the last step only; the audio list was not tried. Code paths are relative to the Roku repository. Sizes use a 1920 × 1080 px canvas. ID ranges follow the order in the matching Android TV page.
+Source `33844071` for NuTube search, `713d4b63` for the rest of NuTube, `7b7e942c` for Music, `2d45650b` for VPN. There is no separate VPN app route. Music was tried on a Roku Ultra; it uses YouTube Music, with the account from NuTube when there is one, and stops when you leave the app. Liking a song and saving it to a playlist were tried up to the last step only. NuTube was checked on a Roku Ultra, signed out and with a real account, including like, save and subscribe. “Not interested” and deleting a playlist were tried up to the last step only; the audio list was not tried. Code paths are relative to the Roku repository. Sizes use a 1920 × 1080 px canvas. ID ranges follow the order in the matching Android TV page.
 
 ### MEDIA-01 NuTube feed, search, account and item menu
 
@@ -61,10 +61,13 @@ Source `33844071` for NuTube search, `713d4b63` for the rest of NuTube, `8326ed7
 
 | ID | Status | How Roku does it | Code |
 |---|---|---|---|
-| MEDIA-04A | Different | YouTube Music’s own rows without an account, under a featured item with its record; new releases and charts are here too. | `components/views/MusicScreen.brs` |
+| MEDIA-04A | Different | YouTube Music’s own rows, under a featured item with its record. | `components/views/MusicScreen.brs` |
 | MEDIA-04F, MEDIA-04G | Different | Search and Now Playing, for YouTube Music only. | `components/views/MusicScreen.brs`, `components/views/MusicNow.brs` |
 | MEDIA-04L | Different | The gear opens the app’s Settings at Live TV & extras. | `components/MusicUi.brs` |
-| MEDIA-04B, MEDIA-04C, MEDIA-04D, MEDIA-04E, MEDIA-04H, MEDIA-04I, MEDIA-04J, MEDIA-04K, MEDIA-04M, MEDIA-04N, MEDIA-04O | Missing | No Discover, Explore, Library, local files, other sources, downloads, Party or Music account yet. | `components/MusicUi.brs` |
+| MEDIA-04C | Different | Moods, genres, new releases and charts of YouTube Music. | `components/views/MusicBrowseUi.brs` |
+| MEDIA-04D | Different | Needs the NuTube sign-in; without it, the page offers to sign in. | `components/views/MusicBrowseUi.brs` |
+| MEDIA-04O | Different | Music has no account of its own: it uses NuTube’s. | `components/MusicUi.brs` |
+| MEDIA-04B, MEDIA-04E, MEDIA-04H, MEDIA-04I, MEDIA-04J, MEDIA-04K, MEDIA-04M, MEDIA-04N | Missing | No Discover, local files, other sources, downloads or Party. | `components/MusicUi.brs` |
 
 ### MEDIA-04HOME Home
 
@@ -73,7 +76,7 @@ Source `33844071` for NuTube search, `713d4b63` for the rest of NuTube, `8326ed7
 | MEDIA-04HOME-01–MEDIA-04HOME-03 | Different | One featured item from the first row, with “Play” or “Open”, and “Details” for a song with an album. | `components/views/MusicScreen.brs` |
 | MEDIA-04HOME-05 | Different | Up to 24 songs, albums and playlists, for this profile on this Roku. | `components/MusicStore.brs` |
 | MEDIA-04HOME-11 | Different | YouTube Music’s rows as cards. | `components/views/MusicScreen.brs` |
-| MEDIA-04HOME-04, MEDIA-04HOME-06–MEDIA-04HOME-10 | Missing | No picks, mixes, likes or playlists of your own. | `components/views/MusicScreen.brs` |
+| MEDIA-04HOME-04, MEDIA-04HOME-06–MEDIA-04HOME-10 | Missing | No picks or mixes; your playlists are in Library. | `components/views/MusicScreen.brs` |
 
 ### MEDIA-04DISC Discover
 
@@ -85,14 +88,18 @@ Source `33844071` for NuTube search, `713d4b63` for the rest of NuTube, `8326ed7
 
 | ID | Status | How Roku does it | Code |
 |---|---|---|---|
-| MEDIA-04EXP-02, MEDIA-04EXP-03 | Different | Rows on Home, not a page of their own. | `components/tasks/MusicTask.brs` |
-| MEDIA-04EXP-01, MEDIA-04EXP-04 | Missing | No moods or genres. | `components/views/MusicScreen.brs` |
+| MEDIA-04EXP-01 | Different | Tiles in YouTube’s color, darkened so the name can be read, four to a row. | `components/views/MusicBrowseUi.brs` |
+| MEDIA-04EXP-02, MEDIA-04EXP-03 | Different | Rows below the moods and genres. | `components/views/MusicBrowseUi.brs` |
+| MEDIA-04EXP-04 | Different | The remote’s Back; no arrow. | `components/views/MusicScreen.brs` |
 
 ### MEDIA-04LIB Library
 
 | ID | Status | How Roku does it | Code |
 |---|---|---|---|
-| MEDIA-04LIB-01–MEDIA-04LIB-22 | Missing | Not in Music on Roku yet. | `components/MusicUi.brs` |
+| MEDIA-04LIB-01–MEDIA-04LIB-04 | Different | The same four tabs, from the YouTube account. | `components/views/MusicBrowseUi.brs` |
+| MEDIA-04LIB-09 | Different | “Liked Music”, first in Playlists, without a count. | `components/views/MusicBrowseUi.brs` |
+| MEDIA-04LIB-12, MEDIA-04LIB-13, MEDIA-04LIB-15 | Different | A card opens the list, which has “Play” and “Shuffle”. | `components/views/MusicScreen.brs` |
+| MEDIA-04LIB-05–MEDIA-04LIB-08, MEDIA-04LIB-10, MEDIA-04LIB-11, MEDIA-04LIB-14, MEDIA-04LIB-16–MEDIA-04LIB-22 | Missing | No sorting, list view, history, downloads, filters or deleting. A new playlist is made from a song’s menu. | `components/views/MusicBrowseUi.brs` |
 
 ### MEDIA-04LOCAL Local
 
@@ -124,7 +131,10 @@ Source `33844071` for NuTube search, `713d4b63` for the rest of NuTube, `8326ed7
 | MEDIA-04NOW-14–MEDIA-04NOW-17, MEDIA-04NOW-19–MEDIA-04NOW-22 | Different | The same buttons. The remote’s Play works on every page; fast forward and rewind change the song inside Music. | `components/views/MusicNow.brs`, `components/views/MusicPlayer.brs` |
 | MEDIA-04NOW-23 | Different | Left and Right move 10 seconds. A jump takes the Roku a few seconds. | `components/views/MusicPlayer.brs` |
 | MEDIA-04NOW-25, MEDIA-04NOW-26 | Different | Two tabs under the buttons. | `components/views/MusicNow.brs` |
-| MEDIA-04NOW-02–MEDIA-04NOW-08, MEDIA-04NOW-11–MEDIA-04NOW-13, MEDIA-04NOW-18, MEDIA-04NOW-24 | Missing | No downloads, lyrics, likes, own playlists, Radio button or music video. Similar songs follow by themselves when the queue ends. | `components/views/MusicNow.brs` |
+| MEDIA-04NOW-06, MEDIA-04NOW-07 | Different | “Expand lyrics” beside the tabs; Back returns. | `components/views/MusicNowLyrics.brs` |
+| MEDIA-04NOW-11 | Different | A button beside Shuffle and Loop, filled when liked. Needs the NuTube sign-in. | `components/views/MusicNow.brs` |
+| MEDIA-04NOW-24 | Different | The first tab. | `components/views/MusicNowLyrics.brs` |
+| MEDIA-04NOW-02–MEDIA-04NOW-05, MEDIA-04NOW-08, MEDIA-04NOW-12, MEDIA-04NOW-13, MEDIA-04NOW-18 | Missing | No downloads, Settings, Radio button or music video. “Save to playlist” is in a song’s menu on the other pages. Similar songs follow by themselves when the queue ends. | `components/views/MusicNow.brs` |
 
 ### MEDIA-04NOWQ Up Next
 
@@ -136,20 +146,21 @@ Source `33844071` for NuTube search, `713d4b63` for the rest of NuTube, `8326ed7
 
 | ID | Status | How Roku does it | Code |
 |---|---|---|---|
-| MEDIA-04NOWL-01–MEDIA-04NOWL-03 | Missing | Not in Music on Roku yet. | `components/MusicUi.brs` |
+| MEDIA-04NOWL-01, MEDIA-04NOWL-02 | Different | LRCLIB’s when the length and artist match, else YouTube Music’s own text. Roku’s font has no Korean or Japanese, and Lite has no Chinese: those lines are left out, or a message says so when most of the song is. | `components/views/MusicNowLyrics.brs`, `components/views/MusicLyricPanel.brs`, `components/MusicLyrics.brs` |
+| MEDIA-04NOWL-03 | Different | The remote’s Back. | `components/views/MusicNowLyrics.brs` |
 
 ### MEDIA-04NOWI Info
 
 | ID | Status | How Roku does it | Code |
 |---|---|---|---|
 | MEDIA-04NOWI-01–MEDIA-04NOWI-05 | Different | Artist, album, length, song or video, place in the queue and source. | `components/views/MusicNow.brs` (`MuN_Info`) |
-| MEDIA-04NOWI-06 | Missing | No likes. | `components/views/MusicNow.brs` |
+| MEDIA-04NOWI-06 | Missing | The Like button shows it. | `components/views/MusicNow.brs` |
 
 ### MEDIA-04PL Add to playlist
 
 | ID | Status | How Roku does it | Code |
 |---|---|---|---|
-| MEDIA-04PL-01–MEDIA-04PL-03 | Missing | Not in Music on Roku yet. | `components/MusicUi.brs` |
+| MEDIA-04PL-01–MEDIA-04PL-03 | Different | “Save to playlist” in a song’s menu: the account’s playlists with a check, and “New playlist”. | `components/MusicUi.brs` |
 
 ### MEDIA-04VID Music video
 
@@ -173,7 +184,8 @@ Source `33844071` for NuTube search, `713d4b63` for the rest of NuTube, `8326ed7
 
 | ID | Status | How Roku does it | Code |
 |---|---|---|---|
-| MEDIA-04ACCT-01–MEDIA-04ACCT-06 | Missing | Not in Music on Roku yet. | `components/MusicUi.brs` |
+| MEDIA-04ACCT-01, MEDIA-04ACCT-05, MEDIA-04ACCT-06 | Different | In NuTube: one account per profile for both. | `components/NuTubeUi.brs` (`NuTube_SignIn`, `NuTube_AccountSheet`) |
+| MEDIA-04ACCT-02–MEDIA-04ACCT-04 | Missing | No second account or choice of profiles. | `components/NuTubeUi.brs` (`NuTube_AccountSheet`) |
 
 ### MEDIA-04SRC Sources
 
