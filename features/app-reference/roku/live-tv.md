@@ -69,7 +69,7 @@ The Guide, Channels, options and Tools drawers, full-screen banner and button ba
 
 | ID | Status | How Roku does it | Code |
 |---|---|---|---|
-| LIVE-04A | Different | Three panes on Channels: groups 396 px, channel list 698 px, details 590 px. Group changes filter the channel list. | `components/views/LiveTabs.brs` (`Chans_Build`); `components/views/LiveTabs.brs` (`Chans_Key`) |
+| LIVE-04A | Different | Three panes on Channels: groups 396 px, channel list 698 px, details 590 px. Group changes filter the channel list. With several playlists, each has a heading that opens and closes its groups. A button beside Guide and Channels, also in Tools, shows one playlist or all. | `components/views/LiveTabs.brs` (`Chans_Build`); `components/views/LiveTabs.brs` (`Chans_Key`) |
 | LIVE-04B | Different | 11 slots, 676×74 px on a 78 px pitch; 59 px logo, number, channel and current program. OK tunes; OK on the playing row opens full screen if Preview is on. | `components/views/LiveTabs.brs` (`Chans_Build`); `components/views/LiveTabs.brs` (`Chans_Render`); `components/views/LiveTabs.brs` (`Chans_Key`) |
 | LIVE-04C | Different | Right-side 556×313 px preview with now and next, progress and Options. The guide preview is 483×272 px. | `components/views/LiveTabs.brs` (`Live_PlacePreview`); `components/views/LiveTabs.brs` (`Chans_Card`) |
 
@@ -179,12 +179,12 @@ The Guide, Channels, options and Tools drawers, full-screen banner and button ba
 
 | ID | Status | How Roku does it | Code |
 |---|---|---|---|
-| LIVE-11A | Different | On Demand is a separate browse route with provider-derived categories, not the Android playlist selector and Tidy flow. | `components/BrowseVod.brs` (`BrowseVod_Enter`); `components/BrowseVod.brs` (`BrowseVod_Categories`); `components/BrowseVod.brs` (`BrowseVod_Request`) |
-| LIVE-11B | Different | On Demand is a separate browse route with provider-derived categories, not the Android playlist selector and Tidy flow. | `components/BrowseVod.brs` (`BrowseVod_Enter`); `components/BrowseVod.brs` (`BrowseVod_Categories`); `components/BrowseVod.brs` (`BrowseVod_Request`) |
-| LIVE-11C | Different | On Demand is a separate browse route with provider-derived categories, not the Android playlist selector and Tidy flow. | `components/BrowseVod.brs` (`BrowseVod_Enter`); `components/BrowseVod.brs` (`BrowseVod_Categories`); `components/BrowseVod.brs` (`BrowseVod_Request`) |
+| LIVE-11A | Different | Like Home: the chosen title at the top, what was being watched, and a row per category. Buttons at the top: playlist, Movies, Series, Categories, Search. Rows load as you move down. | `components/BrowseVod.brs` (`BrowseVod_Show`, `BrowseVod_Bar`, `BrowseVod_Load`) |
+| LIVE-11B | Different | The first button shows one playlist or all of them. Two categories with the same name are kept apart and named with their playlist. | `components/BrowseVod.brs` (`BrowseVod_Sheet`); `components/BrowseVodPages.brs` (`BrowseVod_MarkSame`) |
+| LIVE-11C | Different | “Categories” lists them with their number of titles. A category opens as a grid of eight across that keeps loading, in the playlist’s order, A to Z or newest first. No Tidy. | `components/BrowseVod.brs` (`BrowseVod_Sheet`, `BrowseVod_Sort`) |
 | LIVE-11D | Different | On-demand titles can open Fix Match with a title search and reset to automatic. | `components/VodUi.brs` (`VodUi_FixStart`); `components/VodUi.brs` (`onVodUiResult`) |
 | LIVE-11E | Missing | No adult-category PIN flow in On Demand. The Live TV PIN is for channel groups. | `components/BrowseVod.brs` (`BrowseVod_Categories; onBrowseVodCategory`); `components/LiveUi.brs` (`Live_PinAsk`) |
-| LIVE-11F | Different | On Demand has its own search and category paging; title selection goes into the app details/play flow. | `components/BrowseVod.brs` (`BrowseVod_Search`); `components/BrowseVod.brs` (`onBrowseVodPage`) |
+| LIVE-11F | Different | “Search” looks in the chosen playlist and shows a row of movies and one of series; Back or “Clear search” leaves it. A title opens the app’s details page. | `components/BrowseVod.brs` (`BrowseVod_Search`, `BrowseVod_Key`) |
 
 ### LIVE-12 Playlist Downloads
 

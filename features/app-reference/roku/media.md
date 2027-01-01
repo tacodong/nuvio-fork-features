@@ -7,14 +7,14 @@ Source `33844071` for NuTube search, `713d4b63` for the rest of NuTube, `7b7e942
 | ID | Status | How Roku does it | Code |
 |---|---|---|---|
 | MEDIA-01A | Different | Tabs: Home, Subscriptions, History, Playlists, Live, Music, Gaming, News and Sports. Signed in, Home is the account's own. Signed out, it has “Recently watched”, new videos from followed channels and public rows. | `components/views/NuTubeScreen.brs` (`NuS_Tab`, `NuS_Home`) |
-| MEDIA-01B | Different | Signed in, the Subscriptions tab has a row of channels above the newest videos; there is no split view. Signed out, up to 40 channels can be followed on this Roku. | `components/views/NuTubeScreen.brs` (`NuS_Home`), `components/NuTubeUi.brs` (`NuTube_Follow`) |
+| MEDIA-01B | Different | Signed in, Subscriptions has “All” and the channels with their pictures at the left, and four videos across beside them. The list keeps its width; Android TV’s closes to the pictures. Signed out, up to 40 channels can be followed on this Roku. | `components/views/NuTubeScreen.brs` (`NuS_Rail`), `components/views/NuTubeChannel.brs`, `components/NuTubeUi.brs` (`NuTube_Follow`) |
 | MEDIA-01C | Different | “Search” opens a page with the Roku keyboard on the left and a list on the right: recent searches first, suggestions while typing. The keyboard shows Chinese as boxes, but searches with it. Voice typing was not tried. | `components/views/NuTubeFind.brs`, `components/NuTube.brs` (`Nu_Suggestions`) |
-| MEDIA-01D | Different | “Clear recent searches” is at the end of the recent searches; there is no clear button for the text. | `components/views/NuTubeFind.brs` |
-| MEDIA-01E | Different | “All”, “Videos”, “Channels”, “Playlists” and “Live” are search filters. | `components/views/NuTubeScreen.brs` (`NuS_ChipList`) |
-| MEDIA-01F | Different | “Sign in” at the end of the tabs opens a panel with a code and a QR code for a phone. One account per profile; it stays on the Roku. | `components/NuTubeUi.brs` (`NuTube_SignIn`), `components/tasks/NuTubeTask.brs` (`NuT_SignIn`) |
+| MEDIA-01D | Different | “Clear search” beside “Search” once there is text. “Clear recent searches” is at the end of the recent searches. | `components/views/NuTubeFind.brs` |
+| MEDIA-01E | Different | “All”, “Videos”, “Channels”, “Live” and “Playlists” are on a line of their own above the results. | `components/views/NuTubeScreen.brs` (`NuS_Extra`) |
+| MEDIA-01F | Different | “Sign in” at the right of the top line opens a panel with a code and a QR code for a phone. One account per profile; it stays on the Roku. | `components/NuTubeUi.brs` (`NuTube_SignIn`), `components/tasks/NuTubeTask.brs` (`NuT_SignIn`) |
 | MEDIA-01G | Different | The account's name replaces “Sign in”. Its menu only has “Sign out”; there is no choice between accounts. | `components/NuTubeUi.brs` (`NuTube_AccountSheet`) |
-| MEDIA-01H | Different | “Settings” at the end of the tabs opens Live TV & extras, where Music & NuTube is. | `components/views/NuTubeScreen.brs` (`NuS_ChipList`), `components/NuTubeUi.brs` (`NuTube_Section`) |
-| MEDIA-01I | Different | A “Pinned” row at the top of NuTube Home, up to 12 playlists. | `components/views/NuTubeScreen.brs` (`NuS_Home`) |
+| MEDIA-01H | Different | The gear at the right of the top line opens Live TV & extras, where Music & NuTube is. | `components/views/NuTubeScreen.brs` (`NuS_ChipList`), `components/NuTubeUi.brs` (`NuTube_Section`) |
+| MEDIA-01I | Different | Pinned playlists are buttons under the top line, up to 12. | `components/views/NuTubeScreen.brs` (`NuS_Extra`) |
 | MEDIA-01J | Different | `*` on a video then “Go to the channel”. OK on a channel result also opens it. | `components/NuTubeUi.brs` (`NuTube_CardSheet`, `NuTube_OpenChannel`), `components/views/NuTubeScreen.brs` (`onSelected`) |
 | MEDIA-01K | Missing | No video download in the item sheet. | `components/NuTubeUi.brs` (`NuTube_CardSheet`) |
 | MEDIA-01L | Different | OK on a playlist result opens its videos. The playlist page has “Play all”. | `components/views/NuTubeScreen.brs` (`onSelected`, `NuS_ChipList`) |
@@ -31,25 +31,25 @@ Source `33844071` for NuTube search, `713d4b63` for the rest of NuTube, `7b7e942
 
 | ID | Status | How Roku does it | Code |
 |---|---|---|---|
-| MEDIA-02A | Different | The bar has the channel's picture, the title, and channel, views and age. “Go to the channel” is in Details. | `components/views/NuTubeBar.brs` (`NuB_Names`), `components/views/NuTubeDrawer.brs` (`NuK_DetailItems`) |
-| MEDIA-02B, MEDIA-02C | Different | Down, or “Details & comments” on the bar, opens a drawer at the right. It has “Description” and “Subscribe”, or “Follow on this Roku” without an account. | `components/views/NuTubeDrawer.brs` (`NuK_Details`, `NuK_About`) |
+| MEDIA-02A | Different | The title, channel, views and age are at the top left, live and quality at the top right. The channel’s picture is the first button and opens the channel. | `components/views/NuTubeBar.brs` (`NuB_Names`, `NuB_List`) |
+| MEDIA-02B, MEDIA-02C | Different | “Description” and “Subscribe” are buttons at the left of the bar when signed in. “Details & comments” is in the gear. | `components/views/NuTubeBar.brs` (`NuB_List`), `components/views/NuTubeDrawer.brs` (`NuK_Details`) |
 | MEDIA-02D | Different | Button on the bar. Left with the bar hidden, Rewind and Replay do the same. Presses add up in a tag at the right. | `components/views/NuTubeBar.brs` (`NuB_List`, `NuB_Tag`), `components/views/NuTubePlayer.brs` (`NuP_Jump`) |
-| MEDIA-02E | Different | “Previous video” in Details, once another one was watched. | `components/views/NuTubeDrawer.brs` (`NuK_PickDetail`) |
+| MEDIA-02E | Different | Button on the bar once another video was watched. | `components/views/NuTubeBar.brs` (`NuB_List`) |
 | MEDIA-02F | Different | First button on the bar. The remote's Play key works everywhere in the player. | `components/views/NuTubeBar.brs` (`NuB_List`), `components/views/NuTubePlayer.brs` (`NuP_Toggle`) |
-| MEDIA-02G | Different | Button on the bar: the rest of a playlist, else a related video. A card counts down the last 12 s; “Play the next video” in Settings turns that off for related videos. | `components/views/NuTubePlayer.brs` (`NuP_NextItem`, `NuP_Ended`), `components/views/NuTubeBar.brs` (`NuB_Coming`) |
+| MEDIA-02G | Different | Button on the bar: the rest of a playlist, else a related video. Down opens a strip of the next videos. A card counts down the last 12 s; “Play the next video” in Settings turns that off for related videos. | `components/views/NuTubeBar.brs` (`NuB_Suggestions`, `NuB_Coming`), `components/views/NuTubePlayer.brs` (`NuP_NextItem`) |
 | MEDIA-02H | Different | Button on the bar. Right with the bar hidden and Fast Forward do the same. | `components/views/NuTubePlayer.brs` (`NuP_Jump`) |
 | MEDIA-02I, MEDIA-02O | Missing | No go-live or download. | `components/views/NuTubeBar.brs` (`NuB_List`) |
 | MEDIA-02M | Different | “Live chat” on the bar of a live video. The messages are over the picture and move aside for the bar. | `components/views/NuTubeChat.brs`, `components/tasks/NuTubeTask.brs` (`NuT_Chat`) |
-| MEDIA-02J, MEDIA-02K | Different | In Details when signed in, with the number of likes and a check on the current one. | `components/views/NuTubeDrawer.brs` (`NuK_DetailItems`, `NuK_Did`) |
-| MEDIA-02L | Different | “Comments” in Details: top or newest, more while scrolling, OK opens the replies. A comment can't be liked. | `components/views/NuTubeDrawer.brs` (`NuK_Comments`, `NuK_Replies`), `components/NuTubeWatch.brs` (`Nu_Thread`) |
-| MEDIA-02N | Different | “Save to playlist” in Details when signed in, with checks and “New playlist”. | `components/views/NuTubeDrawer.brs` (`NuK_Lists`) |
+| MEDIA-02J, MEDIA-02K | Different | Buttons at the right of the bar when signed in; the chosen one has the accent color. The number of likes is in the button’s name. | `components/views/NuTubeBar.brs` (`NuB_List`) |
+| MEDIA-02L | Different | Button on the bar: top or newest, more while scrolling, OK opens the replies. A comment can’t be liked. | `components/views/NuTubeDrawer.brs` (`NuK_Comments`, `NuK_Replies`), `components/NuTubeWatch.brs` (`Nu_Thread`) |
+| MEDIA-02N | Different | Button on the bar when signed in, with checks and “New playlist”. | `components/views/NuTubeDrawer.brs` (`NuK_Lists`) |
 | MEDIA-02P | Different | Button on the bar opens a drawer: Off, then the app's language, English and the rest. Custom caption text is up to 1500 px wide and three lines. | `components/views/NuTubeDrawer.brs` (`NuK_Captions`) |
-| MEDIA-02Q | Different | No gear: each choice has its own button on the bar. Sponsor skip is in Details, and the retry with another video version in Quality. | `components/views/NuTubeBar.brs` (`NuB_List`) |
-| MEDIA-02R | Different | Button on the bar when a video has more than one sound. The original is the default. | `components/views/NuTubeDrawer.brs` (`NuK_Audio`) |
-| MEDIA-02S | Different | Button on the bar: Automatic, or at most what the video has, down to 360p. A choice reopens the video in its place and is kept for the next ones. | `components/views/NuTubeDrawer.brs` (`NuK_Quality`) |
-| MEDIA-02T | Different | Button on the bar with the same speeds. The Roku only takes a speed before a video starts, so it reopens in its place. | `components/views/NuTubeDrawer.brs` (`NuK_Speed`), `components/views/NuTubePlayer.brs` (`NuP_Open`) |
-| MEDIA-02V | Different | “Chat appearance” on the bar: position, size, text and name color, background. | `components/views/NuTubeDrawer.brs` (`NuK_ChatItems`) |
-| MEDIA-02U | Different | “Chapters” in Details, YouTube's own or read from the description. They also show as gaps on the line. | `components/views/NuTubeDrawer.brs` (`NuK_Chapters`), `components/NuTubeWatch.brs` (`Nu_ChapterList`) |
+| MEDIA-02Q | Different | The gear has Quality, Speed, Audio, Chapters and Loop, each with its current value; Back returns to it. | `components/views/NuTubeDrawer.brs` (`NuK_Settings`, `NuK_SetItems`) |
+| MEDIA-02R | Different | In the gear when a video has more than one sound. The original is the default. | `components/views/NuTubeDrawer.brs` (`NuK_Audio`) |
+| MEDIA-02S | Different | In the gear: Automatic, or at most what the video has, down to 360p. A choice reopens the video in its place and is kept for the next ones. | `components/views/NuTubeDrawer.brs` (`NuK_Quality`) |
+| MEDIA-02T | Different | In the gear, with the same speeds. The Roku only takes a speed before a video starts, so it reopens in its place. | `components/views/NuTubeDrawer.brs` (`NuK_Speed`), `components/views/NuTubePlayer.brs` (`NuP_Open`) |
+| MEDIA-02V | Different | In the gear of a live video: position, size, text and name color, background. | `components/views/NuTubeDrawer.brs` (`NuK_ChatItems`) |
+| MEDIA-02U | Different | In the gear, YouTube’s own or read from the description. They also show as gaps on the line. | `components/views/NuTubeDrawer.brs` (`NuK_Chapters`), `components/NuTubeWatch.brs` (`Nu_ChapterList`) |
 
 ### MEDIA-03 NuTube download quality and location
 
