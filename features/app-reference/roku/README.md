@@ -6,6 +6,21 @@ Roku Ultra stills were reported for the Guide with groups, Channels, Options and
 
 Use the directional pad and OK. Most screens do not use long press or key repeat; `*` opens options. Up from the first guide row goes to the top bar rather than wrapping. In full-screen Live TV, Up advances a channel by default. Many settings cycle on OK or open a Roku keyboard or drawer instead of an Android dialog.
 
+## Added since these pages were written
+
+Roku 0.1.1 ([changelog](https://github.com/tacodong-forks/NuvioPlusIPTV-Roku/blob/main/fork/CHANGELOG.md)) adds the parts below. The tables and totals don't count them yet, so check the code before treating one as missing.
+
+- **Tracking**: its own page for Trakt, Simkl and MDBList, and personal lists
+- **Library and title pages**: genre and year filters, a collection editor, actor pages, episode comments, saved shuffle
+- **Live TV**: a playlist editor, hidden and custom groups, picking several favorites, flags, a clock
+- **On Demand**: sorting and hiding, direct play, an adult lock
+- **Profiles**: PIN, avatar and background, copying settings, menu order, a setup guide
+- **NuTube and Music**: several accounts, Shorts, previews, DeArrow, daily mixes, a sleep timer, local playlists
+
+Not possible or left out on Roku: recordings, downloads, VPN, pausing live TV, Multiview, audio effects and crossfade, a font picker, remote button changes.
+
+A lesson for other forks on Roku: it empties `cachefs:/` while the app runs when a large guide needs the room. Keep a second copy of My List, progress and unsent changes in `tmp:/`.
+
 ## Totals
 
 | Area | Same | Different | Missing | Not verified |
